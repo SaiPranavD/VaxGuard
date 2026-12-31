@@ -1,0 +1,28 @@
+import {useEffect,useState} from "react"
+import {api} from "./Console"
+
+type Field={enum?:string[],type:string,default?:any}
+type Spec={path:string,fields:Record<string,Field>,values:Record<string,any>}
+const label=(s:string)=>s.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase())
+export default function Workspace({page,run}:{page:string,run:(task:()=>Promise<void>)=>void}){
+ const [data,set]=useState<any>(),[message,say]=useState("")
+ async function load(){set(await api(page.toLowerCase()))}
+ useEffect(()=>{run(load)},[])
+ if(!data)return <p>Loading records…</p>
+ return <>{message&&<section role="status">{message}</section>}
+ {data.forms?.map((form:Spec)=><section key={form.path+JSON.stringify(form.values)}>
+ <h2>{label(form.path)}</h2>
+ <form onSubmit={e=>{e.preventDefault();const el=e.currentTarget
+ const obj=Object.fromEntries(new FormData(el))
+ run(async()=>{say("");const result=await api(form.path,obj);say(result.message||"Saved");el.reset();await load()})}}>
+ {Object.entries(form.fields).map(([name,f])=>{
+ const options=f.type==="boolean"?["false","true"]:f.enum
+ const value=form.values[name]??f.default??""
+ return <label key={name}>{label(name)}
+ {options?<select name={name} defaultValue={String(value)}>{options.map(o=><option key={o}>{o}</option>)}</select>:
+ <input name={name} required defaultValue={value} readOnly={name==="version"} type={["integer","number"].includes(f.type)?"number":"text"} step={f.type==="integer"?1:"any"}/>}</label>})}
+ <button>Save {label(form.path)}</button></form></section>)}
+ {Object.keys(data).filter(k=>k!=="forms").map(k=><section key={k}><h2>{label(k)}</h2>
+ {!data[k].length?<p>No records yet.</p>:<table><thead><tr>{Object.keys(data[k][0]).map(s=><th key={s}>{label(s)}</th>)}</tr></thead>
+ <tbody>{data[k].map((r:any,i:number)=><tr key={i}>{Object.values(r).map((v:any,j)=><td key={j}>{String(v??"—")}</td>)}</tr>)}</tbody></table>}</section>)}</>
+}

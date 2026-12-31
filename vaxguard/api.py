@@ -42,6 +42,8 @@ def create_app(database: Path) -> FastAPI:
         response.status_code = 503
         return {"status": "unavailable"}
 
+    from . import registry
+    app.include_router(registry.router)
     if (ROOT / "out" / "index.html").exists():
         from fastapi.staticfiles import StaticFiles
         app.mount("/", StaticFiles(directory=ROOT / "out", html=True))

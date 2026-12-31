@@ -28,3 +28,5 @@ Use ARCHITECTURE.md for forecast evaluation. For each run record commit, test ID
 Windows, Python 3.12.10, tests/test_foundation.py on temporary SQLite files. Three passed, zero failed or skipped in both the workspace and a fresh setup. Checked missing and stale database health, repeated upgrade, WAL, foreign keys, audit rollback and redaction, mutation denial, open-source database snapshot, isolated restore under 600 seconds, corruption and overwrite rejection. A separate real Uvicorn request returned 200 ready. Starlette warned about its HTTPX test adapter. Operational data volumes and subsequent milestones remain untested.
 
 M2 — FR-03 and FR-04 implemented. Six pytest passes including Edge login, negative permissions, expiry and revocation. Next build passed.
+
+M3 — FR-01 and FR-16 registry and policy checks passed including credential secrecy, duplicate sensor and stale version. Unit limits and capacity set at registration. Build and suite passed.

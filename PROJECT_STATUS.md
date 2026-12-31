@@ -11,3 +11,7 @@ Next is M2 sessions, role enforcement, facility scopes, revocation and access te
 ## M2 • Staff access and revocable sessions
 
 FR-03 and FR-04 implemented. Six pytest passes including Edge login, negative permissions, expiry and revocation. Next build passed. Next: M3 registry.
+
+## M3 • Register facilities and devices with versioned operating policy
+
+FR-01 and FR-16 registry and policy checks passed including credential secrecy, duplicate sensor and stale version. Unit limits and capacity set at registration. Build and suite passed. Next: M4 telemetry.
