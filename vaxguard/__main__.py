@@ -12,14 +12,19 @@ def snapshot(source: Path, destination: Path, *, restore: bool = False) -> str:
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
         raise FileExistsError(destination)
-    manifest = source.with_suffix(".sha256") if restore else destination.with_suffix(".sha256")
+    manifest = (
+        source.with_suffix(".sha256") if restore else destination.with_suffix(".sha256")
+    )
     with TemporaryDirectory(dir=destination.parent) as folder:
         staged = Path(folder) / "copy.sqlite"
         if restore:
             import shutil
+
             shutil.copyfile(source, staged)
         else:
-            with closing(sqlite3.connect(source.resolve().as_uri() + "?mode=ro", uri=True)) as src:
+            with closing(
+                sqlite3.connect(source.resolve().as_uri() + "?mode=ro", uri=True)
+            ) as src:
                 with closing(sqlite3.connect(staged)) as dst:
                     src.backup(dst)
         with staged.open("rb") as stream:

@@ -1,5 +1,5 @@
-from contextlib import closing
 import sqlite3
+from contextlib import closing
 from time import monotonic
 
 import pytest
@@ -37,9 +37,18 @@ def test_audit_atomicity_and_privacy(tmp_path):
         with engine.begin() as conn:
             assert conn.exec_driver_sql("pragma foreign_keys").scalar() == 1
             assert conn.exec_driver_sql("pragma journal_mode").scalar() == "wal"
-            assert conn.exec_driver_sql("select count(*) from audit_event").scalar() == 1
-            audit(conn, "admin", "edit", "1", changes={"password": "secret", "role": "QC"})
-            assert conn.exec_driver_sql("select changes from audit_event where target='1'").scalar() == '{"role": "QC"}'
+            assert (
+                conn.exec_driver_sql("select count(*) from audit_event").scalar() == 1
+            )
+            audit(
+                conn, "admin", "edit", "1", changes={"password": "secret", "role": "QC"}
+            )
+            assert (
+                conn.exec_driver_sql(
+                    "select changes from audit_event where target='1'"
+                ).scalar()
+                == '{"role": "QC"}'
+            )
         for sql in ["delete from audit_event", "update audit_event set target='2'"]:
             with pytest.raises(IntegrityError), engine.begin() as conn:
                 conn.exec_driver_sql(sql)
@@ -48,7 +57,9 @@ def test_audit_atomicity_and_privacy(tmp_path):
 
 
 def test_online_backup_and_isolated_restore(tmp_path):
-    path, backup, copy = [tmp_path / f"{name}.sqlite" for name in ("source", "backup", "copy")]
+    path, backup, copy = [
+        tmp_path / f"{name}.sqlite" for name in ("source", "backup", "copy")
+    ]
     migrate(path)
     with closing(sqlite3.connect(path)) as db:
         db.execute("begin immediate")
@@ -61,9 +72,15 @@ def test_online_backup_and_isolated_restore(tmp_path):
         start = monotonic()
         assert snapshot(backup, copy, restore=True) == digest
         assert monotonic() - start < 600
-        assert db.execute("select action from audit_event order by id").fetchall() == [("setup",), ("backup",)]
+        assert db.execute("select action from audit_event order by id").fetchall() == [
+            ("setup",),
+            ("backup",),
+        ]
     with closing(sqlite3.connect(copy)) as db:
-        assert db.execute("select action from audit_event order by id").fetchall() == [("setup",), ("restore",)]
+        assert db.execute("select action from audit_event order by id").fetchall() == [
+            ("setup",),
+            ("restore",),
+        ]
     backup.write_bytes(b"damaged")
     with pytest.raises(ValueError, match="Checksum"):
         snapshot(backup, tmp_path / "invalid.sqlite", restore=True)

@@ -1,11 +1,16 @@
 from getpass import getpass
-from .storage import ROOT, engine_for, audit
+
 from .auth import hasher, sql
+from .storage import ROOT, audit, engine_for
 
 
 def bootstrap(engine, password):
     with engine.begin() as c:
-        sql(c, "INSERT INTO users VALUES('admin',?,'SA','network',1)", hasher.hash(password))
+        sql(
+            c,
+            "INSERT INTO users VALUES('admin',?,'SA','network',1)",
+            hasher.hash(password),
+        )
         audit(c, "operator", "bootstrap", "admin")
 
 
