@@ -31,3 +31,7 @@ FR-08 to FR-10. Fixed delayed escalation when a second critical reason arrives. 
 ## M7 • Transactional stock, review holds and QC
 
 FR-11 FR-12 FR-21. Concurrent competing debits, stock conservation, protective hold and blocked release tested. Build and regression suite passed. Next: M8 custody.
+
+## M8 • Reserve compatible storage and transfer custody
+
+FR-14 FR-22 BR-09. Tested insufficient capacity, split dispatch, approval, transit exposure, receipt with hold and duplicate rejection. Build and suite passed. Next: M9 forecast.

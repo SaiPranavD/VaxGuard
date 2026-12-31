@@ -83,7 +83,7 @@ def control(body: Scenario,request: Request,c=DB,u=U):
         sql(c,"INSERT INTO clock VALUES(1,?,?,?,?,0,1)",body.scenario,int(body.speed),int(time.time()),time.time())
     elif body.action=="Reset":
         require(body.confirmation=="RESET-DEMO",422,"Type RESET-DEMO to clear demo readings, incidents and inventory")
-        for table in ("decisions","exposures","movements","stock","lots","actions","notices","incidents","risk","clock","readings","hourly","archive"):
+        for table in ("custody","shipments","decisions","exposures","movements","stock","lots","actions","notices","incidents","risk","clock","readings","hourly","archive"):
             sql(c,"DELETE FROM "+table)
     else:
         require(clock(c),409,"Start first")

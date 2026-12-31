@@ -38,7 +38,8 @@ def today(c):
 
 
 def space(c,unit):
-    return sql(c,"SELECT capacity-(SELECT coalesce(sum(qty),0) FROM stock WHERE unit=?) FROM units WHERE unit=?",unit,unit).scalar()
+    reserved=sql(c,"SELECT coalesce(sum(qty),0) FROM shipments s JOIN stock r ON r.id=s.slice WHERE destination=? AND state!='Received'",unit).scalar()
+    return sql(c,"SELECT capacity-(SELECT coalesce(sum(qty),0) FROM stock WHERE unit=?) FROM units WHERE unit=?",unit,unit).scalar()-reserved
 
 
 def inventory(c,u):
@@ -99,6 +100,7 @@ def add(body:Lot,c=DB,u=U):
 def adjust(body:Adjustment,c=DB,u=U):
     permit(u,"FM")
     x=find(c,u,body.slice)
+    require(not sql(c,"SELECT 1 FROM shipments WHERE slice=? AND state!='Received'",body.slice).scalar(),409,"Reserved")
     require(body.delta and -x["qty"]<=body.delta<=space(c,x["unit"]) and x["status"]=="Available" and x["expiry"]>today(c).isoformat(),409,"Invalid adjustment")
     sql(c,"UPDATE stock SET qty=qty+? WHERE id=?",body.delta,body.slice)
     sql(c,"INSERT INTO movements(slice,at,delta,actor,note,command) VALUES(?,?,?,?,?,?)",body.slice,now(c),body.delta,u["login"],body.reason,body.reference)
