@@ -66,3 +66,5 @@ M7 — FR-11 FR-12 FR-21. Concurrent competing debits, stock conservation, prote
 M8 — FR-14 FR-22 BR-09. Tested insufficient capacity, split dispatch, approval, transit exposure, receipt with hold and duplicate rejection. Build and suite passed.
 
 M9 — FR-07. Synthetic warming and cooling, flat, sparse gap and forced model failure tests. Deterministic critical alarm survived. Build and suite passed.
+
+M10 — FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay provenance, ten report queries and spreadsheet escape. Build and suite passed.
