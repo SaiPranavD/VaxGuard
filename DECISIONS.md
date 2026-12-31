@@ -18,3 +18,5 @@ D09 — Serve static Next.js export on the loopback API origin. Rotate signing k
 - D13 — Pending approval. Public root, separate customer and staff experiences, shared operational records and one database per environment. No external deployment.
 - D14 — Pending approval. Accept guest enquiries and tracking, require verified customer access to submit bookings, and use manager-issued simulated quotes. An approved booking links to the existing transport workflow. Keep all safety approvals independent.
 - D15 — Pending approval. Use original local photography or licensed assets with documented provenance. No fabricated performance, credentials or business relationships.
+
+- D16 — The follow-up request for the full Polarline UI authorizes a visual implementation preview. Serve /preview/ alongside the current staff entry. Keep the new public root, real customer accounts and commercial transactions under the existing scope gate. Use the supplied recording as a reference only.

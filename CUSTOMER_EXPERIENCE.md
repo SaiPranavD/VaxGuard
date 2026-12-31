@@ -57,3 +57,7 @@ Use plain language for customer exceptions. Display staff identities and interna
 ## Decisions requested
 
 Approve the core scope in IMPLEMENTATION_PLAN.md together with manager-reviewed quotes, staff-provisioned organization membership, guest claim verification, public share codes and local inbox notification delivery. Live carrier booking, paid routing, real email, payments and internet publication remain outside this proposal.
+
+## Visual prototype
+
+The subsequent user-supplied video sets the visual direction for a standalone preview. See DESIGN_PREVIEW.md. This UI checkpoint does not satisfy the full end-to-end requirements of §12.

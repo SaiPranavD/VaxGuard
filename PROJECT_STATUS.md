@@ -56,3 +56,7 @@ FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay prove
 ## Pending Phase 1 extension · public website and customer portal
 
 Reviewed six primary references and the M11 implementation. Proposed scope, journeys and visual direction are in CUSTOMER_EXPERIENCE.md. See SRS §12, TEST_PLAN.md and IMPLEMENTATION_PLAN.md. M12–M16 have no implementation or test results. D08 continues to cover the earlier scope only. Obtain explicit approval of this extension before application edits. Existing M11 operation and verification limitations remain unchanged.
+
+## Public UI preview
+
+The full scrolling page is available under /preview/ in both local environments. The public root and customer backend are still pending. Confirm their scope before integration. The existing employee workflow remains at /.

@@ -43,3 +43,7 @@ Run .\demo.ps1 on port 8010 for a separate demo database. Sign in as admin or a 
 ## Proposed next phase
 
 [Public website and customer experience](CUSTOMER_EXPERIENCE.md) describes the proposed visitor, customer and employee journeys. The current M11 build still opens to staff sign-in. The expansion is pending approval.
+
+## Public design preview
+
+Open [the full-page preview](http://127.0.0.1:8010/preview/) while the demo runs. This design study uses fictional tracker VG-001, tab-local quote and booking drafts and a link back to the existing staff portal. It does not submit commercial requests. See [the design notes](DESIGN_PREVIEW.md).

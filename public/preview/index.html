@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VaxGuard AI — Healthcare logistics</title>
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header id="home">
+      <nav aria-label="Main">
+        <a class="logo" href="#home"><i></i>VaxGuard<span>AI</span></a>
+        <button id="menu" aria-expanded="false" aria-controls="links">
+          Menu +
+        </button>
+        <div id="links">
+          <a href="#solutions">Solutions</a><a href="#network">Network</a
+          ><a href="#technology">Technology</a><a href="#support">Support</a
+          ><button data-open="track">Track shipment ↗</button>
+        </div>
+        <button class="cta" data-open="quote">Get a quote <b>→</b></button>
+      </nav>
+      <div class="headline">
+        <div class="tag">
+          Healthcare logistics &nbsp; / &nbsp; Academic demo
+        </div>
+        <h1>
+          Cold chain logistics for<br />vaccines that need care<br /><em
+            >at every degree.</em
+          >
+        </h1>
+      </div>
+      <div class="summary">
+        Follow your shipment from the first cold room to the last mile. See
+        temperature changes, handovers and handling reviews along the way.
+        <div class="actions">
+          <button class="cta" data-open="book">Book a shipment <b>→</b></button
+          ><a class="glass cta" href="#solutions">Explore our services ↓</a>
+        </div>
+      </div>
+      <div class="pixels"></div>
+    </header>
+    <main>
+      <div class="strip">
+        <span>◇ &nbsp;Pharmaceuticals</span><span>✳ &nbsp;Cold storage</span
+        ><span>▥ &nbsp;Warehousing</span><span>◫ &nbsp;Transport</span
+        ><span>⌁ &nbsp;Monitoring</span>
+      </div>
+      <section id="network">
+        <div class="intro">
+          <div class="tag">About VaxGuard</div>
+          <div>
+            <small>Cold chain network</small>Plan the journey between a
+            manufacturer, a regional warehouse and a village clinic. Each
+            handover keeps the batch history together.
+          </div>
+          <div>
+            <small>Temperature visibility</small>Follow each sensor reading
+            against its storage limits. See when a gap in reporting needs a
+            closer look.
+          </div>
+        </div>
+        <h2>
+          See where a shipment is, how its temperature has changed and who takes
+          custody next.
+        </h2>
+        <div class="map">
+          <svg
+            viewBox="0 0 360 150"
+            aria-label="Illustrative route across three regions"
+            role="img"
+          >
+            <path
+              d="M125 43 Q150 9 188 34 Q222 69 258 67 Q280 64 284 82"
+              fill="none"
+              stroke="#2458f3"
+              stroke-width=".42"
+              stroke-dasharray="1 1"
+            />
+            <g fill="#2057ff" stroke="white" stroke-width=".6">
+              <circle cx="125" cy="43" r="1.7" />
+              <circle cx="188" cy="34" r="1.7" />
+              <circle cx="258" cy="67" r="1.7" />
+              <circle cx="284" cy="82" r="1.7" />
+            </g>
+          </svg>
+          <div class="pic warehouse"></div>
+          <div class="pic cargo"></div>
+          <div class="pic depot"></div>
+          <small>Illustrative route · No live GPS</small>
+        </div>
+        <div class="stats">
+          <div>01<small>Origin and packing</small></div>
+          <div>02<small>Monitored transport</small></div>
+          <div>03<small>Receipt and review</small></div>
+          <button class="line" data-open="track">Track your shipment ↗</button>
+        </div>
+      </section>
+      <section id="solutions">
+        <div class="heading">
+          <div class="tag">Solutions</div>
+          <h2>Care at every stage.<br /><em>One cold chain.</em></h2>
+          <button class="line" data-open="quote">Request a quote →</button>
+        </div>
+        <div class="cards">
+          <article>
+            <small>[01]</small>
+            <div class="pic cargo"><span>◉ &nbsp; Storage profiles</span></div>
+            <h3>Healthcare &amp; pharmaceutical logistics</h3>
+            <p>
+              Match vaccine batches to their storage requirements and keep a
+              record of every custody change.
+            </p>
+            <button class="line" data-detail="0">Explore healthcare</button>
+          </article>
+          <article>
+            <small>[02]</small>
+            <div class="pic sensor"><span>⌁ &nbsp; Temperature</span></div>
+            <h3>Cold chain solutions</h3>
+            <p>
+              Review readings, identify gaps and flag exposed stock for an
+              authorized quality assessment.
+            </p>
+            <button class="line" data-detail="1">Explore monitoring</button>
+          </article>
+          <article>
+            <small>[03]</small>
+            <div class="pic warehouse"><span>▥ &nbsp; Capacity</span></div>
+            <h3>Transportation &amp; warehousing</h3>
+            <p>
+              Check storage capacity, coordinate a refrigerated transfer and
+              record receipt at the destination.
+            </p>
+            <button class="line" data-detail="2">Explore transport</button>
+          </article>
+        </div>
+      </section>
+      <section class="road">
+        <div class="pixels"></div>
+        <div class="tag">How it works</div>
+        <h2>
+          From the first temperature check to the final handover, each step
+          leaves a record.
+        </h2>
+        <div class="steps">
+          <div>
+            <small>01</small><strong>Plan.</strong> Specify the pickup window,
+            destination and storage conditions.
+          </div>
+          <div>
+            <small>02</small><strong>Monitor.</strong> Compare readings with the
+            approved limits and alert the responsible officer.
+          </div>
+          <div>
+            <small>03</small><strong>Receive.</strong> Record arrival and
+            transfer custody. Quality holds remain until reviewed.
+          </div>
+        </div>
+        <div class="pixels"></div>
+      </section>
+      <section id="technology">
+        <div class="tag">Technology and innovation</div>
+        <div class="feature">
+          <div
+            class="pic sensor"
+            role="img"
+            aria-label="Technician checking a sensor on a thermal pallet"
+          ></div>
+          <div>
+            <h2>AI-powered temperature monitoring.</h2>
+            <p>
+              Trend forecasts estimate when a limit might be crossed.
+              Independent alarms continue even if the forecast is unavailable.
+              Staff review the evidence before deciding what happens to a batch.
+            </p>
+            <a class="line" href="../">Employee portal ↗</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div>°C<small>Measured temperature</small></div>
+          <div>min<small>Estimated time to a limit</small></div>
+          <div>QR<small>Authorized batch lookup</small></div>
+        </div>
+      </section>
+      <section id="story">
+        <div class="heading">
+          <div class="tag">Inside a simulation</div>
+          <h2>When a cold room<br /><em>loses power.</em></h2>
+        </div>
+        <div class="feature">
+          <div class="pic cargo"></div>
+          <div>
+            <small>The warning</small>
+            <h3>A rising temperature triggers an alert.</h3>
+            <p>
+              The officer can check recent readings and identify which batches
+              were in the unit during the event.
+            </p>
+            <div class="pic sensor"></div>
+          </div>
+        </div>
+        <div class="feature reverse">
+          <div>
+            <small>The response</small>
+            <h3>Exposed doses stay on hold, even after relocation.</h3>
+            <p>
+              An authorized manager coordinates the transfer. A quality officer
+              reviews exposure evidence separately.
+            </p>
+            <button class="line" data-open="track">
+              Follow the sample journey →
+            </button>
+          </div>
+          <div class="pic depot"></div>
+        </div>
+      </section>
+      <section id="support">
+        <div>
+          <div class="tag">Customer support</div>
+          <h2>Questions about<br />your shipment?<br /><em>Start here.</em></h2>
+          <div class="actions">
+            <button class="cta dark" data-open="help">Get support →</button
+            ><button class="line" data-open="customer">
+              Customer portal ↗
+            </button>
+          </div>
+        </div>
+        <div class="dots">
+          <span>▪ &nbsp;Origin</span><span>▪ &nbsp;In transit</span
+          ><span>▪ &nbsp;Destination</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="pixels"></div>
+      <div class="foot">
+        <div>
+          <a class="logo" href="#home"><i></i>VaxGuard<span>AI</span></a>
+          <p>
+            Healthcare logistics and vaccine monitoring.<br />Local academic
+            demonstration.
+          </p>
+        </div>
+        <div>
+          <small>Solutions</small><a href="#solutions">Cold chain</a
+          ><a href="#technology">Monitoring</a><a href="#network">Network</a>
+        </div>
+        <div>
+          <small>Shipments</small
+          ><button data-open="track">Track your shipment</button
+          ><button data-open="quote">Request a quote</button
+          ><button data-open="book">Book a shipment</button>
+        </div>
+        <div>
+          <small>Access</small
+          ><button data-open="customer">Customer portal</button
+          ><a href="../">Employee portal</a
+          ><button data-open="help">Customer support</button>
+        </div>
+      </div>
+      <div class="word">VaxGuard</div>
+      <div class="bottom">
+        Simulated operations · Illustrative imagery · No commercial services<a
+          href="#home"
+          >Back to top ↑</a
+        >
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close">×</button>
+      <div class="tag">VaxGuard AI · Local preview</div>
+      <h3 id="title"></h3>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
