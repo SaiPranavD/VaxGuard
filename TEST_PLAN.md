@@ -36,3 +36,5 @@ M4 — FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credent
 M5 — FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suite passed.
 
 M6 — FR-08 to FR-10. Fixed delayed escalation when a second critical reason arrives. Sustained escalation, single incident, duplicate deadline, acknowledgement and blocked early closure tested. Build and regression suite passed.
+
+M7 — FR-11 FR-12 FR-21. Concurrent competing debits, stock conservation, protective hold and blocked release tested. Build and regression suite passed.
