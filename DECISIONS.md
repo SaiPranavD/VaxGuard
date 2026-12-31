@@ -7,3 +7,5 @@
 - D05 — Proposed profile-specific duration and gap handling in BR-10. Store approved versions. Operating thresholds, escalation cadence and retention budgets remain configurable demo choices.
 - D06 — Local inbox plus labelled delivery simulation preserves the baseline local boundary. Delivery to unattended staff requires future external infrastructure.
 - D07 — Proposed essential scope and two enhancements in IMPLEMENTATION_PLAN.md. Full predictive maintenance deferred for lack of representative labels. No scope approved yet.
+
+- D08 — User approved Phase 2, D02–D07, essentials plus QR passport and paired replay. Verify and merge each milestone by PR into develop. Main and release remain gated.

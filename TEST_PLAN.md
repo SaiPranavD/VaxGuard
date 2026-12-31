@@ -22,3 +22,7 @@ Every TC in REQUIREMENTS_TRACEABILITY.md inherits the cited SRS inputs, flow, al
 Seed 100,000 readings, run 100 devices every five seconds for 30 minutes with 10 authenticated dashboard users refreshing every five seconds. Expect 36,000 unique new samples. Reconcile IDs, measure receipt to visible alert ≤5 s and dashboard p95 ≤2 s. Proposed extra gates: live update p95 ≤2 s, history first page p95 ≤1 s, cold startup ≤30 s, overdue processing ≤10 s after restart and combined app memory ≤3 GB. Record device, OS, versions, seed, warmup, DB size, peak RAM, CPU, latency distribution and failures. Repeat three times offline.
 
 Use ARCHITECTURE.md for forecast evaluation. For each run record commit, test ID, fixture, expected, observed, pass/fail/skip, artefact and defect link. Rerun failed and related regression cases after fixes. No application tests executed in Phase 1.
+
+## M1 execution
+
+Windows, Python 3.12.10, tests/test_foundation.py on temporary SQLite files. Three passed, zero failed or skipped in both the workspace and a fresh setup. Checked missing and stale database health, repeated upgrade, WAL, foreign keys, audit rollback and redaction, mutation denial, open-source database snapshot, isolated restore under 600 seconds, corruption and overwrite rejection. A separate real Uvicorn request returned 200 ready. Starlette warned about its HTTPX test adapter. Operational data volumes and subsequent milestones remain untested.

@@ -1,4 +1,4 @@
-# Scope for approval
+# Approved roadmap
 
 One developer, focused engineering hours including feature tests and integration. Estimates assume Windows, four CPU cores, 8 GB RAM minimum planning envelope, 16 GB preferred, 10 GB free plus measured archive needs. No GPU. Shared process costs are not additive. Actual resource use unknown.
 
@@ -30,6 +30,6 @@ Essential total **156–242 hours**. Audit starts early because later actions re
 |PDF reports and dark theme|Optional 8–16|M11, rendering and visual QA|
 |Trained equipment failure classifier|Optional 20–40+|Labelled failures and CPU training, defer until data exists|
 
-Recommend essentials plus QR and paired replay **168–263 hours**, roughly 12–18 weeks at 15 hours/week rounded up. If time is tighter, keep essentials first. Optional and remaining advanced items need separate selection. No live routing, LLM or paid service required.
+Approved essentials plus QR and paired replay **168–263 hours**, roughly 12–18 weeks at 15 hours/week rounded up. If time is tighter, keep essentials first. Optional and remaining advanced items need separate selection. No live routing, LLM or paid service required.
 
 Phase 2 gates each milestone on integrated UI/API where relevant, persistence, permissions, negative paths, executed tests, fixes, docs and verified Git checkpoint. Phase 3 reruns full verification. Phase 4 requires separate human release approval.

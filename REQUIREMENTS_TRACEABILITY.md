@@ -1,5 +1,5 @@
 # Requirements coverage
-All rows proposed, implementation absent and tests unrun. TC numbers match source identifiers. UC references inherit their linked FR tests.
+Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (isolated foundation restore). Full operational restore and all other acceptance tests remain pending. TC numbers match source identifiers. UC references inherit their linked FR tests.
 |ID|Planned owner|Test|Expected outcome|
 |---|---|---|---|
 |FR-01|Registry|TC-FR-01|Register facilities, refrigerators and unique sensor IDs; assign responsible staff.|
