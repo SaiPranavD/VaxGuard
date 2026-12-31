@@ -1,7 +1,9 @@
-# Phase 1 review
+# Phase 2 in progress
 
-The initial workspace contained the Word SRS. Remote main contained a README. The baseline, research and proposed extensions were recorded in PR #1. Design, acceptance plan and scope are ready for review. The original Word document stays local because it contains student identifiers.
+User approved essential milestones plus QR passport and paired replay, including D08. Merge every verified milestone by PR into develop. No main integration or release.
 
-No application, migrations, accounts, datasets or runtime tests exist. All implementation and benchmark results are pending. No release authorised.
+## M1 verified
 
-Next decision: approve or amend the recommended scope, BR-08 through BR-10 and local delivery limits. Then record approval and start M1. Outstanding risks include unattended notification reach, SQLite sustained writes, archive capacity, dataset licensing and absence of validated failure labels.
+Windows Python 3.12.10 clean install in a separate directory and offline rerun in workspace succeeded. Three tests passed in both environments. Live loopback health returned 200 ready and Uvicorn shut down cleanly. See README for commands. M1 covers infrastructure only.
+
+Next is M2 sessions, role enforcement, facility scopes, revocation and access tests. No user accounts, frontend, monitoring worker or clinical workflow yet. Open issues include the Starlette test client deprecation warning, operational-scale restoration, SQLite load limits, dataset rights and unattended notification reach.
