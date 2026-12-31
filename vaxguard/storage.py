@@ -7,7 +7,7 @@ from uuid import uuid4
 from alembic import command
 from alembic.config import Config
 from alembic.script import ScriptDirectory
-from sqlalchemy import Connection, Engine, URL, create_engine, event, text
+from sqlalchemy import URL, Connection, Engine, create_engine, event, text
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,19 +30,37 @@ def engine_for(path: Path) -> Engine:
     return engine
 
 
-def audit(conn: Connection, actor: str, action: str, target: str, *,
-          outcome: str = "success", changes: dict | None = None,
-          correlation_id: str | None = None) -> None:
+def audit(
+    conn: Connection,
+    actor: str,
+    action: str,
+    target: str,
+    *,
+    outcome: str = "success",
+    changes: dict | None = None,
+    correlation_id: str | None = None,
+) -> None:
     # Only allow explicitly reviewed fields into audit payloads.
-    safe = {k: v for k, v in (changes or {}).items()
-            if k in {"revision", "status", "role", "capacity"} and
-            isinstance(v, (str, int, float))}
-    conn.execute(text("""INSERT INTO audit_event
+    safe = {
+        k: v
+        for k, v in (changes or {}).items()
+        if k in {"revision", "status", "role", "capacity"}
+        and isinstance(v, (str, int, float))
+    }
+    conn.execute(
+        text("""INSERT INTO audit_event
         (occurred_at,actor,action,target,outcome,correlation_id,changes)
         VALUES (:time,:actor,:action,:target,:outcome,:cid,:changes)"""),
-        dict(time=datetime.now(UTC).isoformat(), actor=actor, action=action,
-             target=target, outcome=outcome, cid=correlation_id or uuid4().hex,
-             changes=json.dumps(safe, allow_nan=False)))
+        dict(
+            time=datetime.now(UTC).isoformat(),
+            actor=actor,
+            action=action,
+            target=target,
+            outcome=outcome,
+            cid=correlation_id or uuid4().hex,
+            changes=json.dumps(safe, allow_nan=False),
+        ),
+    )
 
 
 def migrate(path: Path) -> None:
@@ -55,16 +73,25 @@ def migrate(path: Path) -> None:
             cfg = config()
             cfg.attributes["connection"] = conn
             command.upgrade(cfg, "head")
-            audit(conn, "system", "setup", "database",
-                  changes={"revision": ScriptDirectory.from_config(cfg).get_current_head()})
+            audit(
+                conn,
+                "system",
+                "setup",
+                "database",
+                changes={
+                    "revision": ScriptDirectory.from_config(cfg).get_current_head()
+                },
+            )
     finally:
         engine.dispose()
 
 
 def check(db: sqlite3.Connection) -> None:
     head = ScriptDirectory.from_config(config()).get_current_head()
-    if (db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]
-            or db.execute("PRAGMA foreign_key_check").fetchone()
-            or db.execute("SELECT version_num FROM alembic_version").fetchall() != [(head,)]):
+    if (
+        db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]
+        or db.execute("PRAGMA foreign_key_check").fetchone()
+        or db.execute("SELECT version_num FROM alembic_version").fetchall() != [(head,)]
+    ):
         raise ValueError("Invalid database or revision")
     db.execute("SELECT id, actor, action, target, changes FROM audit_event LIMIT 1")

@@ -7,3 +7,7 @@ Validate schema, finite values, units, timestamp tolerance and membership server
 Restrict file access via Windows permissions. Exclude credentials, raw imports and patient information from logs. Record authentication, grants, configuration, assignments, stock, custody, approvals, repairs, incidents, imports and exports. Provide no audit edit API. Local machine administrators can alter files. Offline backup confidentiality, device identity assurance, independent audit retention, real delivery, regulatory review and clinical validation remain deployment gaps.
 
 Apply vaccine-specific approved profiles. Demonstration thresholds are illustrative. Uncertain history remains visible for human review. Predictions cannot override deterministic alarms or authorise use, destruction or movement.
+
+## Local implementation boundary
+
+Actual loopback controls include a host allowlist, strict HttpOnly cookies, mandatory custom header plus origin verification on writes, no cross-origin permission, Argon2id, server-checked session expiry, IP login throttling, signed tokens and scope checks. Separate cookie names and random keys isolate training sessions. This prototype does not supply network TLS, distributed rate limiting, independent audit retention, per-device request quotas or full Content Security Policy enforcement. Admin is responsible for physical access, backup storage and protection of local credentials.

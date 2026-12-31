@@ -9,3 +9,8 @@
 - D07 — Proposed essential scope and two enhancements in IMPLEMENTATION_PLAN.md. Full predictive maintenance deferred for lack of representative labels. No scope approved yet.
 
 - D08 — User approved Phase 2, D02–D07, essentials plus QR passport and paired replay. Verify and merge each milestone by PR into develop. Main and release remain gated.
+D09 — Serve static Next.js export on the loopback API origin. Rotate signing key on every restart and require same-origin custom headers for writes.
+
+- D10 — M11 uses a local least-squares forecast in Python with a configurable noise floor. Retain direct trend and residual values. The synthetic evaluation in VERIFICATION.md documents misses and false alarms.
+- D11 — Benchmark results motivated one selected history chart plus one snapshot per other sensor. WebSocket refresh and fallback polling fetch authorized snapshots.
+- D12 — The implementation and validation boundaries are recorded in API.md, DATABASE.md, SECURITY.md and VERIFICATION.md. Keep the SRS targets visible for future review.

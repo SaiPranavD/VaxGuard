@@ -1,23 +1,87 @@
+import secrets
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 
 from alembic.script import ScriptDirectory
 from fastapi import FastAPI, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 
-from .storage import ROOT, config
+from . import auth
+from .storage import ROOT, config, engine_for
 
 
-def create_app(database: Path) -> FastAPI:
-    app = FastAPI(title="VaxGuard AI", docs_url=None, redoc_url=None, openapi_url=None)
+def create_app(database: Path, demo=False, background=False) -> FastAPI:
+    from contextlib import asynccontextmanager
+    from threading import Event, Thread
+
+    from .telemetry import worker
+
+    @asynccontextmanager
+    async def lifespan(app):
+        stop = Event()
+        thread = Thread(target=worker, args=(app.state.engine, stop, demo), daemon=True)
+        if background:
+            thread.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            if background:
+                thread.join()
+            app.state.engine.dispose()
+
+    app = FastAPI(
+        lifespan=lifespan,
+        title="VaxGuard AI",
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
     expected = ScriptDirectory.from_config(config()).get_current_head()
+    from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+    app.add_middleware(
+        TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+    )
+    app.state.cookie = "vg_demo" if demo else "vg"
+    app.state.demo = demo
+    app.state.sockets = 0
+    app.state.key = secrets.token_bytes(32)
+    app.state.engine = engine_for(database)
+    app.state.dummy = auth.hasher.hash(secrets.token_hex())
+    app.include_router(auth.router)
+
+    from sqlalchemy.exc import OperationalError
+
+    @app.exception_handler(OperationalError)
+    async def unavailable(request, exc):
+        return JSONResponse({"detail": "Storage unavailable. Check diagnostics."}, 503)
+
+    @app.exception_handler(IntegrityError)
+    async def conflict(request, exc):
+        return JSONResponse({"detail": "Conflicting record"}, 409)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request, exc):
+        return JSONResponse(
+            {
+                "detail": "Invalid fields: "
+                + ", ".join(str(e["loc"][-1]) for e in exc.errors() if e["loc"])
+            },
+            422,
+        )
 
     @app.get("/api/v1/health")
     def health(response: Response) -> dict[str, str]:
         try:
             uri = database.resolve().as_uri() + "?mode=ro"
             with closing(sqlite3.connect(uri, uri=True, timeout=1)) as db:
-                if db.execute("SELECT version_num FROM alembic_version").fetchall() == [(expected,)]:
+                if db.execute("SELECT version_num FROM alembic_version").fetchall() == [
+                    (expected,)
+                ]:
                     db.execute("SELECT id FROM audit_event LIMIT 1")
                     return {"status": "ready"}
         except sqlite3.Error:
@@ -25,7 +89,35 @@ def create_app(database: Path) -> FastAPI:
         response.status_code = 503
         return {"status": "unavailable"}
 
+    from . import registry
+
+    app.include_router(registry.router)
+    from . import telemetry
+
+    app.include_router(telemetry.router)
+    from . import monitor
+
+    app.include_router(monitor.router)
+    from . import incidents
+
+    app.include_router(incidents.router)
+    from . import inventory
+
+    app.include_router(inventory.router)
+    from . import transport
+
+    app.include_router(transport.router)
+    from . import reports
+
+    app.include_router(reports.router)
+    from . import study
+
+    app.include_router(study.router)
+    if (ROOT / "out" / "index.html").exists():
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/", StaticFiles(directory=ROOT / "out", html=True))
     return app
 
 
-app = create_app(ROOT / "data" / "local.sqlite")
+app = create_app(ROOT / "data" / "local.sqlite", background=True)

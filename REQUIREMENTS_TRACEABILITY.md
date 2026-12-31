@@ -1,5 +1,5 @@
 # Requirements coverage
-Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (isolated foundation restore). Full operational restore and all other acceptance tests remain pending. TC numbers match source identifiers. UC references inherit their linked FR tests.
+Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (isolated foundation restore). See VERIFICATION.md for executed coverage and remaining gaps. TC numbers match source identifiers. UC references inherit their linked FR tests.
 |ID|Planned owner|Test|Expected outcome|
 |---|---|---|---|
 |FR-01|Registry|TC-FR-01|Register facilities, refrigerators and unique sensor IDs; assign responsible staff.|
@@ -50,3 +50,36 @@ Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (
 |BR-08|Quality|TC-BR-08|Held stock cannot issue after transfer until QC release.|
 |BR-09|Custody|TC-BR-09|Dispatch alone never records destination acceptance.|
 |BR-10|Rules|TC-BR-10|Gap prevents continuous exposure inference.|
+
+M2 — FR-03 and FR-04 implemented. Six pytest passes including Edge login, negative permissions, expiry and revocation. Next build passed.
+
+M3 — FR-01 and FR-16 registry and policy checks passed including credential secrecy, duplicate sensor and stale version. Unit limits and capacity set at registration. Build and suite passed.
+
+M4 — FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credentials, archival, pause, engine reopen and demo reset isolation. Scenario outcomes depend on later modules. Full build and suite passed.
+
+M5 — FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suite passed.
+
+M6 — FR-08 to FR-10. Fixed delayed escalation when a second critical reason arrives. Sustained escalation, single incident, duplicate deadline, acknowledgement and blocked early closure tested. Build and regression suite passed.
+
+M7 — FR-11 FR-12 FR-21. Concurrent competing debits, stock conservation, protective hold and blocked release tested. Build and regression suite passed.
+
+M8 — FR-14 FR-22 BR-09. Tested insufficient capacity, split dispatch, approval, transit exposure, receipt with hold and duplicate rejection. Build and suite passed.
+
+M9 — FR-07. Synthetic warming and cooling, flat, sparse gap and forced model failure tests. Deterministic critical alarm survived. Build and suite passed.
+
+M10 — FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay provenance, ten report queries and spreadsheet escape. Build and suite passed.
+
+## Evidence index
+
+|Requirements|Implementation|Executed suites|
+|---|---|---|
+|FR-01–04, FR-16, NFR-01–02|auth, registry|access, registry, boundaries, monitor|
+|FR-05–07, FR-17–20, FR-25, IF-01–02, IF-04|telemetry, monitor, analysis, app/Monitor|browser, monitor, telemetry, worker, analysis|
+|FR-08–10, FR-23, BR-02–04, BR-10|incidents and telemetry|response, boundaries, worker, walkthrough|
+|FR-11–12, FR-14, FR-21–22, BR-01, BR-05–06, BR-08–09|inventory, transport, study|stock, transport, walkthrough|
+|FR-13, FR-15, FR-24, BR-07, IF-03|reports, storage|reports, foundation|
+|NFR-03–09|worker, UI and database|benchmark.py, browser, foundation, worker, telemetry|
+
+These mappings identify relevant coverage. They do not certify every alternative or non-functional target. See VERIFICATION.md.
+
+M11 — 22 tests passed on clean and offline Windows installs. Production builds passed. Exercised headless alerts, crash recovery, shipment and quality workflow, QR, paired replay, browser and 3 accelerated benchmarks. See VERIFICATION.md for remaining limits.

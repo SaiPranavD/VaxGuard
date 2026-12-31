@@ -1,3 +1,20 @@
+## Implemented interface in the academic prototype
+
+The design below is the target contract. Current routes use /api/v1, JSON with direct objects or arrays and FastAPI detail errors. The deployed local API uses Unix seconds for sensor, simulation and operational timestamps. Audit events use ISO UTC. Every write needs X-VaxGuard set to 1. Use the session cookie for staff and X-Device-Key for devices.
+
+|Read model|Write actions|
+|---|---|
+|GET /sessions/current, /users|POST /sessions, DELETE /sessions/current, POST /users, PATCH /users/{name}|
+|GET /registry|POST /facilities, /equipment, /settings, /limits|
+|GET /monitor?selected=A, WebSocket /events|POST /readings with sensor_id, message_id, observed_at, temperature_c and optional power, door_open, humidity_pct, battery_pct|
+|GET /system|POST /simulation on demo only|
+|GET /incidents|POST /actions|
+|GET /inventory, /passport?lot=TRAIN-01|POST /batches, /adjustments, /decisions|
+|GET /transport|POST /shipments, /custody|
+|GET /reports?kind=temperature and optional site, start, end, export|POST /imports (raw UTF-8), /imports/{digest}/{speed}|
+|GET /comparison with sensor, first, second, quantity|Demo only|
+
+The UI reads field types, options and defaults from authorized form descriptions. A socket refreshes scoped snapshots instead of sending a domain event stream. Duplicate detection uses device message IDs, adjustment references, state transitions and database uniqueness. A universal command-key middleware and cursor pagination are not implemented.
 # Proposed contracts
 
 Prefix /api/v1. JSON responses contain data and request_id, list responses add next_cursor. Accept facility_id, from, to, severity, sort and bounded limit. UTC ISO 8601 with explicit offset on input. POST creates return 201, actions and GET return 200, queued work 202. Errors contain code, safe message, field_errors and request_id. Use 401 for invalid session, 403 for prohibited action, 404 for hidden object, 409 for version or transition conflict, 413 for size, 422 for invalid fields, 429 for throttling and 503 for persistence failure. Require Idempotency-Key on commands and expected_version for state changes.

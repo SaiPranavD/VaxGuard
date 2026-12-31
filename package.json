@@ -1,0 +1,35 @@
+{
+  "name": "vaxguard",
+  "version": "1.0.0",
+  "description": "Intelligent Vaccine Cold Chain Management System · Academic demonstration · Phase 2 development",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "next build --webpack"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaiPranavD/VaxGuard.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/SaiPranavD/VaxGuard/issues"
+  },
+  "homepage": "https://github.com/SaiPranavD/VaxGuard#readme",
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
