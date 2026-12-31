@@ -1,12 +1,17 @@
-# Phase 2 in progress
+# VaxGuard AI status
 
-User approved essential milestones plus QR passport and paired replay, including D08. Merge every verified milestone by PR into develop. No main integration or release.
+The approved academic scope covers M1–M11 plus QR passport and paired replay. User approval covers verified PR merges into develop. No main integration, external deployment or release authorised.
 
+## Current handoff
+
+Use DEMO.md for operations, VERIFICATION.md for performance, test evidence and limitations, and API.md for the actual route table. Clean setup and offline rebuild passed. The application includes a local monitoring worker, a separate training service, six roles and the integrated transfer and quality review flow. The end-to-end API drill and browser navigation tests are distinct. The full set of original acceptance targets has not been certified.
+
+Remaining verification includes the sustained wall-clock performance protocol, a full independent security and accessibility review and any future real-world validation. Principal implementation limitations are local-only notifications, one slice per shipment, operating hours reviewed by the operator, a 1,000-row report window and storage monitoring for protected records.
 ## M1 verified
 
 Windows Python 3.12.10 clean install in a separate directory and offline rerun in workspace succeeded. Three tests passed in both environments. Live loopback health returned 200 ready and Uvicorn shut down cleanly. See README for commands. M1 covers infrastructure only.
 
-Next is M2 sessions, role enforcement, facility scopes, revocation and access tests. No user accounts, frontend, monitoring worker or clinical workflow yet. Open issues include the Starlette test client deprecation warning, operational-scale restoration, SQLite load limits, dataset rights and unattended notification reach.
+M2 and later checkpoints follow.
 
 ## M2 • Staff access and revocable sessions
 
@@ -43,3 +48,7 @@ FR-07. Synthetic warming and cooling, flat, sparse gap and forced model failure 
 ## M10 • Validate and replay CSV with scoped reporting
 
 FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay provenance, ten report queries and spreadsheet escape. Build and suite passed. Next: M11 integration.
+
+## M11 • Verify integrated cold chain drill, QR passport and paired replay
+
+22 tests passed on clean and offline Windows installs. Production builds passed. Exercised headless alerts, crash recovery, shipment and quality workflow, QR, paired replay, browser and 3 accelerated benchmarks. See VERIFICATION.md for remaining limits. Next: Human review before any release.

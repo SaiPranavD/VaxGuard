@@ -1,6 +1,8 @@
 # VaxGuard AI
 
-Intelligent Vaccine Cold Chain Management System · Academic demonstration · Phase 2 development
+Intelligent Vaccine Cold Chain Management System · Academic demonstration · Local academic prototype
+
+For a guided run see [the demonstration guide](DEMO.md). For test results and limitations see [verification](VERIFICATION.md).
 
 Start with the [product walkthrough](PRD.md) and [scope, effort and roadmap](IMPLEMENTATION_PLAN.md). The proposed release candidate covers the baseline and operational extensions plus a QR passport and paired scenario replay. Scope approved. Release remains gated.
 
@@ -19,7 +21,7 @@ Use Python 3.12.10 and PowerShell from the repository root on NTFS. The first se
 .\start.ps1
 ~~~
 
-Check http://127.0.0.1:8000/api/v1/health and stop with Ctrl+C. A 503 means the database is absent, inaccessible or out of date. Check file access and migration output. Health only covers the database foundation. No dashboard or monitoring worker yet.
+Check http://127.0.0.1:8000/api/v1/health and stop with Ctrl+C. A 503 means the database is absent, inaccessible or out of date. Check file access and migration output. Health checks storage readiness. The backend serves the built UI and runs the worker. Administrative diagnostics are under System.
 
 ~~~powershell
 $python = '.\.venv\Scripts\python.exe'

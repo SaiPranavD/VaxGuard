@@ -24,3 +24,4 @@ VaxGuard AI SRS.docx
 out/
 next-env.d.ts
 *.tsbuildinfo
+.ruff_cache/
