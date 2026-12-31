@@ -23,3 +23,7 @@ FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credentials, a
 ## M5 • Live scoped monitor and temperature chart
 
 FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suite passed. Next: M6 rules.
+
+## M6 • Route excursions and track corrective action
+
+FR-08 to FR-10. Fixed delayed escalation when a second critical reason arrives. Sustained escalation, single incident, duplicate deadline, acknowledgement and blocked early closure tested. Build and regression suite passed. Next: M7 quality.

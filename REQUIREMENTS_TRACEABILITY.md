@@ -58,3 +58,5 @@ M3 — FR-01 and FR-16 registry and policy checks passed including credential se
 M4 — FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credentials, archival, pause, engine reopen and demo reset isolation. Scenario outcomes depend on later modules. Full build and suite passed.
 
 M5 — FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suite passed.
+
+M6 — FR-08 to FR-10. Fixed delayed escalation when a second critical reason arrives. Sustained escalation, single incident, duplicate deadline, acknowledgement and blocked early closure tested. Build and regression suite passed.

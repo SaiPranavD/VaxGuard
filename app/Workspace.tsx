@@ -7,7 +7,7 @@ const label=(s:string)=>s.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase())
 export default function Workspace({page,run}:{page:string,run:(task:()=>Promise<void>)=>void}){
  const [data,set]=useState<any>(),[message,say]=useState("")
  async function load(){set(await api(page.toLowerCase()))}
- useEffect(()=>{run(load)},[])
+ useEffect(()=>{run(load);const timer=setInterval(()=>run(load),4000);return ()=>clearInterval(timer)},[])
  if(!data)return <p>Loading records…</p>
  return <>{message&&<section role="status">{message}</section>}
  {data.forms?.map((form:Spec)=><section key={form.path+JSON.stringify(form.values)}>
