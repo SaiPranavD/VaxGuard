@@ -35,7 +35,7 @@ export default function Page(){
  async function run(task:()=>Promise<void>){fail("");try{await task()}catch(e){fail((e as Error).message)}}
  useEffect(()=>{const clear=()=>{set(null);go("Registry")};window.addEventListener("signedout",clear)
  api("sessions/current").then(set).catch(clear);return ()=>window.removeEventListener("signedout",clear)},[])
- return <><header><strong>✚ VaxGuard <span>AI</span></strong>{me&&<>{me.login} · {me.role} · {me.site}
+ return <><header><strong suppressHydrationWarning>{typeof location!=="undefined"&&location.port==="8010"?"DEMO · ":""}✚ VaxGuard <span>AI</span></strong>{me&&<>{me.login} · {me.role} · {me.site}
  <button onClick={()=>run(async()=>{await api("sessions/current",undefined,"DELETE");set(null)})}>Sign out</button></>}</header>
  <main>{error&&<div role="alert">{error}</div>}
  {!me?<section className="login"><small>COLD CHAIN OPERATIONS</small><h1>Staff sign in</h1>
@@ -44,7 +44,7 @@ export default function Page(){
  <label>Password<input name="password" type="password" autoComplete="current-password" required/></label>
  <button>Sign in</button></form></section>:<>
  <h1>Operations</h1>
- <nav>{[...(me.role==="SA"?["Access"]:[]),...("SA FM CO".split(" ").includes(me.role)?["Registry"]:[])].map(p=><button className={page===p?"active":""} key={p} onClick={()=>go(p)}>{p}</button>)}</nav>
+ <nav>{[...[...(me.role==="SA"?["Access"]:[]),...("SA".split(" ").includes(me.role)?["System"]:[])],...("SA FM CO".split(" ").includes(me.role)?["Registry"]:[])].map(p=><button className={page===p?"active":""} key={p} onClick={()=>go(p)}>{p}</button>)}</nav>
  {page!=="Access"&&<Workspace key={page} page={page} run={run}/>}
  {page==="Access"&&me.role==="SA"&&<Access me={me} run={run}/>}
  </>}</main><footer>Academic demonstration · For training only</footer></>

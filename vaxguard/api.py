@@ -13,9 +13,28 @@ from .storage import ROOT, config, engine_for
 from . import auth
 
 
-def create_app(database: Path) -> FastAPI:
-    app = FastAPI(title="VaxGuard AI", docs_url=None, redoc_url=None, openapi_url=None)
+def create_app(database: Path, demo=False, background=False) -> FastAPI:
+    from contextlib import asynccontextmanager
+    from threading import Event, Thread
+    from .telemetry import worker
+
+    @asynccontextmanager
+    async def lifespan(app):
+        stop=Event()
+        thread=Thread(target=worker,args=(app.state.engine,stop),daemon=True)
+        if background:
+            thread.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            if background:
+                thread.join()
+            app.state.engine.dispose()
+
+    app = FastAPI(lifespan=lifespan,title="VaxGuard AI", docs_url=None, redoc_url=None, openapi_url=None)
     expected = ScriptDirectory.from_config(config()).get_current_head()
+    app.state.demo=demo
     app.state.key = secrets.token_bytes(32)
     app.state.engine = engine_for(database)
     app.state.dummy = auth.hasher.hash(secrets.token_hex())
@@ -44,10 +63,12 @@ def create_app(database: Path) -> FastAPI:
 
     from . import registry
     app.include_router(registry.router)
+    from . import telemetry
+    app.include_router(telemetry.router)
     if (ROOT / "out" / "index.html").exists():
         from fastapi.staticfiles import StaticFiles
         app.mount("/", StaticFiles(directory=ROOT / "out", html=True))
     return app
 
 
-app = create_app(ROOT / "data" / "local.sqlite")
+app = create_app(ROOT / "data" / "local.sqlite", background=True)
