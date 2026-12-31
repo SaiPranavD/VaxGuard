@@ -50,3 +50,5 @@ Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (
 |BR-08|Quality|TC-BR-08|Held stock cannot issue after transfer until QC release.|
 |BR-09|Custody|TC-BR-09|Dispatch alone never records destination acceptance.|
 |BR-10|Rules|TC-BR-10|Gap prevents continuous exposure inference.|
+
+M2 — FR-03 and FR-04 implemented. Six pytest passes including Edge login, negative permissions, expiry and revocation. Next build passed.

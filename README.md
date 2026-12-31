@@ -29,3 +29,7 @@ $python = '.\.venv\Scripts\python.exe'
 ~~~
 
 Choose fresh names for each run. Keep the SHA-256 sidecar with the snapshot. Restore checks the current schema version, integrity, foreign keys and checksum before publishing a separate database. A checksum detects accidental damage only. Keep backups access-controlled. The service continues using data/local.sqlite. No automatic switch or overwrite occurs.
+
+## Access
+
+Install Node with npm (tested with Node 26) before setup. After setup run .\.venv\Scripts\python -m vaxguard.admin once to choose the initial admin password. Start the service and visit http://127.0.0.1:8000/ with login admin. Sessions expire after an hour or on restart. Rebuild UI edits with npm run build before restarting. Browser tests use locally installed Edge.

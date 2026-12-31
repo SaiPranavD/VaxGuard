@@ -21,3 +21,6 @@ data/
 backups/
 VaxGuard AI SRS.docx
 ~$*
+out/
+next-env.d.ts
+*.tsbuildinfo
