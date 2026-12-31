@@ -35,3 +35,7 @@ FR-11 FR-12 FR-21. Concurrent competing debits, stock conservation, protective h
 ## M8 • Reserve compatible storage and transfer custody
 
 FR-14 FR-22 BR-09. Tested insufficient capacity, split dispatch, approval, transit exposure, receipt with hold and duplicate rejection. Build and suite passed. Next: M9 forecast.
+
+## M9 • Explain projected temperature crossings
+
+FR-07. Synthetic warming and cooling, flat, sparse gap and forced model failure tests. Deterministic critical alarm survived. Build and suite passed. Next: M10 data.

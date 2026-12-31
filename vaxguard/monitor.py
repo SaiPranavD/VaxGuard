@@ -28,6 +28,8 @@ def monitor(c=DB,u=U):
         last=history[0] if history else None
         x["status"]="Stale" if not last or at-last["at"]>=p.heartbeat_s else (
             "Critical" if not last["power"] or not x["low"]<=last["temp"]<=x["high"] else "Normal")
+        predictions=rows(c,"SELECT * FROM predictions WHERE sensor=?",x["sensor"])
+        x["forecast"]=predictions[0] if predictions and x["status"]!="Stale" else None
     return dict(units=units,at=at,simulation=bool(clock(c)))
 
 
