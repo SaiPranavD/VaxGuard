@@ -83,3 +83,25 @@ M10 — FR-13 FR-15 and report queries. Tested invalid headers, duplicates, repl
 These mappings identify relevant coverage. They do not certify every alternative or non-functional target. See VERIFICATION.md.
 
 M11 — 22 tests passed on clean and offline Windows installs. Production builds passed. Exercised headless alerts, crash recovery, shipment and quality workflow, QR, paired replay, browser and 3 accelerated benchmarks. See VERIFICATION.md for remaining limits.
+
+## Proposed public extension · unimplemented and untested
+
+|Requirement|Planned component|Acceptance case|
+|---|---|---|
+|FR-26|Public home|TC-FR-26|
+|FR-27|Service discovery|TC-FR-27|
+|FR-28|Public tracking|TC-FR-28|
+|FR-29|Quotes|TC-FR-29|
+|FR-30|Bookings|TC-FR-30|
+|FR-31|Customer identity|TC-FR-31|
+|FR-32|Operational fulfillment|TC-FR-32|
+|FR-33|Shipment evidence|TC-FR-33|
+|FR-34|Notifications|TC-FR-34|
+|FR-35|Support|TC-FR-35|
+|FR-36|Employee entry|TC-FR-36|
+|NFR-10|Offline presentation|TC-NFR-10|
+|NFR-11|Responsive access|TC-NFR-11|
+|NFR-12|Consistency|TC-NFR-12|
+|BR-11|Commerce boundary|TC-BR-11|
+|BR-12|Privacy|TC-BR-12|
+|BR-13|Truthful presentation|TC-BR-13|

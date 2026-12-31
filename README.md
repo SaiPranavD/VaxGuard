@@ -39,3 +39,7 @@ Install Node with npm (tested with Node 26) before setup. After setup run .\.ven
 ## Training
 
 Run .\demo.ps1 on port 8010 for a separate demo database. Sign in as admin or a role followed by East or West (for example COEast). Training password is Training-only-01. Never use this password for normal accounts. In System select a drill and speed. Reset requires RESET-DEMO and clears simulated history. Normal service on port 8000 only accepts device credentials. Use Unix seconds for observed_at and include X-VaxGuard: 1 and X-Device-Key on POST /api/v1/readings.
+
+## Proposed next phase
+
+[Public website and customer experience](CUSTOMER_EXPERIENCE.md) describes the proposed visitor, customer and employee journeys. The current M11 build still opens to staff sign-in. The expansion is pending approval.

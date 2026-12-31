@@ -14,3 +14,7 @@ D09 — Serve static Next.js export on the loopback API origin. Rotate signing k
 - D10 — M11 uses a local least-squares forecast in Python with a configurable noise floor. Retain direct trend and residual values. The synthetic evaluation in VERIFICATION.md documents misses and false alarms.
 - D11 — Benchmark results motivated one selected history chart plus one snapshot per other sensor. WebSocket refresh and fallback polling fetch authorized snapshots.
 - D12 — The implementation and validation boundaries are recorded in API.md, DATABASE.md, SECURITY.md and VERIFICATION.md. Keep the SRS targets visible for future review.
+
+- D13 — Pending approval. Public root, separate customer and staff experiences, shared operational records and one database per environment. No external deployment.
+- D14 — Pending approval. Accept guest enquiries and tracking, require verified customer access to submit bookings, and use manager-issued simulated quotes. An approved booking links to the existing transport workflow. Keep all safety approvals independent.
+- D15 — Pending approval. Use original local photography or licensed assets with documented provenance. No fabricated performance, credentials or business relationships.

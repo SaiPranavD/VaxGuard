@@ -313,3 +313,27 @@ VaxGuard AI demonstrates end-to-end cold chain monitoring and early warning. Spe
 **BR-09** — Preserve dispatching custody responsibility until destination acceptance. Record the carrier separately. Facility manager approves relocation and QC co-signs held stock.
 
 **BR-10** — A single outside reading triggers a warning. Sustained exposure requires consecutive valid samples outside the same bound for the configured duration. A gap interrupts proof of continuity and opens a separate unknown interval for review. Never clear a hold on recovery alone.
+
+## 12 Proposed public and customer requirements
+
+The original SRS and §11 continue to apply. UC-11 to UC-14 are defined in [the customer experience specification](CUSTOMER_EXPERIENCE.md). All rows below await scope approval.
+
+|ID|Area|Required behavior and acceptance|
+|---|---|---|
+|FR-26|Public home|Open / without authentication. All twelve homepage tasks and topics in CUSTOMER_EXPERIENCE.md are reachable, including both portal entries. Refresh preserves each route.|
+|FR-27|Service discovery|Open each service detail and carry the selected service into a quote or booking. No decorative action is clickable without a working destination.|
+|FR-28|Public tracking|Resolve an active share code to the current masked phase. Invalid and revoked codes return identical neutral outcomes without disclosing shipment existence.|
+|FR-29|Quotes|Submit a validated guest or customer request. Staff issue a priced, expiring simulated revision. Only its verified owner can accept the current version once.|
+|FR-30|Bookings|Submit directly or convert accepted terms. One confirmed request creates one pending booking. Withdrawal before allocation leaves stock unchanged.|
+|FR-31|Customer identity|Authenticate a staff-provisioned customer and scope lists, details, messages, exports and actions to active membership. Revocation takes effect on the next request.|
+|FR-32|Operational fulfillment|Route to the responsible manager. Confirm one linked shipment only after compatibility, inventory, vehicle and capacity checks. Duplicate approval leaves one reservation.|
+|FR-33|Shipment evidence|Show authorized dispatch-to-receipt temperature history, profile, data gaps and milestones. An excursion identifies affected slices and prompts a neutral customer update. Receipt preserves unresolved holds.|
+|FR-34|Notifications|Persist unread updates for quotes, bookings, handling reviews, dispatch, receipt and support. Worker restart neither loses nor repeats a recipient event.|
+|FR-35|Support|Create a referenced guest enquiry or owned case. An assigned employee can reply and close. Customer can reopen and never sees private notes.|
+|FR-36|Employee entry|Move staff sign-in into Employee Portal. Preserve every M1–M11 feature, scope check, private QR lookup, simulation control and direct navigation.|
+|NFR-10|Offline presentation|After setup disconnect internet. Public content, forms, local assets and both portals work without remote requests. Verify asset rights and simulation labels.|
+|NFR-11|Responsive access|At 360, 768 and 1440 px complete the main tasks by keyboard, with labelled errors, visible focus, no page overflow and text alternatives for charts.|
+|NFR-12|Consistency|Show committed changes in an open authorized view within five seconds under the baseline load. Refresh from persisted state after disconnect. No event reaches another organization.|
+|BR-11|Commerce boundary|Quote acceptance or booking submission cannot move stock, approve relocation, release held doses, charge money or trigger a real shipment.|
+|BR-12|Privacy|A tracking code is read-only and limited to masked milestones. Never grant account or lot access from a public reference or contact email alone.|
+|BR-13|Truthful presentation|Identify training data, estimates and simulated services on all relevant surfaces. Prohibit fabricated commercial claims, certifications, customers, ratings, testimonials and partnerships.|

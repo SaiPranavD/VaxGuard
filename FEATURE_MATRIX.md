@@ -15,3 +15,16 @@ Public evidence only. First two columns describe published capabilities or guida
 |[Sensitech](https://www.sensitech.com/zh/media/SensiWatch_Insights_081320_tcm971-133017.pdf)|Supply chain risk analytics across quality, logistics and security|Broad oversight. Specific prediction method unknown|Compare transit delays with exposure events|
 |[ELPRO](https://www.elpro.com/en/hardware)|Logger options for temperature, humidity, position and multilevel alarms|Flexible hardware. Capabilities vary by device|Declare supported fields and show missing values explicitly|
 |[Tive](https://www.tive.com/)|Cloud shipment alerts and condition/location tracking|Shipment visibility requires tracker connectivity|Associate synthetic waypoints with custody events|
+
+## Customer experience additions
+
+See [research and primary links](RESEARCH.md#public-logistics-extension--phase-1). These are public observations or concept descriptions, not assertions about unavailable features.
+
+|Reference|Stage|Adopt now|Further opportunity|
+|---|---|---|---|
+|UPS Healthcare|Discovery|Service and industry explanations|Guided service selection|
+|BLPL|Enquiry and tracking|Direct quote and lookup tasks|Reuse accepted terms in a booking|
+|Polarline website|Public journey|Image-led service narrative|Interactive handling walkthrough|
+|Polarline Control|Client review|Risk ordering, timeline and limit context|Filtered evidence bundle|
+|Controlant|Response|One operational event history|Leg-by-leg replay|
+|eVIN|Stock planning|Availability, exposure and receipt context|Explain infeasible requests before allocation|

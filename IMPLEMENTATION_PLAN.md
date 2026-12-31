@@ -33,3 +33,21 @@ Essential total **156–242 hours**. Audit starts early because later actions re
 Approved essentials plus QR and paired replay **168–263 hours**, roughly 12–18 weeks at 15 hours/week rounded up. If time is tighter, keep essentials first. Optional and remaining advanced items need separate selection. No live routing, LLM or paid service required.
 
 Phase 2 gates each milestone on integrated UI/API where relevant, persistence, permissions, negative paths, executed tests, fixes, docs and verified Git checkpoint. Phase 3 reruns full verification. Phase 4 requires separate human release approval.
+
+## Proposed public extension · separate approval gate
+
+Estimates are additional focused engineering hours including integration and tests. Use the installed Windows stack, local assets and existing SQLite worker. No cloud subscriptions or new runtime services. Increase disk allowance for bundled imagery and test copies. Recheck memory and latency using the existing benchmark plus public traffic.
+
+|Milestone|Deliverable and dependency|Hours|Exit gate|
+|---|---|---:|---|
+|M12|Shared design components, local photography and service content, route migration and separate customer identity on M11|18–28|Staff regression, keyboard navigation and account isolation|
+|M13|Guest quote intake, claims, manager queue, support and inbox on M12|18–26|Quote expiry, ownership and private replies|
+|M14|Direct and quote-based bookings, staff review, reservation and cancellation rules on M13|20–32|Concurrent approval and stock conservation|
+|M15|Public share codes, customer shipment evidence, temperature timelines and event notifications on M14|18–28|Transit breach, privacy and reconnect tests|
+|M16|Complete homepage activation, offline packaging, accessibility, demos and regression on M12–15|12–20|Every homepage action works, end-to-end drill and verified restore|
+
+**Essential recommendation** · M12–M16, 86–134 hours. Keep the existing root until all public actions are connected. Verify and merge each milestone into develop by PR. Gate release separately.
+
+**Advanced** · A redacted evidence export (6–10 h, M15, temporary file space), custody-leg replay (8–14 h, M15, browser memory) and pre-booking feasibility explanations (6–10 h, M14, indexed availability queries). These improve customer review but require additional privacy and stale-data tests.
+
+**Optional** · Saved shipping templates (4–8 h, M14, local storage tables) and multilingual content (10–18 h, M16, local translations and language review). Defer live maps, payments, external messaging and real carrier integrations. Automatic pricing would require approved tariffs. Manager-issued simulated quotes avoid inventing commercial rates.
