@@ -38,3 +38,24 @@ Prefix /api/v1. JSON responses contain data and request_id, list responses add n
 |WS /events|Authenticated origin, cursor → event_id, kind, entity_id, version and occurred_at. Revalidate scope per event. Gap requires refetch|
 
 Shipment transitions progress from planned to allocated, dispatched, in transit and received. Cancellation before dispatch frees reservations. Receipt requires destination authority and matching quantities. Discrepancies open investigation without closing custody.
+
+## Proposed extension contracts · not implemented
+
+All routes below use /api/v1. POST requests accept explicit validated bodies. Scope comes from the session or narrow tracking grant. Use request keys for retried commands, expected versions on edits, opaque cursors on lists and UTC timestamps for quote validity.
+
+|Endpoint|Contract|
+|---|---|
+|POST /public/track|Secret code → masked milestone, last update and environment only|
+|POST /public/quotes, /public/cases|Bounded contact and request details → reference, private claim instructions and simulated receipt|
+|POST /customer/sessions, DELETE /customer/sessions/current|Provisioned credentials → independent customer session or revocation|
+|POST /customer/claims|One-time secret and verified membership → bound enquiry|
+|GET /customer/quotes, POST /customer/quotes/{id}/accept|Own revisions → accepted current terms or conflict|
+|GET/POST /customer/bookings, POST /customer/bookings/{id}/withdraw|Owned draft or accepted revision → pending request or permitted withdrawal|
+|GET /customer/shipments, /customer/shipments/{id}, /customer/shipments/{id}/history|Scoped milestones, receipt and custody-bounded telemetry with source and gap markers|
+|POST /customer/shipments/{id}/tracking-grants, DELETE /customer/tracking-grants/{id}|Issue once or revoke a time-limited tracking credential|
+|GET /customer/inbox, POST /customer/inbox/{id}/read|Recipient events and read state|
+|GET/POST /customer/cases, POST /customer/cases/{id}/messages|Owned public thread, follow-up or reopen request|
+|GET /employee/requests, POST /employee/quotes/{id}/revisions, POST /employee/bookings/{id}/review|Scoped queues, revised offer, clarification, decline or transactional planning|
+|POST /employee/cases/{id}/actions, /employee/memberships|Explicit public reply or internal note, status transition or administrator-only access change|
+
+Use 201 for new work, 200 for a matching retry, 401 for missing sessions, 403 for prohibited actions, 404 for hidden resources, 409 for stale or incompatible transitions, 422 for invalid fields and 429 for throttling. Never include secret inputs in validation responses.

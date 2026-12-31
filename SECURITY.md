@@ -11,3 +11,9 @@ Apply vaccine-specific approved profiles. Demonstration thresholds are illustrat
 ## Local implementation boundary
 
 Actual loopback controls include a host allowlist, strict HttpOnly cookies, mandatory custom header plus origin verification on writes, no cross-origin permission, Argon2id, server-checked session expiry, IP login throttling, signed tokens and scope checks. Separate cookie names and random keys isolate training sessions. This prototype does not supply network TLS, distributed rate limiting, independent audit retention, per-device request quotas or full Content Security Policy enforcement. Admin is responsible for physical access, backup storage and protection of local credentials.
+
+## Proposed public and customer boundaries
+
+Require an unguessable revocable tracking code in a POST body. Keep codes out of URLs, analytics, access logs and browser storage. Store digests only, rate-limit before lookup and return the same neutral response for invalid, expired or revoked grants. Set private responses to no-store. Provide no public street address, exact route, personal data, lot, temperature, staff notes or QC outcome.
+
+Use separate customer session cookies, audience validation, expiry, CSRF checks and immediate membership revocation. Bind guest claims to independently verified organizations. Validate every nested object and prevent role selection at sign-up. Bound intake size, throttle submissions, encode all customer text, disallow attachments in v1, redact contact information and reject patient information. Limit generic support responses to an acknowledgement until identity is established. Review retention of closed enquiries separately from protected shipment evidence. Public routes remain local. Internet deployment would need separate approval and a fresh security assessment.

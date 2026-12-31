@@ -46,3 +46,27 @@ M9 — FR-07. Synthetic warming and cooling, flat, sparse gap and forced model f
 M10 — FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay provenance, ten report queries and spreadsheet escape. Build and suite passed.
 
 M11 — 22 tests passed on clean and offline Windows installs. Production builds passed. Exercised headless alerts, crash recovery, shipment and quality workflow, QR, paired replay, browser and 3 accelerated benchmarks. See VERIFICATION.md for remaining limits.
+
+## Public extension · planned tests only
+
+Use two organizations sharing a facility, another facility, all six staff roles, a revoked membership, existing internal shipments and a disposable training database. Each case inherits SRS §12 acceptance criteria.
+
+- **TC-FR-26** · Public home. Open / without authentication. All twelve homepage tasks and topics in CUSTOMER_EXPERIENCE.md are reachable, including both portal entries. Refresh preserves each route.
+- **TC-FR-27** · Service discovery. Open each service detail and carry the selected service into a quote or booking. No decorative action is clickable without a working destination.
+- **TC-FR-28** · Public tracking. Resolve an active share code to the current masked phase. Invalid and revoked codes return identical neutral outcomes without disclosing shipment existence.
+- **TC-FR-29** · Quotes. Submit a validated guest or customer request. Staff issue a priced, expiring simulated revision. Only its verified owner can accept the current version once.
+- **TC-FR-30** · Bookings. Submit directly or convert accepted terms. One confirmed request creates one pending booking. Withdrawal before allocation leaves stock unchanged.
+- **TC-FR-31** · Customer identity. Authenticate a staff-provisioned customer and scope lists, details, messages, exports and actions to active membership. Revocation takes effect on the next request.
+- **TC-FR-32** · Operational fulfillment. Route to the responsible manager. Confirm one linked shipment only after compatibility, inventory, vehicle and capacity checks. Duplicate approval leaves one reservation.
+- **TC-FR-33** · Shipment evidence. Show authorized dispatch-to-receipt temperature history, profile, data gaps and milestones. An excursion identifies affected slices and prompts a neutral customer update. Receipt preserves unresolved holds.
+- **TC-FR-34** · Notifications. Persist unread updates for quotes, bookings, handling reviews, dispatch, receipt and support. Worker restart neither loses nor repeats a recipient event.
+- **TC-FR-35** · Support. Create a referenced guest enquiry or owned case. An assigned employee can reply and close. Customer can reopen and never sees private notes.
+- **TC-FR-36** · Employee entry. Move staff sign-in into Employee Portal. Preserve every M1–M11 feature, scope check, private QR lookup, simulation control and direct navigation.
+- **TC-NFR-10** · Offline presentation. After setup disconnect internet. Public content, forms, local assets and both portals work without remote requests. Verify asset rights and simulation labels.
+- **TC-NFR-11** · Responsive access. At 360, 768 and 1440 px complete the main tasks by keyboard, with labelled errors, visible focus, no page overflow and text alternatives for charts.
+- **TC-NFR-12** · Consistency. Show committed changes in an open authorized view within five seconds under the baseline load. Refresh from persisted state after disconnect. No event reaches another organization.
+- **TC-BR-11** · Commerce boundary. Quote acceptance or booking submission cannot move stock, approve relocation, release held doses, charge money or trigger a real shipment.
+- **TC-BR-12** · Privacy. A tracking code is read-only and limited to masked milestones. Never grant account or lot access from a public reference or contact email alone.
+- **TC-BR-13** · Truthful presentation. Identify training data, estimates and simulated services on all relevant surfaces. Prohibit fabricated commercial claims, certifications, customers, ratings, testimonials and partnerships.
+
+Run Playwright from / through quote, staff issue, customer acceptance, booking, staff planning, dispatch, simulated transit breach and receipt. Compare the anonymous, customer and employee views against the same shipment ID without exposing that ID publicly. Assert a single stock debit, one notice per audience and no automatic disposition. Race two approvals, kill the worker between commit and delivery, retry, then revoke tracking and customer access. Verify foreign IDs, stale revisions, expired codes, copied QR links, oversized forms, hostile text, support note leakage and disconnected browsers. Repeat prior regression suites and validate a populated M11 database upgrade and isolated restore. Record actual results before each PR.

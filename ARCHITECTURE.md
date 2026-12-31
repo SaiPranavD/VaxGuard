@@ -34,3 +34,26 @@ Use React, TypeScript, Tailwind, shadcn/ui and Recharts with local fonts. One Fa
 |Patterns, summaries and what-if|Group recurring faults, render timeline templates and replay paired scenarios|Local SQL and bounded replay. Compare with source events and fixed seeds. Results depend on scenario assumptions|
 
 Use pandas and scikit-learn only for evaluation or a justified challenger. Hold out entire devices and later periods, separate seeds, prohibit future features. Report event precision, recall, false alarms per device-day, median lead time, crossing-time MAE on matched events and abstention rate. Count missed events separately. Freeze horizon and matching rule before testing. Forecast exceptions mark unavailable and leave deterministic processing intact.
+
+## Proposed extension · three entry points
+
+Serve static Next.js routes /, /services, /track, /quote, /book, /support, /customer and /employee through the existing loopback FastAPI service. Support direct navigation and reload for exported paths. Move existing staff entry and preserve authenticated QR deep links. Never send a QR lot lookup to anonymous tracking. Keep one SQLite database per environment shared by all three views. Preserve separate keys, cookies, training records and reset protection between environments.
+
+```mermaid
+flowchart LR
+  Public[Public site] --> API[FastAPI]
+  Customer[Customer portal] --> API
+  Employee[Employee portal] --> API
+  API --> Scope[Session and ownership checks]
+  Scope --> Cases[Quotes bookings and support]
+  Cases --> Transport[Existing inventory and shipment services]
+  Worker[Sensor worker] --> Incidents[Rules incidents and QC]
+  Transport --> DB[(Shared SQLite)]
+  Incidents --> DB
+  Cases --> DB
+  DB --> Views[Scoped timelines and inbox]
+  Views --> Customer
+  Views --> Employee
+```
+
+Extract transport planning from its route into a transaction-aware service reused by booking approval and staff planning. Append the source event, audit entry and durable audience-specific notification in the same transaction. The local worker retries pending notifications using a unique event and recipient key. Refresh authorized views after commit and reload on reconnect. Customer updates use a new scoped channel or authenticated polling. Existing staff socket access remains restricted. Anonymous tracking reads a small allowlisted projection on demand. No external services are required.

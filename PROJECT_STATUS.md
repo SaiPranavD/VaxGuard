@@ -52,3 +52,7 @@ FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay prove
 ## M11 • Verify integrated cold chain drill, QR passport and paired replay
 
 22 tests passed on clean and offline Windows installs. Production builds passed. Exercised headless alerts, crash recovery, shipment and quality workflow, QR, paired replay, browser and 3 accelerated benchmarks. See VERIFICATION.md for remaining limits. Next: Human review before any release.
+
+## Pending Phase 1 extension · public website and customer portal
+
+Reviewed six primary references and the M11 implementation. Proposed scope, journeys and visual direction are in CUSTOMER_EXPERIENCE.md. See SRS §12, TEST_PLAN.md and IMPLEMENTATION_PLAN.md. M12–M16 have no implementation or test results. D08 continues to cover the earlier scope only. Obtain explicit approval of this extension before application edits. Existing M11 operation and verification limitations remain unchanged.

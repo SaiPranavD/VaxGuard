@@ -37,3 +37,17 @@ Set raw age, archive quota and free-space alarm in admin settings. Rotate only e
 ## Implementation notes
 
 See migrations/versions for the authoritative SQLite schema. A unit combines equipment and one sensor assignment. The clock, risk, health, incidents, notices and actions tables hold scheduler state and durable inbox delivery. Stock rows represent slices. history_windows and parent links support retrospective exposure checks. A shipment holds a single slice reservation, with separate custody events. Stock capacity uses counts. Hourly payloads are compressed inside archive with SHA-256 and readback before removal. The stored summaries cover extrema, average and count. WAL growth and backup space are outside the training budget. Human intervention remains necessary for protected data growth.
+
+## Proposed additive migration for the customer experience
+
+|New relation|Keys and protections|
+|---|---|
+|organization, customer_account, membership, customer_session|Independent customer login and revocation. Unique active account/organization pair. Keep current staff role constraint intact.|
+|quote_request, quote_revision|Optional guest owner until verified claim. Unique quote/version. Snapshot requested route, conditions, quantity and expiry. Store amount in minor units with currency. Preserve issued terms.|
+|booking|Required organization, optional accepted revision, assigned site, version and unique nullable shipment FK. Ensure revision ownership matches. A quote revision converts once.|
+|tracking_grant, claim_grant|Separate purpose-specific token digests, expiry, revocation and single-use claim state. No raw secrets in audit.|
+|service_case, case_message|Verified owner or guest intake, assigned site, optional owned booking, author and explicit visibility per reply.|
+|customer_event, inbox_item|Immutable source key, timestamp, approved message code and organization. Unique source event/audience and recipient/event. Index organization plus event sequence.|
+|command_receipt|Unique actor, action and request key. Compare input digest before returning saved response.|
+
+Index pending work by assigned site, state and creation time. Enforce owner consistency through composite keys or transactional checks. Validate capacity and version under the existing write lock. Roll back reservation, shipment, booking and notification together. Existing shipments stay internal until explicitly linked. No automatic customer access on migration. Verify backup and restore on a populated M11 copy. Extend confirmed demo reset in FK order, revoke training grants and preserve operational data. Retain required custody and QC evidence independently of contact-data cleanup.
