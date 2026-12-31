@@ -60,6 +60,8 @@ def evaluate(c,r,rid):
         incident=alert(c,x,("Excursion" if sustained else "Outside limit")+(" high" if side>0 else " low"),t,p,sustained)
         from .inventory import expose
         expose(c,x,incident,t)
+    from .analysis import update
+    update(c,x,t,p)
 
 
 def deadlines(c,t,p):
