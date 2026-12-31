@@ -19,3 +19,7 @@ FR-01 and FR-16 registry and policy checks passed including credential secrecy, 
 ## M4 • Persist simulated telemetry and device ingestion
 
 FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credentials, archival, pause, engine reopen and demo reset isolation. Scenario outcomes depend on later modules. Full build and suite passed. Next: M5 monitoring.
+
+## M5 • Live scoped monitor and temperature chart
+
+FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suite passed. Next: M6 rules.
