@@ -48,6 +48,8 @@ def ingest(c,r,source):
     result=sql(c,"""INSERT INTO readings(sensor,message,at,received,temp,power,door,battery,humidity,source)
         VALUES(?,?,?,?,?,?,?,?,?,?)""",r.sensor_id,r.message_id,r.observed_at,int(time.time()),r.temperature_c,
         r.power,r.door_open,r.battery_pct,r.humidity_pct,source)
+    from .incidents import evaluate
+    evaluate(c,r,result.lastrowid)
     return {"reading_id":result.lastrowid,"duplicate":False}
 
 
@@ -63,7 +65,7 @@ def receive(body: Reading,request: Request,x_device_key: str=Header(),c=DB):
 def diagnostics(request: Request,c=DB,u=U):
     permit(u,"SA")
     h=rows(c,"SELECT * FROM health")[0]
-    status=dict(api="Online",database="Online",worker="Running" if time.time()-h["heartbeat"]<4 else "Stale",
+    status=dict(pending=sql(c,"SELECT count(*) FROM incidents WHERE closed IS NULL").scalar(),api="Online",database="Online",worker="Running" if time.time()-h["heartbeat"]<4 else "Stale",
                 last_sample_utc=sql(c,"SELECT MAX(received) FROM readings").scalar(),
                 database_bytes=sql(c,"pragma page_count").scalar()*sql(c,"pragma page_size").scalar(),
                 failures=h["failures"],last_error=h["error"])
@@ -81,7 +83,7 @@ def control(body: Scenario,request: Request,c=DB,u=U):
         sql(c,"INSERT INTO clock VALUES(1,?,?,?,?,0,1)",body.scenario,int(body.speed),int(time.time()),time.time())
     elif body.action=="Reset":
         require(body.confirmation=="RESET-DEMO",422,"Type RESET-DEMO to clear simulated history")
-        for table in ("clock","readings","hourly","archive"):
+        for table in ("actions","notices","incidents","risk","clock","readings","hourly","archive"):
             sql(c,"DELETE FROM "+table)
     else:
         require(clock(c),409,"Start first")
@@ -139,6 +141,8 @@ def tick(engine):
             if not state or not state[0]["running"] or state[0]["due"]>time.time():
                 break
             generate(c,state[0],p)
+        from .incidents import deadlines
+        deadlines(c,now(c),p)
         if sql(c,"SELECT compacted FROM health").scalar()<time.time()-60:
             for _ in range(10):
                 compact(c,now(c)-p.retention_days*86400)

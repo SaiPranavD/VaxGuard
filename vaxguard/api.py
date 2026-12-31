@@ -67,6 +67,8 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
     app.include_router(telemetry.router)
     from . import monitor
     app.include_router(monitor.router)
+    from . import incidents
+    app.include_router(incidents.router)
     if (ROOT / "out" / "index.html").exists():
         from fastapi.staticfiles import StaticFiles
         app.mount("/", StaticFiles(directory=ROOT / "out", html=True))
