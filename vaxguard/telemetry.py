@@ -83,7 +83,7 @@ def control(body: Scenario,request: Request,c=DB,u=U):
         sql(c,"INSERT INTO clock VALUES(1,?,?,?,?,0,1)",body.scenario,int(body.speed),int(time.time()),time.time())
     elif body.action=="Reset":
         require(body.confirmation=="RESET-DEMO",422,"Type RESET-DEMO to clear demo readings, incidents and inventory")
-        for table in ("predictions","custody","shipments","decisions","exposures","movements","stock","lots","actions","notices","incidents","risk","clock","readings","hourly","archive"):
+        for table in ("staged","predictions","custody","shipments","decisions","exposures","movements","stock","lots","actions","notices","incidents","risk","clock","readings","hourly","archive"):
             sql(c,"DELETE FROM "+table)
     else:
         require(clock(c),409,"Start first")
@@ -140,7 +140,11 @@ def tick(engine):
             state=clock(c)
             if not state or not state[0]["running"] or state[0]["due"]>time.time():
                 break
-            generate(c,state[0],p)
+            if state[0]["scenario"]=="CSV":
+                from .reports import play
+                play(c,state[0])
+            else:
+                generate(c,state[0],p)
         from .incidents import deadlines
         deadlines(c,now(c),p)
         if sql(c,"SELECT compacted FROM health").scalar()<time.time()-60:

@@ -1,4 +1,5 @@
 "use client"
+import Reports from "./Reports"
 import Monitor from "./Monitor"
 import Workspace from "./Workspace"
 import {useState,useEffect} from "react"
@@ -45,9 +46,10 @@ export default function Page(){
  <label>Password<input name="password" type="password" autoComplete="current-password" required/></label>
  <button>Sign in</button></form></section>:<>
  <h1>Operations</h1>
- <nav>{[...[...[...[...[...[...(me.role==="SA"?["Access"]:[]),...("SA FM CO QC TO".split(" ").includes(me.role)?["Transport"]:[])],...("SA FM CO QC".split(" ").includes(me.role)?["Inventory"]:[])],...("SA FM CO MT QC".split(" ").includes(me.role)?["Incidents"]:[])],...("SA FM CO".split(" ").includes(me.role)?["Monitor"]:[])],...("SA".split(" ").includes(me.role)?["System"]:[])],...("SA FM CO".split(" ").includes(me.role)?["Registry"]:[])].map(p=><button className={page===p?"active":""} key={p} onClick={()=>go(p)}>{p}</button>)}</nav>
+ <nav>{[...[...[...[...[...[...[...(me.role==="SA"?["Access"]:[]),...("SA FM CO".split(" ").includes(me.role)?["Reports"]:[])],...("SA FM CO QC TO".split(" ").includes(me.role)?["Transport"]:[])],...("SA FM CO QC".split(" ").includes(me.role)?["Inventory"]:[])],...("SA FM CO MT QC".split(" ").includes(me.role)?["Incidents"]:[])],...("SA FM CO".split(" ").includes(me.role)?["Monitor"]:[])],...("SA".split(" ").includes(me.role)?["System"]:[])],...("SA FM CO".split(" ").includes(me.role)?["Registry"]:[])].map(p=><button className={page===p?"active":""} key={p} onClick={()=>go(p)}>{p}</button>)}</nav>
  {page==="Monitor"&&["SA","FM","CO"].includes(me.role)&&<Monitor/>}
- {page!=="Monitor"&&page!=="Access"&&<Workspace key={page} page={page} run={run}/>}
+ {page==="Reports"&&<Reports admin={me.role==="SA"} run={run}/>}
+ {page!=="Reports"&&page!=="Monitor"&&page!=="Access"&&<Workspace key={page} page={page} run={run}/>}
  {page==="Access"&&me.role==="SA"&&<Access me={me} run={run}/>}
  </>}</main><footer>Academic demonstration · For training only</footer></>
 }

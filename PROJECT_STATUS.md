@@ -39,3 +39,7 @@ FR-14 FR-22 BR-09. Tested insufficient capacity, split dispatch, approval, trans
 ## M9 • Explain projected temperature crossings
 
 FR-07. Synthetic warming and cooling, flat, sparse gap and forced model failure tests. Deterministic critical alarm survived. Build and suite passed. Next: M10 data.
+
+## M10 • Validate and replay CSV with scoped reporting
+
+FR-13 FR-15 and report queries. Tested invalid headers, duplicates, replay provenance, ten report queries and spreadsheet escape. Build and suite passed. Next: M11 integration.
