@@ -5,12 +5,29 @@ from pathlib import Path
 from alembic.script import ScriptDirectory
 from fastapi import FastAPI, Response
 
-from .storage import ROOT, config
+import secrets
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
+from .storage import ROOT, config, engine_for
+from . import auth
 
 
 def create_app(database: Path) -> FastAPI:
     app = FastAPI(title="VaxGuard AI", docs_url=None, redoc_url=None, openapi_url=None)
     expected = ScriptDirectory.from_config(config()).get_current_head()
+    app.state.key = secrets.token_bytes(32)
+    app.state.engine = engine_for(database)
+    app.state.dummy = auth.hasher.hash(secrets.token_hex())
+    app.include_router(auth.router)
+
+    @app.exception_handler(IntegrityError)
+    async def conflict(request, exc):
+        return JSONResponse({"detail":"Conflicting record"}, 409)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request, exc):
+        return JSONResponse({"detail":"Invalid fields: " + ", ".join(str(e["loc"][-1]) for e in exc.errors() if e["loc"])}, 422)
 
     @app.get("/api/v1/health")
     def health(response: Response) -> dict[str, str]:
@@ -25,6 +42,9 @@ def create_app(database: Path) -> FastAPI:
         response.status_code = 503
         return {"status": "unavailable"}
 
+    if (ROOT / "out" / "index.html").exists():
+        from fastapi.staticfiles import StaticFiles
+        app.mount("/", StaticFiles(directory=ROOT / "out", html=True))
     return app
 
 
