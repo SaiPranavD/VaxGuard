@@ -32,3 +32,5 @@ M2 — FR-03 and FR-04 implemented. Six pytest passes including Edge login, nega
 M3 — FR-01 and FR-16 registry and policy checks passed including credential secrecy, duplicate sensor and stale version. Unit limits and capacity set at registration. Build and suite passed.
 
 M4 — FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credentials, archival, pause, engine reopen and demo reset isolation. Scenario outcomes depend on later modules. Full build and suite passed.
+
+M5 — FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suite passed.
