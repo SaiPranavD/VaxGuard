@@ -33,3 +33,7 @@ Choose fresh names for each run. Keep the SHA-256 sidecar with the snapshot. Res
 ## Access
 
 Install Node with npm (tested with Node 26) before setup. After setup run .\.venv\Scripts\python -m vaxguard.admin once to choose the initial admin password. Start the service and visit http://127.0.0.1:8000/ with login admin. Sessions expire after an hour or on restart. Rebuild UI edits with npm run build before restarting. Browser tests use locally installed Edge.
+
+## Training
+
+Run .\demo.ps1 on port 8010 for a separate demo database. Sign in as admin or a role followed by East or West (for example COEast). Training password is Training-only-01. Never use this password for normal accounts. In System select a drill and speed. Reset requires RESET-DEMO and clears simulated history. Normal service on port 8000 only accepts device credentials. Use Unix seconds for observed_at and include X-VaxGuard: 1 and X-Device-Key on POST /api/v1/readings.

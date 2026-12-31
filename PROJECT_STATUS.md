@@ -15,3 +15,7 @@ FR-03 and FR-04 implemented. Six pytest passes including Edge login, negative pe
 ## M3 • Register facilities and devices with versioned operating policy
 
 FR-01 and FR-16 registry and policy checks passed including credential secrecy, duplicate sensor and stale version. Unit limits and capacity set at registration. Build and suite passed. Next: M4 telemetry.
+
+## M4 • Persist simulated telemetry and device ingestion
+
+FR-02 FR-05 FR-17 to FR-20 foundation. Tested duplicate handling, credentials, archival, pause, engine reopen and demo reset isolation. Scenario outcomes depend on later modules. Full build and suite passed. Next: M5 monitoring.
