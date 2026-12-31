@@ -57,7 +57,9 @@ def evaluate(c,r,rid):
         alert(c,x,"Low battery",t,p)
     if side:
         sustained=t-since>=p.exposure_s
-        alert(c,x,("Excursion" if sustained else "Outside limit")+(" high" if side>0 else " low"),t,p,sustained)
+        incident=alert(c,x,("Excursion" if sustained else "Outside limit")+(" high" if side>0 else " low"),t,p,sustained)
+        from .inventory import expose
+        expose(c,x,incident,t)
 
 
 def deadlines(c,t,p):

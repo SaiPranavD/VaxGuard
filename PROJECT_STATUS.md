@@ -27,3 +27,7 @@ FR-06 IF-04 scoped snapshots and WebSocket reconnect tested. Full build and suit
 ## M6 • Route excursions and track corrective action
 
 FR-08 to FR-10. Fixed delayed escalation when a second critical reason arrives. Sustained escalation, single incident, duplicate deadline, acknowledgement and blocked early closure tested. Build and regression suite passed. Next: M7 quality.
+
+## M7 • Transactional stock, review holds and QC
+
+FR-11 FR-12 FR-21. Concurrent competing debits, stock conservation, protective hold and blocked release tested. Build and regression suite passed. Next: M8 custody.
