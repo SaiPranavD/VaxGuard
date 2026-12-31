@@ -52,3 +52,5 @@ Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (
 |BR-10|Rules|TC-BR-10|Gap prevents continuous exposure inference.|
 
 M2 — FR-03 and FR-04 implemented. Six pytest passes including Edge login, negative permissions, expiry and revocation. Next build passed.
+
+M3 — FR-01 and FR-16 registry and policy checks passed including credential secrecy, duplicate sensor and stale version. Unit limits and capacity set at registration. Build and suite passed.
