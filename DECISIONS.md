@@ -1,0 +1,11 @@
+# Decision log
+
+- D01 — User requires Phase 1 only. Publication of planning changes to develop by PR is authorised. Application work, main integration and release remain gated.
+- D02 — Proposed modular monolith and one scheduler. This keeps setup local and prevents multiple simulator owners. SQLite write contention and backend downtime remain risks.
+- D03 — Proposed BR-08 reconciles immediate quarantine in the baseline with authorised quality decisions by blocking allocation immediately and reserving formal disposition for QC.
+- D04 — Proposed BR-09 distinguishes carrier possession from destination acceptance. Require QC co-signature for held transfers. Confirm approval policy before implementation.
+- D05 — Proposed profile-specific duration and gap handling in BR-10. Store approved versions. Operating thresholds, escalation cadence and retention budgets remain configurable demo choices.
+- D06 — Local inbox plus labelled delivery simulation preserves the baseline local boundary. Delivery to unattended staff requires future external infrastructure.
+- D07 — Proposed essential scope and two enhancements in IMPLEMENTATION_PLAN.md. Full predictive maintenance deferred for lack of representative labels. No scope approved yet.
+
+- D08 — User approved Phase 2, D02–D07, essentials plus QR passport and paired replay. Verify and merge each milestone by PR into develop. Main and release remain gated.

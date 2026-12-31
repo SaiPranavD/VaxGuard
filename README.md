@@ -1,1 +1,31 @@
-# VaxGuard
+# VaxGuard AI
+
+Intelligent Vaccine Cold Chain Management System · Academic demonstration · Phase 2 development
+
+Start with the [product walkthrough](PRD.md) and [scope, effort and roadmap](IMPLEMENTATION_PLAN.md). The proposed release candidate covers the baseline and operational extensions plus a QR passport and paired scenario replay. Scope approved. Release remains gated.
+
+## Review guide
+
+- [SRS and additions](SRS.md), [coverage](REQUIREMENTS_TRACEABILITY.md), [comparison](FEATURE_MATRIX.md), [research](RESEARCH.md) and [data provenance](DATASETS.md)
+- [Architecture and analytics](ARCHITECTURE.md), [storage](DATABASE.md), [API](API.md), [permissions](RBAC.md) and [security](SECURITY.md)
+- [Test plan](TEST_PLAN.md), [release gate](RELEASE_CHECKLIST.md), [status](PROJECT_STATUS.md), [decisions](DECISIONS.md) and [agent instructions](AGENTS.md)
+
+## Windows foundation
+
+Use Python 3.12.10 and PowerShell from the repository root on NTFS. The first setup downloads pinned dependencies. Rerun with -Offline once installed. Setup applies forward migrations and preserves existing records. Back up before upgrades.
+
+~~~powershell
+.\setup.ps1
+.\start.ps1
+~~~
+
+Check http://127.0.0.1:8000/api/v1/health and stop with Ctrl+C. A 503 means the database is absent, inaccessible or out of date. Check file access and migration output. Health only covers the database foundation. No dashboard or monitoring worker yet.
+
+~~~powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pytest -q
+& $python -m vaxguard backup --snapshot backups\first.sqlite
+& $python -m vaxguard restore --snapshot backups\first.sqlite --database data\review\first.sqlite
+~~~
+
+Choose fresh names for each run. Keep the SHA-256 sidecar with the snapshot. Restore checks the current schema version, integrity, foreign keys and checksum before publishing a separate database. A checksum detects accidental damage only. Keep backups access-controlled. The service continues using data/local.sqlite. No automatic switch or overwrite occurs.

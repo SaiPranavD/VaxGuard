@@ -1,0 +1,52 @@
+# Requirements coverage
+Approved scope. M1 partially covers TC-NFR-06 through tests/test_foundation.py (isolated foundation restore). Full operational restore and all other acceptance tests remain pending. TC numbers match source identifiers. UC references inherit their linked FR tests.
+|ID|Planned owner|Test|Expected outcome|
+|---|---|---|---|
+|FR-01|Registry|TC-FR-01|Register facilities, refrigerators and unique sensor IDs; assign responsible staff.|
+|FR-02|Devices|TC-FR-02|Validate device credentials and facility mapping before accepting data.|
+|FR-03|Identity|TC-FR-03|Authenticate active users with hashed passwords and expiring sessions.|
+|FR-04|Identity|TC-FR-04|Allow administrators to assign roles and revoke access.|
+|FR-05|Ingest|TC-FR-05|Accept timestamped temperature, power, door and battery readings; reject invalid data and deduplicate retries.|
+|FR-06|Monitor|TC-FR-06|Display latest readings, sensor freshness and configured limits in real time.|
+|FR-07|Forecast|TC-FR-07|Estimate time to a limit using recent trends; show insufficient data when appropriate.|
+|FR-08|Incidents|TC-FR-08|Create incidents for excursions, missing readings or predicted breaches; notify assigned officers.|
+|FR-09|Routing|TC-FR-09|Escalate unacknowledged alerts to the facility manager after a configurable interval.|
+|FR-10|Incidents|TC-FR-10|Record acknowledgement, corrective actions and authorised resolution.|
+|FR-11|Ledger|TC-FR-11|Track vaccine batches, expiry, quantity, storage profile and shipment custody.|
+|FR-12|Quality|TC-FR-12|Flag affected batches for quarantine and quality review; never automatically certify usability.|
+|FR-13|Reports|TC-FR-13|Show historical readings and audit logs; export filtered CSV reports.|
+|FR-14|Relocation|TC-FR-14|Recommend alternative facilities using available capacity and estimated distance; require approval.|
+|FR-15|Replay|TC-FR-15|Import validated historical CSV data or generate labelled demo readings; audit sensitive actions.|
+|NFR-01|Identity|TC-NFR-01|Reject unauthenticated requests; hash passwords and enforce role checks.|
+|NFR-02|Scope|TC-NFR-02|Deny cross-facility access in all negative permission tests.|
+|NFR-03|Dashboard|TC-NFR-03|95% of dashboard requests complete within 2 seconds under the stated workload.|
+|NFR-04|Ingest|TC-NFR-04|Repeated sensor message IDs create one reading; invalid input creates none.|
+|NFR-05|Worker|TC-NFR-05|Detect a missing heartbeat within the configured timeout; display stale status.|
+|NFR-06|Backup|TC-NFR-06|Restore a local backup within 10 minutes in a documented test.|
+|NFR-07|UI|TC-NFR-07|Support keyboard navigation, labelled controls and non-colour status indicators.|
+|NFR-08|Replay|TC-NFR-08|Replay 100 sensors at one reading per 5 seconds without losing accepted readings.|
+|NFR-09|Routing|TC-NFR-09|Display an alert within 5 seconds of an accepted triggering reading.|
+|IF-01|UI|TC-IF-01|Responsive dashboard, filters, charts and role-specific forms.|
+|IF-02|Ingest|TC-IF-02|JSON with sensor ID, timestamp, temperature and optional telemetry; return validation errors.|
+|IF-03|CSV|TC-IF-03|Validate headers, timestamps and numeric values; retain source labels and report rejected rows.|
+|IF-04|Events|TC-IF-04|Push readings and incident updates; reconnect and refresh after interruption. Local in-app alerts only.|
+|BR-01|Profiles|TC-BR-01|Use vaccine-specific approved storage profiles; demo default is 2–8°C.|
+|BR-02|Heartbeat|TC-BR-02|Never interpret a missing reading as a safe temperature.|
+|BR-03|Ingest|TC-BR-03|Reject duplicate sensor message IDs without duplicating incidents.|
+|BR-04|Routing|TC-BR-04|Route alerts to assigned staff and escalate on timeout.|
+|BR-05|Quality|TC-BR-05|Quarantine exposed batches pending quality officer assessment.|
+|BR-06|Approvals|TC-BR-06|Require human approval before relocation or release.|
+|BR-07|Replay|TC-BR-07|Label simulated and imported data; preserve original timestamps and provenance.|
+|FR-16|Settings|TC-FR-16|Verify all outcomes in SRS §11 Settings including negative paths where specified.|
+|FR-17|Worker|TC-FR-17|Verify all outcomes in SRS §11 Worker including negative paths where specified.|
+|FR-18|Diagnostics|TC-FR-18|Verify all outcomes in SRS §11 Diagnostics including negative paths where specified.|
+|FR-19|Simulation|TC-FR-19|Verify all outcomes in SRS §11 Simulation including negative paths where specified.|
+|FR-20|Lifecycle|TC-FR-20|Verify all outcomes in SRS §11 Lifecycle including negative paths where specified.|
+|FR-21|Inventory|TC-FR-21|Verify all outcomes in SRS §11 Inventory including negative paths where specified.|
+|FR-22|Transport|TC-FR-22|Verify all outcomes in SRS §11 Transport including negative paths where specified.|
+|FR-23|Response|TC-FR-23|Verify all outcomes in SRS §11 Response including negative paths where specified.|
+|FR-24|Reports|TC-FR-24|Verify all outcomes in SRS §11 Reports including negative paths where specified.|
+|FR-25|Monitoring|TC-FR-25|Verify all outcomes in SRS §11 Monitoring including negative paths where specified.|
+|BR-08|Quality|TC-BR-08|Held stock cannot issue after transfer until QC release.|
+|BR-09|Custody|TC-BR-09|Dispatch alone never records destination acceptance.|
+|BR-10|Rules|TC-BR-10|Gap prevents continuous exposure inference.|

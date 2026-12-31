@@ -1,0 +1,9 @@
+# Phase 2 in progress
+
+User approved essential milestones plus QR passport and paired replay, including D08. Merge every verified milestone by PR into develop. No main integration or release.
+
+## M1 verified
+
+Windows Python 3.12.10 clean install in a separate directory and offline rerun in workspace succeeded. Three tests passed in both environments. Live loopback health returned 200 ready and Uvicorn shut down cleanly. See README for commands. M1 covers infrastructure only.
+
+Next is M2 sessions, role enforcement, facility scopes, revocation and access tests. No user accounts, frontend, monitoring worker or clinical workflow yet. Open issues include the Starlette test client deprecation warning, operational-scale restoration, SQLite load limits, dataset rights and unattended notification reach.
