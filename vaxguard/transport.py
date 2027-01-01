@@ -91,7 +91,7 @@ def options(c, r):
 def visible(c, u):
     items = rows(
         c,
-        """SELECT s.*,a.site AS sender,b.site AS receiver,r.qty,r.lot,r.status
+        """SELECT s.*,(SELECT code FROM shipment_codes WHERE shipment=s.id) AS tracking_code,a.site AS sender,b.site AS receiver,r.qty,r.lot,r.status
         FROM shipments s JOIN units a ON a.unit=s.origin JOIN units b ON b.unit=s.destination
         JOIN stock r ON s.slice=r.id ORDER BY s.id DESC""",
     )
@@ -242,6 +242,9 @@ def reserve(body: Plan, c, u):
         body.carrier,
         now(c),
     ).lastrowid
+    from .tracking import assign_code
+
+    assign_code(c, trip)
     audit(c, u["login"], "plan", str(trip))
     return {"message": "Reserved shipment " + str(trip), "shipment": trip}
 

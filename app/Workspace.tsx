@@ -1,3 +1,4 @@
+import { displayName } from "./demoNames";
 import { useEffect, useState } from "react";
 import { api } from "./Console";
 
@@ -76,7 +77,22 @@ export default function Workspace({
               return (
                 <label key={name}>
                   {label(name)}
-                  {options ? (
+                  {name === "carrier" && location.port === "8010" ? (
+                    <select name={name}>
+                      {[
+                        "East",
+                        "West",
+                        "Regional",
+                        "Depot",
+                        "District",
+                        "Factory",
+                      ].map((s) => (
+                        <option key={s} value={"TO" + s}>
+                          {s} driver
+                        </option>
+                      ))}
+                    </select>
+                  ) : options ? (
                     <select name={name} defaultValue={String(value)}>
                       {options.map((o) => (
                         <option key={o}>{o}</option>
@@ -151,7 +167,17 @@ export default function Workspace({
                               "last_sample_utc",
                             ].includes(Object.keys(r)[j])
                               ? new Date(v * 1000).toLocaleString()
-                              : String(v ?? "—")}
+                              : [
+                                    "owner",
+                                    "officer",
+                                    "carrier",
+                                    "approved",
+                                    "cosigned",
+                                    "actor",
+                                    "technician",
+                                  ].includes(Object.keys(r)[j])
+                                ? displayName(String(v ?? "—"))
+                                : String(v ?? "—")}
                           </td>
                         ))}
                       </tr>

@@ -23,7 +23,7 @@ At 360 px stack tracking above the two actions. At desktop widths pair the task 
 
 ### UC-11 · Find a shipment
 
-A visitor enters a high-entropy share code in a POST form. Return only a coarse phase, latest public event time and demonstration label. Invalid, expired, revoked and unknown codes share one neutral response. Offer support and customer sign-in for more detail. Never expose a customer list or accept a sequential staff shipment ID. Before dispatch, customers can check booking progress in their portal.
+A visitor enters a six-digit number and requests verification. Match the request label in the original booker's inbox and enter the four-digit OTP in the requesting tab. Return the masked phase, event time and demo label once. Invalid numbers receive the same initial prompt. Older links and tokens are retired.
 
 ### UC-12 · Request and accept a quote
 
@@ -56,7 +56,7 @@ Use plain language for customer exceptions. Display staff identities and interna
 
 ## Approved decisions
 
-D17 approves the core scope in IMPLEMENTATION_PLAN.md together with manager-reviewed quotes, staff-provisioned organization membership, guest claim verification, public share codes and local inbox notification delivery. Live carrier booking, paid routing, real email, payments and internet publication remain outside this proposal.
+D17 approves the core scope in IMPLEMENTATION_PLAN.md together with manager-reviewed quotes, staff-provisioned organization membership, guest claim verification, owner-verified tracking (updated in D19) and local inbox notification delivery. Live carrier booking, paid routing, real email, payments and internet publication remain outside this proposal.
 
 ## Visual prototype
 

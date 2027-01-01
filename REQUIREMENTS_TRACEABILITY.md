@@ -129,3 +129,11 @@ FR-26 FR-27 NFR-10 to NFR-12 BR-13. Offline build and 30 tests passed, including
 ## M16 - Align homepage layout and motion with Polarline recording
 
 FR-26 and NFR-10 to NFR-12. Compared the local page with the supplied desktop clip. Adjusted hero, map, imagery, support, section proportions and staggered motion. Build and 30 tests passed including Edge scroll reveals, reduced motion and responsive widths. See DESIGN_PREVIEW.md for intentional differences.
+
+## D19 · Owner verification and demo sign-in
+
+FR-28, BR-12 and FR-36. Migration 0016 backfills unique shipment numbers and derives booking owners from the original authenticated commands. Retire legacy shares. Public status requires a fresh challenge plus an inbox OTP. Internal transfers have no customer access. OTPs are transient local demo data in SQLite, never SMS or email. Limit verification to three attempts, five minutes and one success. The owner can dismiss a request. Demo operations use task and facility selectors over existing scoped identities. Separate staff approvals remain in force. Shared training credentials are unsuitable for production.
+
+## Require owner OTP for six-digit tracking and simplify demo access
+
+FR-28 BR-12 FR-36. Production build and 31 tests passed. Verified the migration on both database copies, all demo task selectors and an owner-verified lookup on the running training service. The 4-digit OTP is delivered in the private customer inbox. No external SMS. D19 replaces legacy share links.

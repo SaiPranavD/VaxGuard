@@ -1,3 +1,4 @@
+import { displayName } from "./demoNames";
 import { useEffect, useState } from "react";
 import {
   LineChart,
@@ -143,7 +144,8 @@ export default function Monitor() {
                 <b>
                   #{r.incident.id} · {r.unit} · {r.incident.severity}
                 </b>{" "}
-                · {r.incident.reason} · {r.incident.owner} · {r.incident.state}
+                · {r.incident.reason} · {displayName(r.incident.owner)} ·{" "}
+                {r.incident.state}
               </p>
             ))}
         </section>

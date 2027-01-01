@@ -46,13 +46,13 @@ Root / and /services serve the offline design. /quote, /book, /support, /track a
 |Routes|Behavior|
 |---|---|
 |GET /public/sites, POST /public/quotes, /public/cases|Registered locations, intake, one-time guest claim secret and idempotency key|
-|POST /public/track|Tracking code in body yields only a coarse phase, time and environment or a neutral result|
+|POST /public/track|Send code (six-digit string) for an opaque challenge. Repeat with code, challenge and otp (four digits) for one masked phase, time and environment. Unknown numbers also receive a challenge.|
 |POST /customer/sessions, GET/DELETE /customer/sessions/current|Sign in, inspect or revoke the customer session|
 |GET/POST /employee/memberships, PATCH /employee/memberships/{login}|Administrator creates an organization membership or revokes access|
 |GET /employee/requests, POST /employee/requests/{ref}|Site-scoped queue, verification, revisions, replies, private notes or closure|
 |GET /customer/requests, POST /customer/requests/{ref}, /customer/claims, /customer/inbox/{id}/read|Organization records, versioned acceptance, public replies, verified claim and per-account inbox|
 |POST /customer/bookings, /customer/quotes/{ref}/book, /customer/bookings/{ref}/withdraw|Direct request, exact accepted terms or pending withdrawal|
 |POST /employee/bookings/{ref}/allocate|Validate site, profile, unit, stock, carrier, pickup expiry and capacity before one atomic linked reservation|
-|GET /customer/shipments/{ref}, POST /customer/shipments/{ref}/shares, DELETE /customer/shipments/{ref}/shares/{id}|Authorized timeline, up to 500 recent readings, issue a one-day tracking grant or revoke it|
+|GET /customer/shipments/{ref}, DELETE /customer/shipments/{ref}/otp/{id}|Original booker reads the shipment number, history and up to 500 samples or dismisses a pending OTP. GET /customer/requests includes active challenges for this owner only.|
 
 The owner reference is the booking reference. Changes after allocation require an assigned support case. Customer polling runs every three seconds. Staff changes to the original custody routes generate customer events in the same transaction. No external messaging, payment provider or automatic release is involved.

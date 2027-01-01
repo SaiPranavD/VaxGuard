@@ -8,6 +8,8 @@ From the project root run .\setup.ps1 once with internet access. On this worksta
 
 Training accounts share the password **Training-only-01**. Sign out and sign back in to change staff. Tabs in the same browser profile share a session. Use separate profiles for simultaneous roles.
 
+Choose **Operations** and pick a task and facility in the employee portal, or **Admin** for settings. The account IDs below are retained for older drills. Use Manage bookings and deliveries for FM, Drive and dispatch for TO, Review quality and quarantine for QC, Monitor cold storage for CO, and Repair equipment for MT. The customer portal defaults to **customer** (the original clinic account).
+
 |Login|Task|
 |---|---|
 |admin|System, Registry, Access, Monitor, Reports, Comparison|
@@ -46,4 +48,4 @@ Use the demo on port 8010. Open /customer as clinic and /employee as the indicat
 2. From the homepage choose a service and request a quote for East to West, Practice vaccine, 2 to 8 °C, 10 units and a future pickup window. Save the guest reference and claim secret privately. Have FMEast verify ownership for Training Clinic, then enter the reference and claim code in the customer portal.
 3. In employee requests, issue a simulated offer in minor currency units with a validity period. Accept the current offer as clinic and convert it once. Alternatively use Book a Shipment directly. A pending booking can be withdrawn before allocation.
 4. As FMEast allocate matching available stock to Van with destination B and carrier TOEast. Approve transport. Dispatch as TOEast and receive as FMWest when checks permit. Any exception follows the existing safety review process.
-5. As clinic inspect the inbox, shipment history and readings. Issue a 24-hour share code and test it through Track Your Shipment in a private window. Revoke it and check that access ends. Use support for changes after allocation.
+5. In the customer portal, find the six-digit number on an allocated booking. Enter it in Track your shipment and choose Send OTP. Open the owner inbox in another tab and match the request ID. Enter the four-digit code in the original tab within five minutes. Dismiss unexpected requests. A successful check consumes the code. Three mistakes invalidate it. At most three requests per shipment can be pending. A private staff transfer has a number but no public lookup. Use support for changes after allocation.

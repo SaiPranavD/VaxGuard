@@ -2,8 +2,8 @@ import secrets
 
 from fastapi import Request, Response
 
-from .auth import DB, APIRouter, audit, require, rows, sql
-from .commerce import C, digest, event, one, stamp
+from .auth import DB, APIRouter, require, rows, sql
+from .commerce import C, event, one, stamp
 from .registry import Record, policy
 from .telemetry import now
 
@@ -53,7 +53,12 @@ def review(c, unit, incident):
 def owner(c, ref, u):
     r = one(c, ref)
     require(
-        r["org"] == u["org"] and r["state"] == "Allocated", 404, "Shipment unavailable"
+        r["org"] == u["org"]
+        and r["state"] == "Allocated"
+        and sql(c, "SELECT owner FROM booking_links WHERE ref=?", ref).scalar()
+        == u["login"],
+        404,
+        "Shipment unavailable",
     )
     return r
 
@@ -86,64 +91,105 @@ def shipment(ref: str, c=DB, u=C):
         milestones=rows(
             c, "SELECT phase,at FROM milestones WHERE ref=? ORDER BY id", ref
         ),
-        shares=rows(
+        code=sql(
             c,
-            "SELECT id,expires FROM shares WHERE ref=? AND revoked=0 AND expires>?",
+            "SELECT code FROM shipment_codes JOIN booking_links USING(shipment) WHERE ref=?",
             ref,
-            stamp(),
-        ),
+        ).scalar(),
     )
 
 
-@router.post("/customer/shipments/{ref}/shares")
-def share(ref: str, c=DB, u=C):
-    owner(c, ref, u)
-    token = secrets.token_urlsafe(24)
-    i = sql(
-        c,
-        "INSERT INTO shares(ref,token,expires) VALUES(?,?,?)",
-        ref,
-        digest(token),
-        stamp() + 86400,
-    ).lastrowid
-    audit(c, "customer:" + u["login"], "share", ref)
-    return dict(code=token, id=i)
+def assign_code(c, shipment):
+    for _ in range(100):
+        code = str(100000 + secrets.randbelow(900000))
+        if sql(
+            c,
+            "INSERT INTO shipment_codes VALUES(?,?) ON CONFLICT(code) DO NOTHING",
+            shipment,
+            code,
+        ).rowcount:
+            return
+    require(False, 503, "Tracking numbers unavailable")
 
 
-@router.delete("/customer/shipments/{ref}/shares/{i}")
-def revoke(ref: str, i: int, c=DB, u=C):
+@router.delete("/customer/shipments/{ref}/otp/{i}")
+def reject(ref: str, i: int, c=DB, u=C):
     owner(c, ref, u)
-    require(
-        sql(c, "UPDATE shares SET revoked=1 WHERE ref=? AND id=?", ref, i).rowcount, 404
-    )
-    audit(c, "customer:" + u["login"], "revoke share", ref)
-    return {"message": "Revoked"}
+    sql(c, "DELETE FROM tracking_challenges WHERE ref=? AND rowid=?", ref, i)
+    return {"message": "OTP dismissed"}
 
 
 class Lookup(Record):
     code: str
+    challenge: str | None = None
+    otp: str | None = None
 
 
 @router.post("/public/track")
 def track(body: Lookup, request: Request, response: Response, c=DB):
     response.headers["Cache-Control"] = "no-store"
     ip = request.client.host
-    sql(c, "DELETE FROM tracking_attempts WHERE at<?", stamp() - 60)
+    t = stamp()
+    sql(c, "DELETE FROM tracking_attempts WHERE at<?", t - 60)
     require(
         sql(c, "SELECT count(*) FROM tracking_attempts WHERE ip=?", ip).scalar() < 30,
         429,
         "Retry later",
     )
-    sql(c, "INSERT INTO tracking_attempts VALUES(?,?)", ip, stamp())
-    found = rows(
+    sql(c, "INSERT INTO tracking_attempts VALUES(?,?)", ip, t)
+    sql(c, "DELETE FROM tracking_challenges WHERE expires<=?", t)
+    ref = sql(
         c,
-        """SELECT phase,at FROM milestones JOIN shares USING(ref)
-        WHERE token=? AND revoked=0 AND expires>? ORDER BY milestones.id DESC LIMIT 1""",
-        digest(body.code),
-        stamp(),
+        """SELECT b.ref FROM shipment_codes s JOIN booking_links b USING(shipment)
+        JOIN requests r USING(ref) JOIN customers u ON u.login=b.owner AND u.org=r.org
+        WHERE s.code=? AND u.active=1 AND r.state='Allocated'""",
+        body.code,
+    ).scalar()
+    if body.challenge is None and body.otp is None:
+        # Respond identically for unknown numbers. Only the original booker sees the OTP.
+        challenge = secrets.token_hex(16)
+        if (
+            ref
+            and sql(
+                c, "SELECT count(*) FROM tracking_challenges WHERE ref=?", ref
+            ).scalar()
+            < 3
+        ):
+            sql(
+                c,
+                "INSERT INTO tracking_challenges(challenge,ref,otp,expires) VALUES(?,?,?,?)",
+                challenge,
+                ref,
+                str(1000 + secrets.randbelow(9000)),
+                t + 300,
+            )
+        return {"challenge": challenge}
+    item = rows(
+        c,
+        "SELECT otp,tries FROM tracking_challenges WHERE ref=? AND challenge=?",
+        ref,
+        body.challenge,
     )
-    return (
-        found[0] | {"simulation": request.app.state.demo}
-        if found
-        else {"detail": "Tracking information unavailable"}
-    )
+    if item:
+        valid = secrets.compare_digest(
+            item[0]["otp"].encode(), (body.otp or "").encode()
+        )
+        if valid or item[0]["tries"] >= 2:
+            sql(c, "DELETE FROM tracking_challenges WHERE challenge=?", body.challenge)
+        else:
+            sql(
+                c,
+                "UPDATE tracking_challenges SET tries=tries+1 WHERE challenge=?",
+                body.challenge,
+            )
+        if valid:
+            latest = rows(
+                c,
+                "SELECT phase,at FROM milestones WHERE ref=? ORDER BY id DESC LIMIT 1",
+                ref,
+            )
+            if latest:
+                return latest[0] | {"simulation": request.app.state.demo}
+    return {
+        "detail": "Invalid or expired OTP. Check the shipment number and request ID."
+    }

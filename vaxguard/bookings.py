@@ -29,7 +29,13 @@ def submit(c, b, u, source=None):
     r = one(c, result["ref"])
     require(r["kind"] == "Booking" and r["org"] == u["org"], 409)
     if result["message"] != "Already received":
-        sql(c, "INSERT INTO booking_links(ref,quote) VALUES(?,?)", r["ref"], source)
+        sql(
+            c,
+            "INSERT INTO booking_links(ref,quote,owner) VALUES(?,?,?)",
+            r["ref"],
+            source,
+            u["login"],
+        )
     return result
 
 
@@ -72,6 +78,11 @@ def convert(ref: str, body: Version, c=DB, u=C):
 
 @router.post("/customer/bookings/{ref}/withdraw")
 def withdraw(ref: str, body: Version, c=DB, u=C):
+    require(
+        sql(c, "SELECT owner FROM booking_links WHERE ref=?", ref).scalar()
+        == u["login"],
+        404,
+    )
     r = one(c, ref)
     require(r["org"] == u["org"] and r["kind"] == "Booking", 404)
     require(

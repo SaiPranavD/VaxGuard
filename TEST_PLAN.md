@@ -94,3 +94,7 @@ FR-26 FR-27 NFR-10 to NFR-12 BR-13. Offline build and 30 tests passed, including
 ## M16 - Align homepage layout and motion with Polarline recording
 
 FR-26 and NFR-10 to NFR-12. Compared the local page with the supplied desktop clip. Adjusted hero, map, imagery, support, section proportions and staggered motion. Build and 30 tests passed including Edge scroll reveals, reduced motion and responsive widths. See DESIGN_PREVIEW.md for intentional differences.
+
+## Require owner OTP for six-digit tracking and simplify demo access
+
+FR-28 BR-12 FR-36. Production build and 31 tests passed. Verified the migration on both database copies, all demo task selectors and an owner-verified lookup on the running training service. The 4-digit OTP is delivered in the private customer inbox. No external SMS. D19 replaces legacy share links.
