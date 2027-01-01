@@ -109,3 +109,7 @@ M11 — 22 tests passed on clean and offline Windows installs. Production builds
 ## M12 - Independent customer access and employee entry
 
 FR-31 and FR-36. Admin provisioning, session isolation and immediate revocation tested. Next build and 24 tests passed including Edge staff navigation.
+
+## M13 - Review customer quotes and support cases
+
+FR-29 FR-35 BR-12. Build and regression suite passed including duplicate intake, verified one-time claims, superseded quotes, private messages and cross-organization denial.

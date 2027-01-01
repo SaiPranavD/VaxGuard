@@ -1,5 +1,6 @@
 "use client";
 import {Organizations} from "./Portal";
+import {Requests} from "./Requests";
 import Study from "./Study";
 import Reports from "./Reports";
 import Monitor from "./Monitor";
@@ -154,8 +155,7 @@ function Access({
 }
 
 const pages: Record<string, string[]> = {
-  SA: [
-    "Monitor",
+  SA: ["Monitor","Requests",
     "Incidents",
     "Inventory",
     "Transport",
@@ -165,8 +165,7 @@ const pages: Record<string, string[]> = {
     "Access",
     "System",
   ],
-  FM: [
-    "Monitor",
+  FM: ["Monitor","Requests",
     "Incidents",
     "Inventory",
     "Transport",
@@ -368,7 +367,8 @@ export default function Page() {
             {["Passport", "Comparison"].includes(page) && (
               <Study key={page} page={page} run={run} />
             )}
-            {page !== "Passport" &&
+            {page==="Requests"&&<Requests role={me.role} run={run}/>}
+            {page !== "Requests"&&page !== "Passport" &&
               page !== "Comparison" &&
               page !== "Reports" &&
               page !== "Monitor" &&
