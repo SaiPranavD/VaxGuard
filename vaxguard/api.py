@@ -27,7 +27,8 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
             thread.start()
             if demo:
                 from .telegram import run
-                sender=Thread(target=run,args=(app.state.engine,stop),daemon=True)
+
+                sender = Thread(target=run, args=(app.state.engine, stop), daemon=True)
                 sender.start()
         try:
             yield
@@ -35,7 +36,8 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
             stop.set()
             if background:
                 thread.join()
-                if demo:sender.join(timeout=8)
+                if demo:
+                    sender.join(timeout=8)
             app.state.engine.dispose()
 
     app = FastAPI(
@@ -112,6 +114,7 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
     from . import transport
 
     from . import watch  # register shipment responses
+
     app.include_router(transport.router)
     from . import reports
 

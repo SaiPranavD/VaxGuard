@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Alerts from "./Alerts";
 import { api } from "./Console";
 
 export default function Reports({ admin, run }: { admin: boolean; run: any }) {
@@ -12,6 +13,10 @@ export default function Reports({ admin, run }: { admin: boolean; run: any }) {
   const items = data?.Records;
   return (
     <>
+      <details>
+        <summary>Shipment notification and escalation history</summary>
+        <Alerts go={() => {}} readOnly />
+      </details>
       {admin && data?.demo && (
         <section>
           <h2>CSV replay · Training only</h2>

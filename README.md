@@ -45,3 +45,7 @@ Run .\demo.ps1 on port 8010 for a separate demo database. Choose Operations and 
 The main page now serves the full logistics design at /. Sign in through the [customer portal](http://127.0.0.1:8010/customer) or [employee portal](http://127.0.0.1:8010/employee). Use the [demo](http://127.0.0.1:8010/) after starting demo.ps1. The training customer username is customer. The employee form offers an Operations or Admin workspace. Training-only-01 is the demo password for both. The ordinary service uses port 8000 with separate credentials.
 
 The public quote and support forms issue real local request references. Bookings require customer access. Public tracking requires a six-digit shipment number and a single-use four-digit OTP from the booking owner's private inbox. Pricing, transport and notifications are local simulations. See [the walkthrough](DEMO.md#customer-and-employee-journey) and [asset credits](DESIGN_PREVIEW.md).
+
+## Employee control portal
+
+See [operations and optional Telegram pairing](DEMO.md#employee-operations-and-telegram). The default demo stays offline. The optional Telegram launcher connects only consenting private chats and requires a secret at runtime.

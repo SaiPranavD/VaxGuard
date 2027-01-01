@@ -6,6 +6,7 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
   const [selected, pick] = useState(""),
     [trip, show] = useState<any>();
   const [rows, set] = useState<any[]>([]),
+    [status, filter] = useState(""),
     [q, search] = useState(""),
     [err, fail] = useState(false);
   useEffect(() => {
@@ -31,11 +32,17 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
     };
   }, [selected]);
   const list = rows
-    .filter((x) => x.tracking_code.includes(q.trim()))
+    .filter(
+      (x) =>
+        (!status || x.state === status) && x.tracking_code.includes(q.trim()),
+    )
     .sort(
       (a, b) =>
         Number(a.status === "Available") - Number(b.status === "Available"),
     );
+  const route = selected
+    ? trip
+    : list.find((x) => x.state === "Dispatched") || list[0];
   return (
     <>
       {err && <p role="alert">Refresh failed · data may be stale</p>}
@@ -57,14 +64,64 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
           <strong>{rows.filter((r) => r.status !== "Available").length}</strong>
         </div>
       </section>
-      <Alerts go={go} code={selected || undefined} compact={!selected} />
+      <div className="tripPair">
+        {route && (
+          <section className="routeBoard">
+            <strong>
+              {route.sender} → {route.receiver} · #{route.tracking_code}
+            </strong>
+            <span>
+              {route.vehicle} · {route.state} · Route illustration, no GPS
+            </span>
+          </section>
+        )}
+        <div>
+          {!selected && route && (
+            <section className="routeSummary">
+              <small>
+                Shipment #{route.tracking_code} · {route.state}
+              </small>
+              <h2>
+                {route.sender} → {route.receiver}
+              </h2>
+              <p>
+                {route.vehicle} · {route.lot} · {route.qty} doses
+              </p>
+              <h2>
+                {route.temperature == null
+                  ? "No samples"
+                  : route.temperature.toFixed(1) + " °C"}{" "}
+                · Range {route.low}–{route.high} °C
+              </h2>
+              <button onClick={() => pick(route.tracking_code)}>
+                Open shipment →
+              </button>
+            </section>
+          )}
+          <Alerts go={go} code={selected || undefined} compact={!selected} />
+        </div>
+      </div>
       <section>
         <h2>Shipment tracking</h2>
+        <select
+          aria-label="Status filter"
+          value={status}
+          onChange={(e) => filter(e.target.value)}
+        >
+          <option value="">All statuses</option>
+          {["Planned", "Dispatched", "Received"].map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </select>
         <input
           aria-label="Tracking ID"
           placeholder="Search six-digit tracking ID"
           value={q}
           onChange={(e) => search(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && list.length === 1)
+              pick(list[0].tracking_code);
+          }}
         />
         <table>
           <thead>
@@ -75,6 +132,7 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
                 "Vehicle",
                 "Batch",
                 "Doses",
+                "Last °C",
                 "Status",
                 "Quality",
               ].map((x) => (
@@ -96,6 +154,23 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
                 <td>{r.vehicle}</td>
                 <td>{r.lot}</td>
                 <td>{r.qty}</td>
+                <td>
+                  {r.temperature == null ? (
+                    "—"
+                  ) : (
+                    <>
+                      <meter
+                        min={r.low - 2}
+                        max={r.high + 2}
+                        low={r.low}
+                        high={r.high}
+                        optimum={(r.high + r.low) / 2}
+                        value={r.temperature}
+                      />{" "}
+                      {r.temperature.toFixed(1)}
+                    </>
+                  )}
+                </td>
                 <td>{r.state}</td>
                 <td>
                   <span className={r.status === "Available" ? "safe" : "held"}>

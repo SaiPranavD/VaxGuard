@@ -233,7 +233,15 @@ def decide(body: Review, c=DB, u=U):
     if body.decision != "Quarantine":
         require(x["status"] == "Quarantine", 409, "Confirm quarantine first")
     if body.decision == "Release":
-        require(not sql(c,"SELECT 1 FROM watches w JOIN shipments s ON s.id=w.shipment WHERE s.slice=? AND (w.recovered IS NULL OR w.ack IS NULL)",body.slice).scalar(),409,"Shipment response or recovery pending")
+        require(
+            not sql(
+                c,
+                "SELECT 1 FROM watches w JOIN shipments s ON s.id=w.shipment WHERE s.slice=? AND (w.recovered IS NULL OR w.ack IS NULL)",
+                body.slice,
+            ).scalar(),
+            409,
+            "Shipment response or recovery pending",
+        )
         require(
             not sql(
                 c,
