@@ -20,3 +20,4 @@ D09 — Serve static Next.js export on the loopback API origin. Rotate signing k
 - D15 — Pending approval. Use original local photography or licensed assets with documented provenance. No fabricated performance, credentials or business relationships.
 
 - D16 — The follow-up request for the full Polarline UI authorizes a visual implementation preview. Serve /preview/ alongside the current staff entry. Keep the new public root, real customer accounts and commercial transactions under the existing scope gate. Use the supplied recording as a reference only.
+D17 — User explicitly approved M12–M16 with Polarline-inspired homepage, all three experiences and verified PR merges into develop. No release or main integration.

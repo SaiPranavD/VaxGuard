@@ -1,4 +1,5 @@
 "use client";
+import {Organizations} from "./Portal";
 import Study from "./Study";
 import Reports from "./Reports";
 import Monitor from "./Monitor";
@@ -267,7 +268,7 @@ export default function Page() {
             ☰
           </button>
         )}
-        <strong>
+        <a href="/">Home</a><strong>
           {demo ? "DEMO · " : ""}✚ VaxGuard <span>AI</span>
         </strong>
         {me && (
@@ -375,7 +376,7 @@ export default function Page() {
                 <Workspace key={page} page={page} run={run} />
               )}
             {page === "Access" && me.role === "SA" && (
-              <Access me={me} run={run} />
+              <><Access me={me} run={run} /><Organizations run={run}/></>
             )}
           </>
         )}

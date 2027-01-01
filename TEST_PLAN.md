@@ -70,3 +70,7 @@ Use two organizations sharing a facility, another facility, all six staff roles,
 - **TC-BR-13** · Truthful presentation. Identify training data, estimates and simulated services on all relevant surfaces. Prohibit fabricated commercial claims, certifications, customers, ratings, testimonials and partnerships.
 
 Run Playwright from / through quote, staff issue, customer acceptance, booking, staff planning, dispatch, simulated transit breach and receipt. Compare the anonymous, customer and employee views against the same shipment ID without exposing that ID publicly. Assert a single stock debit, one notice per audience and no automatic disposition. Race two approvals, kill the worker between commit and delivery, retry, then revoke tracking and customer access. Verify foreign IDs, stale revisions, expired codes, copied QR links, oversized forms, hostile text, support note leakage and disconnected browsers. Repeat prior regression suites and validate a populated M11 database upgrade and isolated restore. Record actual results before each PR.
+
+## M12 - Independent customer access and employee entry
+
+FR-31 and FR-36. Admin provisioning, session isolation and immediate revocation tested. Next build and 24 tests passed including Edge staff navigation.

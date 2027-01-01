@@ -22,7 +22,7 @@ def test_browser(client):
             browser = pw.chromium.launch(channel="msedge")
             page = browser.new_page()
             page.set_default_timeout(5000)
-            page.goto(f"http://127.0.0.1:{port}/")
+            page.goto(f"http://127.0.0.1:{port}/employee")
             page.wait_for_load_state("networkidle")
             page.get_by_label("Username").fill("admin")
             page.get_by_label("Password").fill("testing-only-123")
@@ -50,7 +50,7 @@ def test_browser(client):
             expect(page.get_by_role("navigation")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= 390")
             page.get_by_text("Sign out").click()
-            expect(page.get_by_label("Password")).to_be_visible()
+            expect(page.get_by_label("Password", exact=True)).to_be_visible()
             browser.close()
     finally:
         server.should_exit = True

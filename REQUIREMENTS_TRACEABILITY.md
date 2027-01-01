@@ -105,3 +105,7 @@ M11 — 22 tests passed on clean and offline Windows installs. Production builds
 |BR-11|Commerce boundary|TC-BR-11|
 |BR-12|Privacy|TC-BR-12|
 |BR-13|Truthful presentation|TC-BR-13|
+
+## M12 - Independent customer access and employee entry
+
+FR-31 and FR-36. Admin provisioning, session isolation and immediate revocation tested. Next build and 24 tests passed including Edge staff navigation.
