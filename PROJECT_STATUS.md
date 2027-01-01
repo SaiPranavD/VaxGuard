@@ -60,3 +60,7 @@ Reviewed six primary references and the M11 implementation. Proposed scope, jour
 ## Public UI preview
 
 The full scrolling page is available under /preview/ in both local environments. The public root and customer backend are still pending. Confirm their scope before integration. The existing employee workflow remains at /.
+
+## M12 - Independent customer access and employee entry
+
+FR-31 and FR-36. Admin provisioning, session isolation and immediate revocation tested. Next build and 24 tests passed including Edge staff navigation.

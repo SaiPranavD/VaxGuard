@@ -4,7 +4,7 @@ from contextlib import closing
 from pathlib import Path
 
 from alembic.script import ScriptDirectory
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Response, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError
@@ -113,6 +113,15 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
     from . import study
 
     app.include_router(study.router)
+    from . import customers
+    from fastapi.responses import FileResponse
+    app.include_router(customers.router)
+
+    @app.get("/customer")
+    @app.get("/employee")
+    def portal(request: Request):
+        return FileResponse(ROOT / "out" / (request.url.path[1:]+".html"))
+
     if (ROOT / "out" / "index.html").exists():
         from fastapi.staticfiles import StaticFiles
 

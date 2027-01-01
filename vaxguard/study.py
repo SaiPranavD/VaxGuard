@@ -18,7 +18,7 @@ def passport(lot: str, request: Request, qr: bool = False, c=DB, u=U):
     require(items, 404)
     if qr:
         output = io.BytesIO()
-        url = f"http://127.0.0.1:{request.url.port or 80}/?lot=" + quote(lot, safe="")
+        url = f"http://127.0.0.1:{request.url.port or 80}/employee?lot=" + quote(lot, safe="")
         qrcode.make(url, image_factory=SvgPathImage).save(output)
         return Response(
             output.getvalue(),

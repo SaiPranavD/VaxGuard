@@ -95,7 +95,10 @@ async def events(ws: WebSocket):
             await ws.send_json({"refresh": True})
             await asyncio.sleep(1)
     except HTTPException:
-        await ws.close(code=1008)
+        try:
+            await ws.close(code=1008)
+        except WebSocketDisconnect:
+            return
     except (WebSocketDisconnect, RuntimeError):
         return
     finally:
