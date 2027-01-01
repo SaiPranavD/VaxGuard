@@ -285,13 +285,17 @@ export function Requests({
 }) {
   const staff = role !== "customer";
   const [items, set] = useState<any[]>([]),
+    [codes, setCodes] = useState<any[]>([]),
     [inbox, mail] = useState<any[]>([]),
     [msg, say] = useState(""),
     [filter, search] = useState("");
   async function load() {
     const result = await api(staff ? "employee/requests" : "customer/requests");
     set(staff ? result : result.items);
-    if (!staff) mail(result.inbox);
+    if (!staff) {
+      mail(result.inbox);
+      setCodes(result.challenges);
+    }
   }
   useEffect(() => {
     run(load);
@@ -344,6 +348,31 @@ export function Requests({
           </section>
           <section>
             <h2>Inbox</h2>
+            {codes.map((c) => (
+              <aside className="otpNotice" key={c.label} role="status">
+                <strong>
+                  Shipment {c.code} · Request {c.label}
+                </strong>
+                <p>
+                  Tracking OTP <code>{c.otp}</code> · Expires {when(c.expires)}
+                </p>
+                Only use this code for a request you recognize.{" "}
+                <button
+                  onClick={() =>
+                    run(async () => {
+                      await api(
+                        "customer/shipments/" + c.ref + "/otp/" + c.id,
+                        undefined,
+                        "DELETE",
+                      );
+                      await load();
+                    })
+                  }
+                >
+                  Dismiss OTP
+                </button>
+              </aside>
+            ))}
             {inbox
               .filter((n) => !n.seen)
               .map((n) => (
@@ -356,7 +385,9 @@ export function Requests({
                   </button>
                 </p>
               ))}
-            {!inbox.some((n) => !n.seen) && "No unread notifications."}
+            {!codes.length &&
+              !inbox.some((n) => !n.seen) &&
+              "No unread notifications."}
           </section>
         </>
       )}
@@ -419,6 +450,11 @@ export function Requests({
               <h2>
                 {r.kind} · {r.state}
               </h2>
+              {r.booking?.code && (
+                <p>
+                  Tracking code <strong>{r.booking.code}</strong>
+                </p>
+              )}
               {r.phase && <strong className="phase">{r.phase}</strong>}
               {staff && (
                 <p>
@@ -519,8 +555,18 @@ export function Requests({
                           <input required name="vehicle" />
                         </label>
                         <label>
-                          Transport username
-                          <input required name="carrier" />
+                          {location.port === "8010"
+                            ? "Driver"
+                            : "Transport username"}
+                          {location.port === "8010" ? (
+                            <select name="carrier">
+                              <option value={"TO" + r.site}>
+                                {r.site} driver
+                              </option>
+                            </select>
+                          ) : (
+                            <input required name="carrier" />
+                          )}
                         </label>
                         <button>Reserve</button>
                       </form>

@@ -1,4 +1,5 @@
 "use client";
+import { displayName } from "./demoNames";
 import { Organizations } from "./Portal";
 import { Requests } from "./Requests";
 import Study from "./Study";
@@ -120,7 +121,7 @@ function Access({
               });
             return (
               <tr key={x.login}>
-                <td>{x.login}</td>
+                <td>{displayName(x.login)}</td>
                 <td>{x.site}</td>
                 <td>
                   <select
@@ -228,6 +229,9 @@ export default function Page() {
     };
   }, [me]);
   const [collapsed, collapse] = useState(false);
+  const [mode, choose] = useState("operations"),
+    [task, selectTask] = useState("FM"),
+    [facility, selectFacility] = useState("East");
   const [demo, training] = useState(false);
   useEffect(() => {
     training(location.port === "8010");
@@ -277,7 +281,10 @@ export default function Page() {
         </strong>
         {me && (
           <>
-            {me.login} · {me.role} · {me.site}
+            {demo
+              ? roles[me.role as keyof typeof roles]
+              : me.login + " · " + me.role}{" "}
+            · {me.site}
             <button
               onClick={() =>
                 run(async () => {
@@ -299,8 +306,8 @@ export default function Page() {
             <h1>Staff sign in</h1>
             {demo && (
               <p className="guide">
-                Training workspace · Sign in as admin to run a drill, or use
-                your assigned training role.
+                Choose a task for this simulation. For bookings and tracking,
+                use the <a href="/customer">customer portal</a>.
               </p>
             )}
             <form
@@ -310,10 +317,72 @@ export default function Page() {
                 run(async () => set(await api("sessions", body)));
               }}
             >
-              <label>
-                Username
-                <input name="login" autoComplete="username" required />
-              </label>
+              {demo && (
+                <>
+                  <label>
+                    Workspace
+                    <select
+                      value={mode}
+                      onChange={(e) => choose(e.target.value)}
+                    >
+                      <option value="operations">Operations</option>
+                      <option value="admin">Admin</option>
+                      <option value="custom">Other staff account</option>
+                    </select>
+                  </label>
+                  {mode === "operations" && (
+                    <>
+                      <label>
+                        Task
+                        <select
+                          value={task}
+                          onChange={(e) => selectTask(e.target.value)}
+                        >
+                          <option value="FM">
+                            Manage bookings and deliveries
+                          </option>
+                          <option value="TO">Drive and dispatch</option>
+                          <option value="QC">
+                            Review quality and quarantine
+                          </option>
+                          <option value="CO">Monitor cold storage</option>
+                          <option value="MT">Repair equipment</option>
+                        </select>
+                      </label>
+                      <label>
+                        Facility
+                        <select
+                          value={facility}
+                          onChange={(e) => selectFacility(e.target.value)}
+                        >
+                          {[
+                            "East",
+                            "West",
+                            "Regional",
+                            "Depot",
+                            "District",
+                            "Factory",
+                          ].map((s) => (
+                            <option key={s}>{s}</option>
+                          ))}
+                        </select>
+                      </label>
+                    </>
+                  )}
+                </>
+              )}
+              {demo && mode !== "custom" ? (
+                <input
+                  type="hidden"
+                  name="login"
+                  value={mode === "admin" ? "admin" : task + facility}
+                />
+              ) : (
+                <label>
+                  Username
+                  <input name="login" autoComplete="username" required />
+                </label>
+              )}
               <label>
                 Password
                 <input

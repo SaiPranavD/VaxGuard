@@ -51,3 +51,7 @@ See migrations/versions for the authoritative SQLite schema. A unit combines equ
 |command_receipt|Unique actor, action and request key. Compare input digest before returning saved response.|
 
 Index pending work by assigned site, state and creation time. Enforce owner consistency through composite keys or transactional checks. Validate capacity and version under the existing write lock. Roll back reservation, shipment, booking and notification together. Existing shipments stay internal until explicitly linked. No automatic customer access on migration. Verify backup and restore on a populated M11 copy. Extend confirmed demo reset in FK order, revoke training grants and preserve operational data. Retain required custody and QC evidence independently of contact-data cleanup.
+
+## D19 · Owner verification and demo sign-in
+
+FR-28, BR-12 and FR-36. Migration 0016 backfills unique shipment numbers and derives booking owners from the original authenticated commands. Retire legacy shares. Public status requires a fresh challenge plus an inbox OTP. Internal transfers have no customer access. OTPs are transient local demo data in SQLite, never SMS or email. Limit verification to three attempts, five minutes and one success. The owner can dismiss a request. Demo operations use task and facility selectors over existing scoped identities. Separate staff approvals remain in force. Shared training credentials are unsuitable for production.

@@ -46,7 +46,7 @@ function openPanel(action, service = 0) {
   if (action === "privacy") {
     show(
       "Privacy",
-      "<p>Use fictional details only. Requests and handling records are stored locally. Tracking codes reveal a limited status and should only be shared with the intended recipient.</p>",
+      "<p>Use fictional details only. Requests and handling records are stored locally. Tracking requires the booking owner’s one-time password.</p>",
     );
     return;
   }
@@ -60,34 +60,75 @@ function openPanel(action, service = 0) {
   if (action === "track") {
     show(
       "Track your shipment",
-      '<p>Enter a private code issued in the customer portal. Only the latest public milestone is shown.</p><form><label>Tracking code<input name="code" required maxlength="64" autocomplete="off"></label><button class="cta dark">Track shipment →</button><output aria-live="polite"></output></form>',
+      `<p>Use the six-digit number in your customer portal. Only the booking owner receives the verification code.</p>
+      <form><label>Tracking code<input name="code" placeholder="6 digits" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"></label>
+      <div hidden><label>Owner OTP<input name="otp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code"></label>
+      <a href="/customer" target="_blank" rel="noopener">Open owner inbox ↗</a></div>
+      <button class="cta dark">Send OTP →</button><button type="reset" hidden>Start over</button>
+      <output aria-live="polite"></output></form>`,
     );
-    const form = content.querySelector("form");
+    const form = content.querySelector("form"),
+      output = form.querySelector("output"),
+      send = form.querySelector("button"),
+      reset = form.querySelector("button[type=reset]"),
+      box = form.querySelector("div");
+    let challenge;
+    form.onreset = () => {
+      challenge = undefined;
+      box.hidden = reset.hidden = true;
+      form.elements.code.readOnly = form.elements.otp.required = false;
+      send.textContent = "Send OTP →";
+      output.textContent = "";
+    };
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const output = form.querySelector("output");
-      output.textContent = "Checking…";
+      send.disabled = reset.disabled = true;
+      const code = form.elements.code.value;
       try {
         const res = await fetch("/api/v1/public/track", {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-VaxGuard": "1" },
-          body: JSON.stringify({ code: form.elements.code.value.trim() }),
+          body: JSON.stringify(
+            challenge
+              ? { code, challenge, otp: form.elements.otp.value }
+              : { code },
+          ),
         });
+        if (!res.ok) throw Error();
         const item = await res.json();
-        output.textContent = item.phase
-          ? (item.simulation ? "Simulation · " : "") +
+        if (item.challenge) {
+          challenge = item.challenge;
+          form.elements.code.value = code;
+          form.elements.code.readOnly = form.elements.otp.required = true;
+          box.hidden = reset.hidden = false;
+          send.textContent = "Verify OTP →";
+          form.elements.otp.focus();
+        }
+        if (item.phase) {
+          form.reset();
+          output.textContent =
+            (item.simulation ? "Simulation · " : "") +
             item.phase +
             " · " +
-            new Date(item.at * 1000).toLocaleString()
-          : "Tracking information unavailable. Check the code or contact support.";
+            new Date(item.at * 1000).toLocaleString();
+        } else {
+          output.textContent =
+            (item.detail ||
+              "If the number is valid, check the owner's inbox.") +
+            " Request " +
+            challenge.slice(0, 6) +
+            " · 5 minutes · 3 attempts.";
+        }
       } catch {
-        output.textContent = "Service unavailable. Try again.";
+        output.textContent = "Unable to check tracking. Try again in a minute.";
+      } finally {
+        send.disabled = reset.disabled = false;
       }
     };
   } else if (action === "help") {
     show(
       "Customer support",
-      '<label>Search help<input type="search" placeholder="Tracking, delay, quote…"></label><details open><summary>Lost your tracking code?</summary><p>Open your shipment in the customer portal. Revoke the old code and issue a new one.</p></details><details><summary>What if a reading is missing?</summary><p>A reporting gap means the temperature is unknown. Ask the handling team for a review.</p></details><details><summary>Delayed shipment or quote changes?</summary><p>Send your reference to the responsible facility. Changes after allocation need staff review.</p></details><a class="cta dark" href="/support">Open a support case →</a>',
+      '<label>Search help<input type="search" placeholder="Tracking, delay, quote…"></label><details open><summary>Lost your tracking code?</summary><p>Open your shipment in the customer portal. Find the six-digit number on the booking. Verification codes appear only in the booking owner’s inbox.</p></details><details><summary>What if a reading is missing?</summary><p>A reporting gap means the temperature is unknown. Ask the handling team for a review.</p></details><details><summary>Delayed shipment or quote changes?</summary><p>Send your reference to the responsible facility. Changes after allocation need staff review.</p></details><a class="cta dark" href="/support">Open a support case →</a>',
     );
     content.querySelector("input").oninput = (e) =>
       content

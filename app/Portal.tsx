@@ -72,10 +72,17 @@ export function Organizations({ run }: { run: any }) {
 }
 
 export default function Portal() {
-  const [me, set] = useState<any>(), [error, fail] = useState("");
-  const [tracking, track] = useState("");
+  const [me, set] = useState<any>(),
+    [error, fail] = useState("");
+  const [tracking, track] = useState(""),
+    [challenge, ask] = useState(""),
+    [busy, wait] = useState(false),
+    [demo, training] = useState(false);
   const [path, route] = useState("");
-  useEffect(() => route(location.pathname), []);
+  useEffect(() => {
+    route(location.pathname);
+    training(location.port === "8010");
+  }, []);
   useEffect(() => {
     if (me && new URLSearchParams(location.search).get("next") === "book")
       location.replace("/book");
@@ -104,7 +111,7 @@ export default function Portal() {
         <strong>Customer portal</strong>
         {me && (
           <>
-            {me.login}
+            {demo && me.login === "clinic" ? "Customer" : me.login}
             <button
               onClick={() =>
                 run(async () => {
@@ -129,24 +136,84 @@ export default function Portal() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const code = new FormData(e.currentTarget).get("code");
+                const form = e.currentTarget;
+                const body = Object.fromEntries(new FormData(form));
+                track("");
+                wait(true);
                 run(async () => {
-                  const r = await api("public/track", { code });
-                  track(
-                    r.detail ||
-                      r.phase +
-                        " · " +
-                        new Date(r.at * 1000).toLocaleString() +
-                        (r.simulation ? " · Simulated" : ""),
-                  );
+                  try {
+                    const r = await api(
+                      "public/track",
+                      challenge ? { ...body, challenge } : body,
+                    );
+                    if (r.challenge) {
+                      ask(r.challenge);
+                      return;
+                    }
+                    if (r.phase) {
+                      ask("");
+                      form.reset();
+                      track(
+                        r.phase +
+                          " · " +
+                          new Date(r.at * 1000).toLocaleString() +
+                          (r.simulation ? " · Simulated" : ""),
+                      );
+                    } else track(r.detail);
+                  } finally {
+                    wait(false);
+                  }
                 });
               }}
             >
               <label>
                 Tracking code
-                <input required name="code" />
+                <input
+                  name="code"
+                  placeholder="6 digits"
+                  inputMode="numeric"
+                  required
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  readOnly={!!challenge || busy}
+                />
               </label>
-              <button>Track</button>
+              {challenge && (
+                <>
+                  <p>
+                    If the number is valid, check the{" "}
+                    <a href="/customer" target="_blank" rel="noopener">
+                      owner inbox ↗
+                    </a>{" "}
+                    for request {challenge.slice(0, 6)}. Valid for 5 minutes and
+                    3 attempts.
+                  </p>
+                  <label>
+                    Owner OTP
+                    <input
+                      name="otp"
+                      required
+                      pattern="[0-9]{4}"
+                      inputMode="numeric"
+                      maxLength={4}
+                      autoComplete="one-time-code"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => {
+                      ask("");
+                      track("");
+                    }}
+                  >
+                    Start over
+                  </button>
+                </>
+              )}
+              <button disabled={busy}>
+                {challenge ? "Verify OTP" : "Send OTP"}
+              </button>
             </form>
             <output>{tracking}</output>
           </section>
@@ -186,7 +253,13 @@ export default function Portal() {
             >
               <label>
                 Username
-                <input name="login" required autoComplete="username" />
+                <input
+                  key={String(demo)}
+                  name="login"
+                  required
+                  defaultValue={demo ? "customer" : ""}
+                  autoComplete="username"
+                />
               </label>
               <label>
                 Password

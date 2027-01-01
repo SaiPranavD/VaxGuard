@@ -97,6 +97,12 @@ def access(name: str, body: Change, c=DB, u=U):
 
 @router.post("/customer/sessions")
 def login(body: Credentials, request: Request, response: Response, c=DB):
+    if (
+        request.app.state.demo
+        and body.login.lower() == "customer"
+        and not sql(c, "SELECT 1 FROM customers WHERE login=?", body.login).scalar()
+    ):
+        body.login = "clinic"
     ip = request.client.host
     now = int(time.time())
     sql(c, "DELETE FROM client_attempts WHERE at<?", now - 60)

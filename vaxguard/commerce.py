@@ -90,7 +90,19 @@ def one(c, ref):
 def event(c, ref, body, actor):
     r = one(c, ref)
     sql(c, "UPDATE requests SET version=version+1 WHERE ref=?", ref)
-    if r["org"]:
+    if r["kind"] == "Booking":
+        sql(
+            c,
+            """INSERT INTO inbox(ref,recipient,body,at)
+            SELECT ?,login,?,? FROM customers WHERE org=? AND active=1 AND login=(
+            SELECT substr(actor,10) FROM commands WHERE result=? AND actor LIKE 'customer:%')""",
+            ref,
+            body,
+            stamp(),
+            r["org"],
+            ref,
+        )
+    elif r["org"]:
         sql(
             c,
             "INSERT INTO inbox(ref,recipient,body,at) SELECT ?,login,?,? FROM customers WHERE org=? AND active=1",
@@ -186,7 +198,9 @@ def expand(c, items, staff=False):
     for x in items:
         if x["kind"] == "Booking":
             x["booking"] = rows(
-                c, "SELECT quote,shipment FROM booking_links WHERE ref=?", x["ref"]
+                c,
+                "SELECT quote,shipment,code FROM booking_links LEFT JOIN shipment_codes USING(shipment) WHERE ref=?",
+                x["ref"],
             )[0]
             x["phase"] = sql(
                 c,
@@ -236,12 +250,25 @@ def mine(c=DB, u=C):
         items=expand(
             c,
             rows(
-                c, "SELECT * FROM requests WHERE org=? ORDER BY created DESC", u["org"]
+                c,
+                "SELECT * FROM requests WHERE org=? AND (kind!='Booking' OR ref IN (SELECT ref FROM booking_links WHERE owner=?)) ORDER BY created DESC",
+                u["org"],
+                u["login"],
             ),
+        ),
+        challenges=rows(
+            c,
+            """SELECT t.rowid AS id,t.ref,t.otp,t.expires,substr(t.challenge,1,6) AS label,s.code
+          FROM tracking_challenges t JOIN booking_links b USING(ref)
+          JOIN shipment_codes s USING(shipment) JOIN requests r USING(ref)
+          WHERE b.owner=? AND r.org=? AND t.expires>? ORDER BY t.expires DESC""",
+            u["login"],
+            u["org"],
+            stamp(),
         ),
         inbox=rows(
             c,
-            "SELECT * FROM inbox WHERE recipient=? ORDER BY id DESC LIMIT 100",
+            "SELECT * FROM inbox WHERE recipient=? AND NOT EXISTS(SELECT 1 FROM booking_links b WHERE b.ref=inbox.ref AND b.owner IS NOT inbox.recipient) ORDER BY id DESC LIMIT 100",
             u["login"],
         ),
     )
@@ -352,6 +379,12 @@ def handle(ref: str, body: Action, c=DB, u=U):
 @router.post("/customer/requests/{ref}")
 def respond(ref: str, body: Action, c=DB, u=C):
     r = one(c, ref)
+    if r["kind"] == "Booking":
+        require(
+            sql(c, "SELECT owner FROM booking_links WHERE ref=?", ref).scalar()
+            == u["login"],
+            404,
+        )
     require(r["org"] == u["org"], 404)
     require(r["version"] == body.version, 409, "Refresh request")
     if body.action == "Accept":

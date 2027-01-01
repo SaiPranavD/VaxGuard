@@ -38,10 +38,10 @@ Install Node with npm (tested with Node 26) before setup. After setup run .\.ven
 
 ## Training
 
-Run .\demo.ps1 on port 8010 for a separate demo database. Sign in as admin or a role followed by East or West (for example COEast). Training password is Training-only-01. Never use this password for normal accounts. In System select a drill and speed. Reset requires RESET-DEMO and clears simulated history. Reading ingestion on port 8000 requires device credentials. Use Unix seconds for observed_at and include X-VaxGuard: 1 and X-Device-Key on POST /api/v1/readings.
+Run .\demo.ps1 on port 8010 for a separate demo database. Choose Operations and a task and facility, or choose Admin for settings. Training password is Training-only-01. Never use this password for normal accounts. In System select a drill and speed. Reset requires RESET-DEMO and clears simulated history. Reading ingestion on port 8000 requires device credentials. Use Unix seconds for observed_at and include X-VaxGuard: 1 and X-Device-Key on POST /api/v1/readings.
 
 ## Healthcare logistics website
 
-The main page now serves the full logistics design at /. Sign in through the [customer portal](http://127.0.0.1:8010/customer) or [employee portal](http://127.0.0.1:8010/employee). Use the [demo](http://127.0.0.1:8010/) after starting demo.ps1. Training customers use clinic and employees use admin or an assigned role. Training-only-01 is the demo password for both. The ordinary service uses port 8000 with separate credentials.
+The main page now serves the full logistics design at /. Sign in through the [customer portal](http://127.0.0.1:8010/customer) or [employee portal](http://127.0.0.1:8010/employee). Use the [demo](http://127.0.0.1:8010/) after starting demo.ps1. The training customer username is customer. The employee form offers an Operations or Admin workspace. Training-only-01 is the demo password for both. The ordinary service uses port 8000 with separate credentials.
 
-The public quote and support forms issue real local request references. Bookings require customer access. Anonymous tracking requires an unexpired code from the customer who owns the shipment. Pricing, transport and notifications are local simulations. See [the walkthrough](DEMO.md#customer-and-employee-journey) and [asset credits](DESIGN_PREVIEW.md).
+The public quote and support forms issue real local request references. Bookings require customer access. Public tracking requires a six-digit shipment number and a single-use four-digit OTP from the booking owner's private inbox. Pricing, transport and notifications are local simulations. See [the walkthrough](DEMO.md#customer-and-employee-journey) and [asset credits](DESIGN_PREVIEW.md).

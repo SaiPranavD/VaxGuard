@@ -10,7 +10,6 @@ export default function Evidence({
   run: any;
 }) {
   const [data, set] = useState<any>(),
-    [key, show] = useState<any>(),
     [open, toggle] = useState(false);
   const path = "customer/shipments/" + reference;
   async function refresh() {
@@ -24,7 +23,7 @@ export default function Evidence({
   }, [open]);
   return (
     <details onToggle={(e) => toggle(e.currentTarget.open)}>
-      <summary>Track shipment and manage sharing</summary>
+      <summary>Track shipment</summary>
       {open && data && (
         <>
           <h3>
@@ -62,7 +61,7 @@ export default function Evidence({
                         {x.gap && "Gap before "} {date(x.at)}
                       </td>
                       <td>
-                        {x.temp}{" "}
+                        {Number(x.temp.toFixed(2))}{" "}
                         {(x.temp < data.profile.low ||
                           x.temp > data.profile.high) &&
                           " · Outside range"}
@@ -76,37 +75,10 @@ export default function Evidence({
           ) : (
             <p>No in-transit samples yet.</p>
           )}
-          <button
-            onClick={() =>
-              run(async () => {
-                show(await api(path + "/shares", {}));
-                await refresh();
-              })
-            }
-          >
-            Create 24-hour tracking code
-          </button>
-          {key && (
-            <p>
-              Copy code #{key.id} now · <code>{key.code}</code>
-            </p>
-          )}
-          {data.shares.map((s: any) => (
-            <p key={s.id}>
-              Code #{s.id} expires {date(s.expires)}{" "}
-              <button
-                onClick={() =>
-                  run(async () => {
-                    await api(path + "/shares/" + s.id, undefined, "DELETE");
-                    if (key?.id === s.id) show(null);
-                    await refresh();
-                  })
-                }
-              >
-                Revoke
-              </button>
-            </p>
-          ))}
+          <p>
+            Tracking code <code>{data.code}</code> · Public tracking requires a
+            new owner OTP for each lookup.
+          </p>
         </>
       )}
     </details>

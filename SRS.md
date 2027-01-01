@@ -322,7 +322,7 @@ The original SRS and §11 continue to apply. UC-11 to UC-14 are defined in [the 
 |---|---|---|
 |FR-26|Public home|Open / without authentication. All twelve homepage tasks and topics in CUSTOMER_EXPERIENCE.md are reachable, including both portal entries. Refresh preserves each route.|
 |FR-27|Service discovery|Open each service detail and carry the selected service into a quote or booking. No decorative action is clickable without a working destination.|
-|FR-28|Public tracking|Resolve an active share code to the current masked phase. Invalid and revoked codes return identical neutral outcomes without disclosing shipment existence.|
+|FR-28|Public tracking|Use one six-digit number per shipment. Require a four-digit owner inbox OTP per lookup. Return only the latest masked milestone. The number alone reveals no shipment existence.|
 |FR-29|Quotes|Submit a validated guest or customer request. Staff issue a priced, expiring simulated revision. Only its verified owner can accept the current version once.|
 |FR-30|Bookings|Submit directly or convert accepted terms. One confirmed request creates one pending booking. Withdrawal before allocation leaves stock unchanged.|
 |FR-31|Customer identity|Authenticate a staff-provisioned customer and scope lists, details, messages, exports and actions to active membership. Revocation takes effect on the next request.|
