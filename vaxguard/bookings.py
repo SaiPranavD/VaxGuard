@@ -72,5 +72,6 @@ def allocate(ref:str,body:Allocate,c=DB,u=U):
     trip=reserve(Plan(quantity=j["units"],**body.model_dump(exclude={"version"})),c,u)
     sql(c,"UPDATE booking_links SET shipment=? WHERE ref=?",trip["shipment"],ref)
     sql(c,"UPDATE requests SET state='Allocated' WHERE ref=?",ref)
-    event(c,ref,"Shipment planned",u["login"])
+    from .tracking import milestone
+    milestone(c,trip["shipment"],"Shipment planned","planned")
     return trip

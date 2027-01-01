@@ -115,12 +115,15 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
     app.include_router(study.router)
     from . import bookings
     app.include_router(bookings.router)
+    from . import tracking
+    app.include_router(tracking.router)
     from . import commerce
     app.include_router(commerce.router)
     from . import customers
     from fastapi.responses import FileResponse
     app.include_router(customers.router)
 
+    @app.get("/track")
     @app.get("/book")
     @app.get("/quote")
     @app.get("/support")

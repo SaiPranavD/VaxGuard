@@ -72,3 +72,7 @@ FR-29 FR-35 BR-12. Build and regression suite passed including duplicate intake,
 ## M14 - Link customer bookings with staff allocation and inventory
 
 FR-30 FR-32 BR-11. Tested accepted quote conversion, direct requests, withdrawal, invalid destination and concurrent reservation. Build and full suite passed.
+
+## M15 - Private shipment evidence and revocable public tracking
+
+FR-28 FR-33 FR-34. Verified custody-bound samples, handling review, receipt, durable milestones, expired and revoked share codes and foreign-account denial. Build and suite passed.

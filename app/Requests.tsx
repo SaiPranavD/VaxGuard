@@ -1,5 +1,6 @@
 "use client"
 import {useEffect,useState} from "react"
+import Evidence from "./Evidence"
 import {api} from "./Console"
 
 const services=["Healthcare logistics","Cold chain solutions","Transport and storage","Temperature monitoring"]
@@ -66,6 +67,7 @@ export function Requests({role,org,run}:{role:string,org?:string,run:any}){
  {j?<p>{j.service} → {j.destination} · {j.product} · {j.packages} packages · {j.units} doses · {j.low} to {j.high} °C · {new Date(j.pickup).toLocaleString()} – {new Date(j.until).toLocaleString()}</p>:<p>{r.details.topic} · {r.details.description} {r.details.related}</p>}
  {r.offers.map((o:any)=><p key={o.revision}>Simulated offer v{o.revision} · {o.currency} {(o.amount/100).toFixed(2)} · valid until {when(o.expires)} · {o.terms}</p>)}
  {r.messages.map((m:any,i:number)=><p key={i}>{m.private?"Staff only · ":""}{when(m.at)} · {m.body}</p>)}
+ {!staff&&r.booking?.shipment&&<Evidence reference={r.ref} run={run}/>}
  {r.booking&&<p>{r.booking.quote&&"From quote "+r.booking.quote} {r.booking.shipment&&"Shipment #"+r.booking.shipment}</p>}
  {!staff&&r.state==="Accepted"&&<button onClick={()=>confirm("Book with these exact terms?")&&send("customer/quotes/"+r.ref+"/book",{version:r.version})}>Convert to booking</button>}
  {r.kind==="Booking"&&!closed&&(!staff?<button onClick={()=>confirm("Withdraw booking?")&&send("customer/bookings/"+r.ref+"/withdraw",{version:r.version})}>Withdraw</button>:role==="FM"&&<details><summary>Allocate shipment</summary><form onSubmit={e=>{e.preventDefault();if(confirm("Reserve stock, vehicle and destination capacity?"))send("employee/bookings/"+r.ref+"/allocate",{...inputs(e.currentTarget),version:r.version})}}>

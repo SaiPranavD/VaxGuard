@@ -101,6 +101,8 @@ def ingest(c, r, source):
     from .incidents import evaluate
 
     evaluate(c, r, result.lastrowid)
+    from .tracking import capture
+    capture(c,r,result.lastrowid)
     return {"reading_id": result.lastrowid, "duplicate": False}
 
 
@@ -176,7 +178,7 @@ def control(body: Scenario, request: Request, c=DB, u=U):
             "Type RESET-DEMO to clear demo readings, incidents and inventory",
         )
         for table in (
-            "booking_links","inbox","messages","offers","commands","requests",
+            "evidence","shares","milestones","booking_links","inbox","messages","offers","commands","requests",
             "forecast_log",
             "history_windows",
             "staged",
