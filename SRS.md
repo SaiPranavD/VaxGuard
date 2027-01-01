@@ -314,9 +314,9 @@ VaxGuard AI demonstrates end-to-end cold chain monitoring and early warning. Spe
 
 **BR-10** — A single outside reading triggers a warning. Sustained exposure requires consecutive valid samples outside the same bound for the configured duration. A gap interrupts proof of continuity and opens a separate unknown interval for review. Never clear a hold on recovery alone.
 
-## 12 Proposed public and customer requirements
+## 12 Approved public and customer requirements
 
-The original SRS and §11 continue to apply. UC-11 to UC-14 are defined in [the customer experience specification](CUSTOMER_EXPERIENCE.md). All rows below await scope approval.
+The original SRS and §11 continue to apply. UC-11 to UC-14 are defined in [the customer experience specification](CUSTOMER_EXPERIENCE.md). D17 records scope approval.
 
 |ID|Area|Required behavior and acceptance|
 |---|---|---|

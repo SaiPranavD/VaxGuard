@@ -37,3 +37,13 @@ Training accounts share the password **Training-only-01**. Sign out and sign bac
 - To replay historical data, reset the demo, then open Reports as admin. Upload UTF-8 CSV with headers sensor_id,message_id,observed_at,temperature_c. Use sensor SA, unique message IDs and Unix seconds. Preview and confirm. Invalid rows block replay. Source remains imported.
 - If a control is denied check the session, facility and current state. Ordinary operation has no training credentials. Register staff in Access before assigning the officer in Registry. Record the device key when it is shown.
 - A stale device is a data gap. Never use this software to make medical decisions.
+
+## Customer and employee journey
+
+Use the demo on port 8010. Open /customer as clinic and /employee as the indicated staff member. The shared training password is Training-only-01. Use fictional details only.
+
+1. Check inventory before booking. A normal drill starts with 100 units of Practice vaccine in East, lot TRAIN-01. A previous drill may have placed it on hold. Use available matching stock and fresh simulated readings. Never bypass a hold. Starting over with RESET-DEMO deletes demo history, including customer activity, and requires explicit confirmation.
+2. From the homepage choose a service and request a quote for East to West, Practice vaccine, 2 to 8 °C, 10 units and a future pickup window. Save the guest reference and claim secret privately. Have FMEast verify ownership for Training Clinic, then enter the reference and claim code in the customer portal.
+3. In employee requests, issue a simulated offer in minor currency units with a validity period. Accept the current offer as clinic and convert it once. Alternatively use Book a Shipment directly. A pending booking can be withdrawn before allocation.
+4. As FMEast allocate matching available stock to Van with destination B and carrier TOEast. Approve transport. Dispatch as TOEast and receive as FMWest when checks permit. Any exception follows the existing safety review process.
+5. As clinic inspect the inbox, shipment history and readings. Issue a 24-hour share code and test it through Track Your Shipment in a private window. Revoke it and check that access ends. Use support for changes after allocation.

@@ -34,7 +34,7 @@ Approved essentials plus QR and paired replay **168–263 hours**, roughly 12–
 
 Phase 2 gates each milestone on integrated UI/API where relevant, persistence, permissions, negative paths, executed tests, fixes, docs and verified Git checkpoint. Phase 3 reruns full verification. Phase 4 requires separate human release approval.
 
-## Proposed public extension · separate approval gate
+## Approved public extension · D17
 
 Estimates are additional focused engineering hours including integration and tests. Use the installed Windows stack, local assets and existing SQLite worker. No cloud subscriptions or new runtime services. Increase disk allowance for bundled imagery and test copies. Recheck memory and latency using the existing benchmark plus public traffic.
 

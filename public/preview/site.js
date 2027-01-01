@@ -13,6 +13,10 @@ const details = [
   "Review measurements against the configured limits. A stale sensor requires investigation. It cannot confirm that a product stayed within range.",
   "Find compatible storage with enough space. The carrier records dispatch and the receiving facility confirms arrival. Any existing quality hold follows the shipment.",
 ];
+services.push("Temperature monitoring");
+details.push(
+  "Forecasts use recent sensor trends. Alerts remain active when estimates are unavailable. Temperature history begins at dispatch and ends at receipt.",
+);
 function toggle(open) {
   menu.setAttribute("aria-expanded", String(open));
   links.classList.toggle("show", open);
@@ -38,88 +42,66 @@ function show(name, markup) {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
-const sample =
-  "<p>Training shipment VG-001 · Illustrative timeline</p><ol><li>Packed at origin</li><li>Dispatched to destination</li><li>Handling review in progress</li></ol><p>This sample does not retrieve private operational data.</p>";
 function openPanel(action, service = 0) {
+  if (action === "privacy") {
+    show(
+      "Privacy",
+      "<p>Use fictional details only. Requests and handling records are stored locally. Tracking codes reveal a limited status and should only be shared with the intended recipient.</p>",
+    );
+    return;
+  }
+  if (action === "accessibility") {
+    show(
+      "Accessibility",
+      "<p>Use Tab to move between controls, Enter to activate them and Escape to close a dialog. Reduced motion follows your system setting. Shipment evidence includes a table of actual samples.</p>",
+    );
+    return;
+  }
   if (action === "track") {
     show(
       "Track your shipment",
-      '<p>Try the sample code VG-001. This preview uses fictional shipment data.</p><form><label>Tracking code<input required maxlength="60" placeholder="VG-001"></label><button class="cta dark">Track shipment →</button><output aria-live="polite"></output></form>',
+      '<p>Enter a private code issued in the customer portal. Only the latest public milestone is shown.</p><form><label>Tracking code<input name="code" required maxlength="64" autocomplete="off"></label><button class="cta dark">Track shipment →</button><output aria-live="polite"></output></form>',
     );
-    content.querySelector("form").onsubmit = (e) => {
+    const form = content.querySelector("form");
+    form.onsubmit = async (e) => {
       e.preventDefault();
-      content.querySelector("output").innerHTML =
-        content.querySelector("input").value.trim().toUpperCase() === "VG-001"
-          ? sample
-          : "No sample shipment found. Check the demo code.";
-    };
-  } else if (action === "quote" || action === "book") {
-    const kind = action === "quote" ? "Request a quote" : "Book a shipment";
-    show(
-      kind,
-      '<p>Preview only. Save a draft in this tab using fictional details. Nothing is sent or booked.</p><form><label>Service<select name="service">' +
-        services
-          .map(
-            (s, i) =>
-              "<option " +
-              (i === service ? "selected" : "") +
-              ">" +
-              s +
-              "</option>",
-          )
-          .join("") +
-        '</select></label><label>From<input name="origin" required maxlength="52" placeholder="East"></label><label>To<input name="destination" required maxlength="52" placeholder="West"></label><label>Packages<input type="number" min="1" max="10000" name="packages" required value="1"></label><button class="cta dark">Save preview draft →</button><output></output></form>',
-    );
-    content.querySelector("form").onsubmit = (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(e.target));
-      if (
-        data.origin.trim().toLowerCase() ===
-          data.destination.trim().toLowerCase() ||
-        !data.origin.trim() ||
-        !data.destination.trim()
-      ) {
-        content.querySelector("output").textContent =
-          "Enter two different locations.";
-        return;
+      const output = form.querySelector("output");
+      output.textContent = "Checking…";
+      try {
+        const res = await fetch("/api/v1/public/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-VaxGuard": "1" },
+          body: JSON.stringify({ code: form.elements.code.value.trim() }),
+        });
+        const item = await res.json();
+        output.textContent = item.phase
+          ? (item.simulation ? "Simulation · " : "") +
+            item.phase +
+            " · " +
+            new Date(item.at * 1000).toLocaleString()
+          : "Tracking information unavailable. Check the code or contact support.";
+      } catch {
+        output.textContent = "Service unavailable. Try again.";
       }
-      sessionStorage.setItem("vgPreview:" + action, JSON.stringify(data));
-      show(
-        "Draft saved",
-        "<p>Saved in this tab only. No shipment or quote has been submitted.</p>" +
-          button("customer", "View drafts"),
-      );
     };
-  } else if (action === "customer") {
-    show(
-      "Customer portal preview",
-      '<p>Local drafts only. This preview has no customer account or live orders.</p><div id="drafts"></div>' +
-        button("track", "Track sample shipment"),
-    );
-    for (const kind of ["quote", "book"]) {
-      const saved = sessionStorage.getItem("vgPreview:" + kind);
-      if (!saved) continue;
-      const d = JSON.parse(saved),
-        p = document.createElement("p");
-      p.textContent =
-        (kind === "book" ? "Booking" : "Quote") +
-        " · " +
-        d.service +
-        " · " +
-        d.origin +
-        " → " +
-        d.destination +
-        " · Packages: " +
-        d.packages;
-      document.querySelector("#drafts").append(p);
-    }
   } else if (action === "help") {
     show(
       "Customer support",
-      "<details open><summary>How do I track a shipment?</summary><p>Use VG-001 in the sample tracker. Live customer tracking is outside this preview.</p></details><details><summary>What does a handling review mean?</summary><p>Staff are checking the shipment record. Receipt alone does not release a hold.</p></details><details><summary>Where are my drafts?</summary><p>Open Customer portal in this tab. Closing the tab clears the drafts.</p></details>" +
-        button("customer", "View customer preview"),
+      '<label>Search help<input type="search" placeholder="Tracking, delay, quote…"></label><details open><summary>Lost your tracking code?</summary><p>Open your shipment in the customer portal. Revoke the old code and issue a new one.</p></details><details><summary>What if a reading is missing?</summary><p>A reporting gap means the temperature is unknown. Ask the handling team for a review.</p></details><details><summary>Delayed shipment or quote changes?</summary><p>Send your reference to the responsible facility. Changes after allocation need staff review.</p></details><a class="cta dark" href="/support">Open a support case →</a>',
     );
-  }
+    content.querySelector("input").oninput = (e) =>
+      content
+        .querySelectorAll("details")
+        .forEach(
+          (d) =>
+            (d.hidden = !d.textContent
+              .toLowerCase()
+              .includes(e.target.value.toLowerCase())),
+        );
+  } else
+    location.assign(
+      "/" + action + (action === "customer" ? "" : "?service=" + service),
+    );
 }
 document.addEventListener("click", (e) => {
   const target = e.target.closest("button");
@@ -128,11 +110,19 @@ document.addEventListener("click", (e) => {
   if (!target) return;
   if (target.dataset.detail !== undefined) {
     const index = Number(target.dataset.detail);
+    history.replaceState(null, "", "/services?service=" + index);
     show(
       services[index],
-      "<p>" + details[index] + "</p>" + button("quote", "Request a quote"),
+      "<p>" +
+        details[index] +
+        "</p>" +
+        button("quote", "Request a quote") +
+        " " +
+        button("book", "Book a shipment"),
     );
-    content.querySelector("button").dataset.service = index;
+    content
+      .querySelectorAll("button")
+      .forEach((b) => (b.dataset.service = index));
   }
   if (target.dataset.open)
     openPanel(target.dataset.open, Number(target.dataset.service || 0));
@@ -158,3 +148,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     .querySelectorAll("section h2,article,.feature,.steps,.stats,.strip")
     .forEach((node) => observer.observe(node));
 }
+if (location.pathname === "/services") {
+  const service = new URLSearchParams(location.search).get("service");
+  if (["0", "1", "2", "3"].includes(service))
+    document.querySelector('[data-detail="' + service + '"]').click();
+  else document.querySelector("#solutions").scrollIntoView();
+}
+dialog.addEventListener("close", () => {
+  if (location.pathname === "/services")
+    history.replaceState(null, "", "/#solutions");
+});

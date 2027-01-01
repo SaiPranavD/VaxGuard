@@ -1,6 +1,6 @@
 "use client";
-import {Organizations} from "./Portal";
-import {Requests} from "./Requests";
+import { Organizations } from "./Portal";
+import { Requests } from "./Requests";
 import Study from "./Study";
 import Reports from "./Reports";
 import Monitor from "./Monitor";
@@ -155,7 +155,9 @@ function Access({
 }
 
 const pages: Record<string, string[]> = {
-  SA: ["Monitor","Requests",
+  SA: [
+    "Monitor",
+    "Requests",
     "Incidents",
     "Inventory",
     "Transport",
@@ -165,7 +167,9 @@ const pages: Record<string, string[]> = {
     "Access",
     "System",
   ],
-  FM: ["Monitor","Requests",
+  FM: [
+    "Monitor",
+    "Requests",
     "Incidents",
     "Inventory",
     "Transport",
@@ -267,7 +271,8 @@ export default function Page() {
             ☰
           </button>
         )}
-        <a href="/">Home</a><strong>
+        <a href="/">Home</a>
+        <strong>
           {demo ? "DEMO · " : ""}✚ VaxGuard <span>AI</span>
         </strong>
         {me && (
@@ -367,8 +372,9 @@ export default function Page() {
             {["Passport", "Comparison"].includes(page) && (
               <Study key={page} page={page} run={run} />
             )}
-            {page==="Requests"&&<Requests role={me.role} run={run}/>}
-            {page !== "Requests"&&page !== "Passport" &&
+            {page === "Requests" && <Requests role={me.role} run={run} />}
+            {page !== "Requests" &&
+              page !== "Passport" &&
               page !== "Comparison" &&
               page !== "Reports" &&
               page !== "Monitor" &&
@@ -376,7 +382,10 @@ export default function Page() {
                 <Workspace key={page} page={page} run={run} />
               )}
             {page === "Access" && me.role === "SA" && (
-              <><Access me={me} run={run} /><Organizations run={run}/></>
+              <>
+                <Access me={me} run={run} />
+                <Organizations run={run} />
+              </>
             )}
           </>
         )}

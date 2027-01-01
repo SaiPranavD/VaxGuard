@@ -114,14 +114,52 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
 
     app.include_router(study.router)
     from . import bookings
+
     app.include_router(bookings.router)
     from . import tracking
+
     app.include_router(tracking.router)
     from . import commerce
+
     app.include_router(commerce.router)
     from . import customers
     from fastapi.responses import FileResponse
+
     app.include_router(customers.router)
+
+    @app.get("/")
+    @app.get("/index.html")
+    @app.get("/services")
+    def home(request: Request):
+        if "lot" in request.query_params:
+            from fastapi.responses import RedirectResponse
+            from urllib.parse import urlencode
+
+            return RedirectResponse(
+                "/employee?" + urlencode({"lot": request.query_params["lot"]})
+            )
+        return FileResponse(ROOT / "out" / "preview" / "index.html")
+
+    @app.middleware("http")
+    async def privacy(request, call_next):
+        if request.method in ("POST", "PATCH") and request.url.path.startswith(
+            ("/api/v1/public/", "/api/v1/employee/", "/api/v1/customer/")
+        ):
+            size = request.headers.get("content-length", "0")
+            if (
+                not size.isdecimal()
+                or len(size) > 8
+                or int(size) > 16384
+                or request.headers.get("transfer-encoding")
+            ):
+                return JSONResponse({"detail": "Request too large"}, 413)
+        result = await call_next(request)
+        if request.url.path.startswith("/api/"):
+            result.headers["Cache-Control"] = "private, no-store"
+        result.headers["Referrer-Policy"] = "no-referrer"
+        result.headers["X-Content-Type-Options"] = "nosniff"
+        result.headers["X-Frame-Options"] = "DENY"
+        return result
 
     @app.get("/track")
     @app.get("/book")
@@ -133,7 +171,7 @@ def create_app(database: Path, demo=False, background=False) -> FastAPI:
     @app.get("/customer")
     @app.get("/employee")
     def portal(request: Request):
-        return FileResponse(ROOT / "out" / (request.url.path[1:]+".html"))
+        return FileResponse(ROOT / "out" / (request.url.path[1:] + ".html"))
 
     if (ROOT / "out" / "index.html").exists():
         from fastapi.staticfiles import StaticFiles

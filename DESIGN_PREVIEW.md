@@ -2,7 +2,7 @@
 
 The requested reference is [Mangcoding Studio's Polarline logistics website](https://dribbble.com/shots/27896882-Logistic-website-Polarline). The supplied 32-second recording informed section order, visual rhythm, aircraft composition, cobalt highlights, map, three service panels, truck photography, field evidence, support and large footer. The clip is not redistributed.
 
-Open /preview/ on the running local service. On the demo port the preview links back to the employee application at /. No new database records, permissions or external services are introduced. No business submission is implied. Drafts exist only in browser session storage. VG-001 is a fictional tracking example.
+The design is now served at / and the legacy /preview/ path. The forms use the local API. No sample tracking ID grants access. Use a scoped code from a customer shipment. Employee entry moved to /employee. The following asset provenance applies to both routes.
 
 |Asset|Origin and intended use|
 |---|---|
@@ -10,4 +10,4 @@ Open /preview/ on the running local service. On the demo port the preview links 
 |manrope.woff2|Manrope variable Latin from Fontsource, SIL Open Font License in font-license.txt.|
 |world.svg|Local rendering of public-domain Natural Earth land boundaries via world-atlas land-110m and topojson-client. Decorative route only.|
 
-Run npm run build then the normal pytest suite. tests/test_public_preview.py verifies four widths, mobile navigation, example tracking, service selection and draft recall. Check the worker and staff application separately. The preview is independent of the pending M12–M16 transactional scope.
+Run npm run build before testing. tests/test_public_preview.py covers responsive layout and the integrated public and authenticated journey in Edge.

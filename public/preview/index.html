@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>VaxGuard AI — Healthcare logistics</title>
-    <link rel="stylesheet" href="site.css" />
-    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="/preview/site.css" />
+    <script src="/preview/site.js" defer></script>
   </head>
   <body>
     <header id="home">
@@ -17,7 +17,9 @@
         <div id="links">
           <a href="#solutions">Solutions</a><a href="#network">Network</a
           ><a href="#technology">Technology</a><a href="#support">Support</a
-          ><button data-open="track">Track shipment ↗</button>
+          ><button data-open="track">Track shipment ↗</button
+          ><a href="/customer">Customer portal</a
+          ><a href="/employee">Employee portal</a>
         </div>
         <button class="cta" data-open="quote">Get a quote <b>→</b></button>
       </nav>
@@ -174,7 +176,7 @@
               Independent alarms continue even if the forecast is unavailable.
               Staff review the evidence before deciding what happens to a batch.
             </p>
-            <a class="line" href="../">Employee portal ↗</a>
+            <button class="line" data-detail="3">Explore monitoring →</button>
           </div>
         </div>
         <div class="stats">
@@ -209,7 +211,7 @@
               reviews exposure evidence separately.
             </p>
             <button class="line" data-open="track">
-              Follow the sample journey →
+              Track your shipment →
             </button>
           </div>
           <div class="pic depot"></div>
@@ -255,9 +257,13 @@
         <div>
           <small>Access</small
           ><button data-open="customer">Customer portal</button
-          ><a href="../">Employee portal</a
+          ><a href="/employee">Employee portal</a
           ><button data-open="help">Customer support</button>
         </div>
+      </div>
+      <div class="actions">
+        <button data-open="privacy">Privacy</button
+        ><button data-open="accessibility">Accessibility</button>
       </div>
       <div class="word">VaxGuard</div>
       <div class="bottom">
@@ -269,7 +275,7 @@
     </footer>
     <dialog aria-labelledby="title">
       <button class="close" aria-label="Close">×</button>
-      <div class="tag">VaxGuard AI · Local preview</div>
+      <div class="tag">VaxGuard AI · Simulated operations</div>
       <h3 id="title"></h3>
       <div id="content"></div>
     </dialog>

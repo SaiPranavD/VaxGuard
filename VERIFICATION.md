@@ -49,3 +49,9 @@ The trend check matched 78.9% of its alerts and detected 93.75% of crossings. It
 ## Final executions
 
 The same 22 tests passed in an independent Windows install (22.47 s) and after an offline setup in the project workspace (33.97 s). Both production frontend builds succeeded. In a separate real Edge smoke test on the training service, the QR image loaded and a power-loss drill reached an escalated incident with 100 held training doses after 60 simulated samples per device. The browser smoke test stopped the simulation clock using Pause. Full multi-role state transitions were exercised separately through the API.
+
+## M16 integration check
+
+Offline setup, migrations, production frontend build and 30 tests passed. The Edge walkthrough covered mobile and desktop public entry, quote and claim, customer booking, tracking and simulated transit evidence with staff and sensor actions exercised through the API. Upgrade and restore on a copy of the existing demo retained 420 readings, 31 staff accounts, stock, incident and simulation time. The original demo was not reset.
+
+These checks do not establish production readiness. No repeat of the combined public traffic benchmark, physical shipment, real payment, live GPS or external messaging test was performed.

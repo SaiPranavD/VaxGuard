@@ -156,10 +156,10 @@ def transport(c=DB, u=U):
 
 @router.post("/shipments")
 def plan(body: Plan, c=DB, u=U):
-    return reserve(body,c,u)
+    return reserve(body, c, u)
 
 
-def reserve(body:Plan,c,u):
+def reserve(body: Plan, c, u):
     permit(u, "CO FM")
     x = find(c, u, body.slice)
     require(
@@ -243,7 +243,7 @@ def reserve(body:Plan,c,u):
         now(c),
     ).lastrowid
     audit(c, u["login"], "plan", str(trip))
-    return {"message": "Reserved shipment " + str(trip), "shipment":trip}
+    return {"message": "Reserved shipment " + str(trip), "shipment": trip}
 
 
 @router.post("/custody")
@@ -296,8 +296,9 @@ def transition(body: Event, c=DB, u=U):
         sql(c, "UPDATE stock SET unit=?,since=? WHERE id=?", unit, now(c), x["slice"])
         sql(c, "UPDATE shipments SET state=? WHERE id=?", state, i)
     sql(c, "INSERT INTO custody VALUES(?,?,?,?)", i, now(c), u["login"], a)
-    if a in ("Dispatch","Receive"):
+    if a in ("Dispatch", "Receive"):
         from .tracking import milestone
-        milestone(c,i,state,a)
+
+        milestone(c, i, state, a)
     audit(c, u["login"], a, str(i))
     return {"message": a + " recorded"}
