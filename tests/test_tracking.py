@@ -97,3 +97,33 @@ def test_owner_only(client):
         sql(c, "UPDATE tracking_challenges SET expires=0")
     assert "phase" not in lookup(client, code, challenge=challenge, otp=otp)
     assert not inbox(client)
+
+def test_escalation(client,monkeypatch):
+    from vaxguard.watch import escalate
+    ref=prepared(client)
+    assert allocate(client,ref).is_success
+    for event,user in [("Approve","FM"),("Dispatch","TO")]:
+        login(client,user)
+        assert client.post(base+"custody",json=dict(shipment=1,event=event)).is_success
+    engine=client.app.state.engine
+    with engine.begin() as c:
+        t=now(c)
+        for i in range(2):
+            ingest(c,Reading(sensor_id="Van",message_id="hot"+str(i),temperature_c=10,observed_at=t+i),"simulated")
+    assert client.post(base+"watches/1",json=dict(note="Checked",acknowledge=True)).is_success
+    engine.dispose()
+    with engine.begin() as c:
+        escalate(c,t+299)
+        assert sql(c,"SELECT count(*) FROM journal").scalar()==3
+        escalate(c,t+300)
+        escalate(c,t+301)
+    w=client.get(base+"watches").json()["items"][0]
+    assert len(w["events"])==4 and w["escalated"]==t+300
+
+    from vaxguard import telegram
+    sent=[]
+    monkeypatch.setattr(telegram,"send",lambda token,chat,message:sent.append((chat,message)) or True)
+    for _ in range(5):
+        telegram.deliver(engine,"test",{"FM":1,"TO":2,"officer":3})
+    assert [x[0] for x in sent]==[2,3,1]
+    assert "SIMULATED" in sent[0][1]
