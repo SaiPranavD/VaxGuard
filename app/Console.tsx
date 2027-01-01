@@ -4,6 +4,7 @@ import { Organizations } from "./Portal";
 import { Requests } from "./Requests";
 import Study from "./Study";
 import Reports from "./Reports";
+import Alerts from "./Alerts";
 import Fleet from "./Fleet";
 import Monitor from "./Monitor";
 import Workspace from "./Workspace";
@@ -268,7 +269,7 @@ export default function Page() {
   const groups: Record<string, string[]> = {
     Dashboard: ["Dashboard", "Monitor"],
     Shipments: ["Shipments", "Requests", "Transport", "Inventory", "Passport"],
-    "Alerts & Incidents": ["Incidents"],
+    "Alerts & Incidents": ["Alerts", "Incidents"],
     Reports: ["Reports", "Comparison"],
     Settings: ["Registry", "Access", "System"],
   };
@@ -276,7 +277,8 @@ export default function Page() {
     ...(pages[me?.role || ""] || []),
     ...(demo && me?.role === "SA" ? ["Comparison"] : []),
   ];
-  if (allowed.includes("Transport")) allowed.push("Dashboard", "Shipments");
+  if (allowed.includes("Transport"))
+    allowed.push("Dashboard", "Shipments", "Alerts");
   const group =
     Object.keys(groups).find((k) => groups[k].includes(page)) || "Dashboard";
   return (
@@ -445,7 +447,9 @@ export default function Page() {
             </nav>
             <div className="tools">
               {groups[group]
-                .filter((v) => allowed.includes(v) && v !== group)
+                .filter(
+                  (v) => allowed.includes(v) && v !== group && v !== "Alerts",
+                )
                 .map((v) => (
                   <button key={v} onClick={() => go(v)}>
                     {v}
@@ -471,7 +475,28 @@ export default function Page() {
               <Study key={page} page={page} run={run} />
             )}
             {page === "Requests" && <Requests role={me.role} run={run} />}
-            {page !== "Dashboard" &&
+            {page === "Alerts" && (
+              <>
+                <div className="tools">
+                  {allowed.includes("Inventory") && (
+                    <button onClick={() => go("Inventory")}>
+                      Quarantine & inventory
+                    </button>
+                  )}
+                  {allowed.includes("Transport") && (
+                    <button onClick={() => go("Transport")}>
+                      Emergency relocation
+                    </button>
+                  )}
+                </div>
+                <section>
+                  <h2>Shipment alerts</h2>
+                  <Alerts go={go} />
+                </section>
+              </>
+            )}
+            {page !== "Alerts" &&
+              page !== "Dashboard" &&
               page !== "Shipments" &&
               page !== "Requests" &&
               page !== "Passport" &&

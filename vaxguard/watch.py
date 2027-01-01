@@ -23,7 +23,6 @@ def sample(c,r):
     t=r.observed_at
     for s in rows(c,"""SELECT s.id,s.carrier,s.caretaker,l.low,l.high FROM shipments s JOIN units u ON s.vehicle=u.unit JOIN stock x ON s.slice=x.id JOIN lots l USING(lot) JOIN custody d ON d.shipment=s.id WHERE s.state='Dispatched' AND u.sensor=? AND d.event='Dispatch' AND d.at<=?""",r.sensor_id,t):
         if sql(c,"SELECT 1 FROM readings WHERE sensor=? AND at>?",r.sensor_id,t).scalar():continue
-        escalate(c,t)
         check(c,s,"Monitoring failure",False,t,r.temperature_c)
         check(c,s,"Temperature excursion",not s["low"]<=r.temperature_c<=s["high"],t,r.temperature_c)
 
@@ -37,6 +36,10 @@ def deadlines(c,t,p):
         last=sql(c,"SELECT max(at) FROM readings WHERE sensor=?",s["sensor"]).scalar()
         if last is None or t-last>=p.heartbeat_s:
             check(c,s,"Monitoring failure",True,t,None)
+    # After receipt, only a new measurement from the receiving unit can establish recovery.
+    for w in rows(c,"""SELECT s.id,w.kind,l.low,l.high,r.temp,r.at,r.power FROM watches w JOIN shipments s ON s.id=w.shipment JOIN stock x ON x.id=s.slice JOIN lots l USING(lot) JOIN units u ON u.unit=x.unit JOIN custody d ON d.shipment=s.id AND d.event='Receive' JOIN readings r ON r.id=(SELECT id FROM readings WHERE sensor=u.sensor ORDER BY at DESC,id DESC LIMIT 1) WHERE w.recovered IS NULL AND s.state='Received' AND r.at>d.at"""):
+        if t-w["at"]<p.heartbeat_s and w["power"] and w["low"]<=w["temp"]<=w["high"]:
+            check(c,w,w["kind"],False,w["at"],w["temp"])
     escalate(c,t)
 
 class Reply(Record):
