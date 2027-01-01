@@ -88,3 +88,5 @@ FR-28, BR-12 and FR-36. Migration 0016 backfills unique shipment numbers and der
 ## Require owner OTP for six-digit tracking and simplify demo access
 
 FR-28 BR-12 FR-36. Production build and 31 tests passed. Verified the migration on both database copies, all demo task selectors and an owner-verified lookup on the running training service. The 4-digit OTP is delivered in the private customer inbox. No external SMS. D19 replaces legacy share links.
+
+- D20 · M17 - Group employee tools under four modules and add scoped fleet dashboard

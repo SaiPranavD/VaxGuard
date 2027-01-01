@@ -27,3 +27,5 @@ D18 — Treat the recording montage as presentation footage. Keep scrolling unde
 ## D19 · Owner verification and demo sign-in
 
 FR-28, BR-12 and FR-36. Migration 0016 backfills unique shipment numbers and derives booking owners from the original authenticated commands. Retire legacy shares. Public status requires a fresh challenge plus an inbox OTP. Internal transfers have no customer access. OTPs are transient local demo data in SQLite, never SMS or email. Limit verification to three attempts, five minutes and one success. The owner can dismiss a request. Demo operations use task and facility selectors over existing scoped identities. Separate staff approvals remain in force. Shared training credentials are unsuitable for production.
+
+D20 — User approved employee-only M17–M21 design, simulated sensors, opt-in Telegram integration and milestone PR merges to develop. Preserve public site and scoped identities.
