@@ -56,3 +56,6 @@ Root / and /services serve the offline design. /quote, /book, /support, /track a
 |GET /customer/shipments/{ref}, DELETE /customer/shipments/{ref}/otp/{id}|Original booker reads the shipment number, history and up to 500 samples or dismisses a pending OTP. GET /customer/requests includes active challenges for this owner only.|
 
 The owner reference is the booking reference. Changes after allocation require an assigned support case. Customer polling runs every three seconds. Staff changes to the original custody routes generate customer events in the same transaction. No external messaging, payment provider or automatic release is involved.
+
+## D20 training transport
+GET /api/v1/journey/{code} scopes batch, crew, custody, readings and current forecast to the staff manifest. GET /api/v1/watches returns the scoped journal and backend clock. POST /api/v1/watches/{id} accepts note and acknowledge. Driver or caretaker can acknowledge and assigned team members can log corrective action.

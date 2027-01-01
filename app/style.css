@@ -405,3 +405,15 @@ details summary {
 .employee .tools{display:flex;gap:6px;flex-wrap:wrap}
 
 .employee .tripPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px}.employee .tripPair svg{width:100%}
+
+.employee section.routeBoard{background:#ebeee8 url(/route-board.svg) center/100% 100% no-repeat;min-height:245px;display:flex;flex-direction:column;align-items:start;justify-content:space-between}
+.employee .routeBoard>*{background:white;padding:6px 10px;border-radius:4px;font-size:13px}
+.employee .tripPair:has(.routeBoard):has(>div:empty){grid-template-columns:1fr}
+.employee .tripPair>div:empty{display:none}
+.employee nav small,.employee header strong{color:#142130}
+.employee meter{width:70px}
+
+.employee .routeSummary{min-height:245px;display:grid;align-content:space-between;justify-items:start}
+.employee section.routeBoard{background-size:100% 100%}
+.employee [aria-label="Tracking ID"],.employee [aria-label="Status filter"]{display:inline-block;width:min(100%,245px);margin:6px 10px 12px 0}
+@media(min-width:1100px){.employee .tripPair:has(.routeBoard){grid-template-columns:1.8fr 1fr}}

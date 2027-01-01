@@ -27,21 +27,29 @@ def test_browser(client):
             page.get_by_label("Username").fill("admin")
             page.get_by_label("Password").fill("testing-only-123")
             page.get_by_text("Sign in", exact=True).click()
-            page.get_by_role("button", name="Monitor",exact=True).click()
+            page.get_by_role("button", name="Monitor", exact=True).click()
             expect(page.get_by_text("● Live connection")).to_be_visible()
             expect(page.get_by_text("Stale", exact=True).last).to_be_visible()
             for name in [
-                "Shipments", "Requests",
+                "Shipments",
+                "Requests",
                 "Inventory",
                 "Transport",
                 "Alerts & Incidents",
                 "Reports",
-                "Settings","Registry",
+                "Settings",
+                "Registry",
                 "System",
                 "Access",
             ]:
                 page.get_by_role("button", name=name, exact=True).click()
-                expect(page.locator("main h1")).to_contain_text("Shipments" if name in ["Inventory","Transport","Requests"] else "Settings" if name in ["System","Access","Registry"] else name)
+                expect(page.locator("main h1")).to_contain_text(
+                    "Shipments"
+                    if name in ["Inventory", "Transport", "Requests"]
+                    else "Settings"
+                    if name in ["System", "Access", "Registry"]
+                    else name
+                )
                 expect(page.locator("main section").first).to_be_visible()
                 expect(page.locator("main [role=alert]")).to_have_count(0)
             expect(page.get_by_text("Current session")).to_be_visible()

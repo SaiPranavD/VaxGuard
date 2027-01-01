@@ -55,3 +55,7 @@ The same 22 tests passed in an independent Windows install (22.47 s) and after a
 Offline setup, migrations, production frontend build and 30 tests passed. The Edge walkthrough covered mobile and desktop public entry, quote and claim, customer booking, tracking and simulated transit evidence with staff and sensor actions exercised through the API. Upgrade and restore on a copy of the existing demo retained 420 readings, 31 staff accounts, stock, incident and simulation time. The original demo was not reset.
 
 These checks do not establish production readiness. No repeat of the combined public traffic benchmark, physical shipment, real payment, live GPS or external messaging test was performed.
+
+## D20 portal checks
+
+A copy of the demo with 405782 was exercised through Edge as the assigned driver. A simulated 9.5 °C reading started the watch. The driver recorded an acknowledgement. With the browser closed, a backend tick after 300 simulation seconds escalated the unresolved excursion, recorded a separate monitoring failure and retained Hold on slice 4. Real Telegram delivery requires pairing and has not been verified. The static route represents the leg and does not use GPS.

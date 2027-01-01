@@ -96,3 +96,5 @@ FR-28 BR-12 FR-36. Production build and 31 tests passed. Verified the migration 
 - D20 · M19 - Persist five-minute shipment watches and add opt-in Telegram delivery
 
 - D20 · M20 - Connect response history, quarantine controls and relocation with recovery checks
+
+- D20 · M21 - Complete employee reporting, route overview and private Telegram pairing with 37 passing tests

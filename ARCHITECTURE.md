@@ -57,3 +57,7 @@ flowchart LR
 ```
 
 Extract transport planning from its route into a transaction-aware service reused by booking approval and staff planning. Append the source event, audit entry and durable audience-specific notification in the same transaction. Inbox delivery commits locally with the business event. Refresh authorized views after commit and reload on reconnect. Customer updates use authenticated polling. Existing staff socket access remains restricted. Anonymous tracking reads a small allowlisted projection on demand. No external services are required.
+
+## D20 shipment escalation
+
+Revisions 0017 and 0018 assign vehicle officer and origin manager, pin shipment readings, and persist a distinct watch per shipment and fault episode. The SQLite worker checks the original 300-second deadline even after restart. Recovery and acknowledgement must both occur by that deadline. The sender runs separately from sensor evaluation. The demo uses simulated time, including pauses. Telegram is opt-in for training only.

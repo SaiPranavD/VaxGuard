@@ -91,9 +91,9 @@ def options(c, r):
 def visible(c, u):
     items = rows(
         c,
-        """SELECT s.*,(SELECT code FROM shipment_codes WHERE shipment=s.id) AS tracking_code,a.site AS sender,b.site AS receiver,r.qty,r.lot,r.status
+        """SELECT s.*,(SELECT code FROM shipment_codes WHERE shipment=s.id) AS tracking_code,a.site AS sender,b.site AS receiver,r.qty,r.lot,r.status,l.low,l.high,(SELECT temp FROM journey_samples j JOIN readings v ON j.reading=v.id WHERE j.shipment=s.id ORDER BY v.at DESC,v.id DESC LIMIT 1) AS temperature
         FROM shipments s JOIN units a ON a.unit=s.origin JOIN units b ON b.unit=s.destination
-        JOIN stock r ON s.slice=r.id ORDER BY s.id DESC""",
+        JOIN stock r ON s.slice=r.id JOIN lots l ON l.lot=r.lot ORDER BY s.id DESC""",
     )
     if u["role"] == "SA":
         return items
@@ -203,9 +203,23 @@ def reserve(body: Plan, c, u):
         409,
         "Check vehicle and officer",
     )
-    supervisor=sql(c,"SELECT login FROM users WHERE role='FM' AND site=? AND active=1 ORDER BY login LIMIT 1",x["site"]).scalar()
-    caretaker=vehicle[0]["officer"]
-    require(supervisor and sql(c,"SELECT 1 FROM users WHERE login=? AND active=1 AND role='CO' AND site=?",caretaker,x["site"]).scalar(),409,"Assign a caretaker and supervisor")
+    supervisor = sql(
+        c,
+        "SELECT login FROM users WHERE role='FM' AND site=? AND active=1 ORDER BY login LIMIT 1",
+        x["site"],
+    ).scalar()
+    caretaker = vehicle[0]["officer"]
+    require(
+        supervisor
+        and sql(
+            c,
+            "SELECT 1 FROM users WHERE login=? AND active=1 AND role='CO' AND site=?",
+            caretaker,
+            x["site"],
+        ).scalar(),
+        409,
+        "Assign a caretaker and supervisor",
+    )
     i = body.slice
     if x["qty"] > body.quantity:
         sql(c, "UPDATE stock SET qty=qty-? WHERE id=?", body.quantity, i)
@@ -247,7 +261,13 @@ def reserve(body: Plan, c, u):
     ).lastrowid
     from .tracking import assign_code
 
-    sql(c,"UPDATE shipments SET caretaker=?,supervisor=? WHERE id=?",caretaker,supervisor,trip)
+    sql(
+        c,
+        "UPDATE shipments SET caretaker=?,supervisor=? WHERE id=?",
+        caretaker,
+        supervisor,
+        trip,
+    )
     assign_code(c, trip)
     audit(c, u["login"], "plan", str(trip))
     return {"message": "Reserved shipment " + str(trip), "shipment": trip}
@@ -310,15 +330,35 @@ def transition(body: Event, c=DB, u=U):
     audit(c, u["login"], a, str(i))
     return {"message": a + " recorded"}
 
+
 @router.get("/journey/{code}")
-def journey(code:str,c=DB,u=U):
-    permit(u,"SA FM CO TO QC")
-    r=next((v for v in visible(c,u) if v["tracking_code"]==code),None)
-    require(r,404)
-    r.update(rows(c,"SELECT product,manufacturer,expiry,l.low,l.high,sensor FROM lots l JOIN units ON unit=? WHERE lot=?",r["vehicle"],r["lot"])[0])
-    r["samples"]=rows(c,"SELECT at,temp,power,source FROM journey_samples JOIN readings ON readings.id=reading WHERE shipment=? ORDER BY at,id",r["id"])
-    r["forecast"]=rows(c,"SELECT * FROM predictions WHERE sensor=?",r["sensor"]) if r["state"]=="Dispatched" else []
-    r["events"]=rows(c,"SELECT * FROM custody WHERE shipment=? ORDER BY rowid",r["id"])
-    r["clock"]=now(c)
-    r["stale"]=r["state"]=="Dispatched" and (not r["samples"] or now(c)-r["samples"][-1]["at"]>=policy(c).heartbeat_s)
+def journey(code: str, c=DB, u=U):
+    permit(u, "SA FM CO TO QC")
+    r = next((v for v in visible(c, u) if v["tracking_code"] == code), None)
+    require(r, 404)
+    r.update(
+        rows(
+            c,
+            "SELECT product,manufacturer,expiry,l.low,l.high,sensor FROM lots l JOIN units ON unit=? WHERE lot=?",
+            r["vehicle"],
+            r["lot"],
+        )[0]
+    )
+    r["samples"] = rows(
+        c,
+        "SELECT at,temp,power,source FROM journey_samples JOIN readings ON readings.id=reading WHERE shipment=? ORDER BY at,id",
+        r["id"],
+    )
+    r["forecast"] = (
+        rows(c, "SELECT * FROM predictions WHERE sensor=?", r["sensor"])
+        if r["state"] == "Dispatched"
+        else []
+    )
+    r["events"] = rows(
+        c, "SELECT * FROM custody WHERE shipment=? ORDER BY rowid", r["id"]
+    )
+    r["clock"] = now(c)
+    r["stale"] = r["state"] == "Dispatched" and (
+        not r["samples"] or now(c) - r["samples"][-1]["at"] >= policy(c).heartbeat_s
+    )
     return r

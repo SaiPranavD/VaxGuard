@@ -6,10 +6,12 @@ export default function Alerts({
   go,
   code,
   compact = false,
+  readOnly = false,
 }: {
   go: (s: string) => void;
   code?: string;
   compact?: boolean;
+  readOnly?: boolean;
 }) {
   const [feed, set] = useState<any>(),
     [error, fail] = useState("");
@@ -64,7 +66,7 @@ export default function Alerts({
                 <button onClick={() => go("Alerts")}>View incident</button>
               ) : (
                 <>
-                  {x.canAct && (
+                  {!readOnly && x.canAct && (
                     <form
                       onSubmit={async (e) => {
                         e.preventDefault();

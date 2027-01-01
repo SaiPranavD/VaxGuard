@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 292" preserveAspectRatio="none"><defs><pattern id="streets" width="106" height="77" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)"><path d="M0 0H106V77H0Z M35 0V77 M0 27H106 M70 27V77 M0 54H70" stroke="#fafbf9" fill="none" stroke-width="2"/></pattern></defs>
+<rect width="740" height="292" fill="url(#streets)"/><path d="M0 94L120 45L188 80L157 167L52 188Z M495 0L510 65L571 97L592 42L695 22L708 0M330 292L379 255L418 226L502 240L480 292" fill="#d6e5d1"/>
+<path d="M-10 260Q142 325 221 186T395 74Q475 134 512 170T760 213" fill="none" stroke="#b6d7e0" stroke-width="11"/>
+<g fill="none" stroke="white" stroke-width="5"><path d="M82 -5L174 192L236 300M-10 169L168 203L278 169L408 134L459 31L490 -5M0 85L298 127L420 221L725 117M600 -5L585 90L700 300M280 -5L311 91L293 302M540 302L530 103L754 36"/></g>
+<path d="M115 212L212 181L251 181L312 138L398 138" stroke="#214bec" stroke-width="5" stroke-linejoin="round" fill="none"/><path d="M398 138L464 112L532 117L612 72" stroke="#2247da" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+<g stroke="white" stroke-width="3"><circle cx="115" cy="212" r="8"/><circle cx="612" cy="72" r="8"/><circle cx="398" cy="138" r="11" fill="#2d4ade"/></g>
+</svg>

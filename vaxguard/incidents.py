@@ -79,7 +79,20 @@ def alert(c, x, reason, t, p, critical=False):
     from .tracking import review
 
     review(c, x["unit"], i)
-    notify(c, i, to, t, reason, p)
+    if not sql(
+        c,
+        "SELECT 1 FROM shipments s JOIN stock z ON z.id=s.slice JOIN lots l USING(lot) WHERE vehicle=? AND state='Dispatched' AND l.low=? AND l.high=?",
+        x["unit"],
+        x["low"],
+        x["high"],
+    ).scalar() or reason not in (
+        "Outside limit high",
+        "Outside limit low",
+        "Excursion high",
+        "Excursion low",
+        "Missing heartbeat",
+    ):
+        notify(c, i, to, t, reason, p)
     return i
 
 
@@ -154,6 +167,27 @@ def deadlines(c, t, p):
         "SELECT i.*,site FROM incidents i JOIN units USING(unit) WHERE state IN ('Open','Escalated') AND deadline<=?",
         t,
     ):
+        # Shipment watches own the five-minute deadline for cargo excursions.
+        if (
+            all(
+                reason
+                in {
+                    "Outside limit high",
+                    "Outside limit low",
+                    "Excursion high",
+                    "Excursion low",
+                    "Missing heartbeat",
+                }
+                for reason in r["reason"].split(", ")
+            )
+            and sql(
+                c,
+                "SELECT 1 FROM watches w JOIN shipments s ON s.id=w.shipment WHERE s.vehicle=? AND w.opened>=?",
+                r["unit"],
+                r["opened"],
+            ).scalar()
+        ):
+            continue
         owner = staff(c, "FM", r["site"])
         notify(
             c,
