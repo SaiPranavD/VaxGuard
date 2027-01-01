@@ -39,23 +39,20 @@ Prefix /api/v1. JSON responses contain data and request_id, list responses add n
 
 Shipment transitions progress from planned to allocated, dispatched, in transit and received. Cancellation before dispatch frees reservations. Receipt requires destination authority and matching quantities. Discrepancies open investigation without closing custody.
 
-## Proposed extension contracts · not implemented
+## Implemented M12–M16 routes
 
-All routes below use /api/v1. POST requests accept explicit validated bodies. Scope comes from the session or narrow tracking grant. Use request keys for retried commands, expected versions on edits, opaque cursors on lists and UTC timestamps for quote validity.
+Root / and /services serve the offline design. /quote, /book, /support, /track and /customer serve the customer application. /employee loads staff operations. Prefix API routes below with /api/v1. All writes require X-VaxGuard set to 1 and same-origin browser requests. Customer and employee sessions use separate cookies. Commercial dates use ISO inputs with offsets and Unix seconds in event fields. Simulation timestamps remain distinct from wall-clock request expiry.
 
-|Endpoint|Contract|
+|Routes|Behavior|
 |---|---|
-|POST /public/track|Secret code → masked milestone, last update and environment only|
-|POST /public/quotes, /public/cases|Bounded contact and request details → reference, private claim instructions and simulated receipt|
-|POST /customer/sessions, DELETE /customer/sessions/current|Provisioned credentials → independent customer session or revocation|
-|POST /customer/claims|One-time secret and verified membership → bound enquiry|
-|GET /customer/quotes, POST /customer/quotes/{id}/accept|Own revisions → accepted current terms or conflict|
-|GET/POST /customer/bookings, POST /customer/bookings/{id}/withdraw|Owned draft or accepted revision → pending request or permitted withdrawal|
-|GET /customer/shipments, /customer/shipments/{id}, /customer/shipments/{id}/history|Scoped milestones, receipt and custody-bounded telemetry with source and gap markers|
-|POST /customer/shipments/{id}/tracking-grants, DELETE /customer/tracking-grants/{id}|Issue once or revoke a time-limited tracking credential|
-|GET /customer/inbox, POST /customer/inbox/{id}/read|Recipient events and read state|
-|GET/POST /customer/cases, POST /customer/cases/{id}/messages|Owned public thread, follow-up or reopen request|
-|GET /employee/requests, POST /employee/quotes/{id}/revisions, POST /employee/bookings/{id}/review|Scoped queues, revised offer, clarification, decline or transactional planning|
-|POST /employee/cases/{id}/actions, /employee/memberships|Explicit public reply or internal note, status transition or administrator-only access change|
+|GET /public/sites, POST /public/quotes, /public/cases|Registered locations, intake, one-time guest claim secret and idempotency key|
+|POST /public/track|Tracking code in body yields only a coarse phase, time and environment or a neutral result|
+|POST /customer/sessions, GET/DELETE /customer/sessions/current|Sign in, inspect or revoke the customer session|
+|GET/POST /employee/memberships, PATCH /employee/memberships/{login}|Administrator creates an organization membership or revokes access|
+|GET /employee/requests, POST /employee/requests/{ref}|Site-scoped queue, verification, revisions, replies, private notes or closure|
+|GET /customer/requests, POST /customer/requests/{ref}, /customer/claims, /customer/inbox/{id}/read|Organization records, versioned acceptance, public replies, verified claim and per-account inbox|
+|POST /customer/bookings, /customer/quotes/{ref}/book, /customer/bookings/{ref}/withdraw|Direct request, exact accepted terms or pending withdrawal|
+|POST /employee/bookings/{ref}/allocate|Validate site, profile, unit, stock, carrier, pickup expiry and capacity before one atomic linked reservation|
+|GET /customer/shipments/{ref}, POST /customer/shipments/{ref}/shares, DELETE /customer/shipments/{ref}/shares/{id}|Authorized timeline, up to 500 recent readings, issue a one-day tracking grant or revoke it|
 
-Use 201 for new work, 200 for a matching retry, 401 for missing sessions, 403 for prohibited actions, 404 for hidden resources, 409 for stale or incompatible transitions, 422 for invalid fields and 429 for throttling. Never include secret inputs in validation responses.
+The owner reference is the booking reference. Changes after allocation require an assigned support case. Customer polling runs every three seconds. Staff changes to the original custody routes generate customer events in the same transaction. No external messaging, payment provider or automatic release is involved.

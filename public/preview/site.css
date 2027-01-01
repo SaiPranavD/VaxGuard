@@ -743,3 +743,22 @@ output {
     animation: none !important;
   }
 }
+@media (min-width: 851px) and (max-width: 1160px) {
+  #links > * {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  nav .cta {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+}
+@media (max-width: 850px) {
+  #links {
+    max-height: 72vh;
+    overflow: auto;
+  }
+}

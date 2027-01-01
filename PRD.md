@@ -18,7 +18,7 @@ Use responsive sidebar navigation, labelled search and sortable paginated tables
 
 Success requires the SRS targets and the entire walk-through with no unintended stock changes. External messaging, government integration, hardware installation, patient data and clinical certification are outside this academic project. See IMPLEMENTATION_PLAN.md for effort and scope.
 
-## Proposed expansion · public logistics and customer access
+## Approved expansion · public logistics and customer access
 
 [Customer experience specification](CUSTOMER_EXPERIENCE.md) defines the new first screen, navigation and UC-11 through UC-14. The original officer walkthrough remains mandatory. Add a second demonstration that begins with a public enquiry, creates an authenticated booking, reaches the existing staff allocation and transport flow, and ends with scoped customer tracking, notification and receipt. A support case must refer to that same transaction.
 

@@ -1,6 +1,6 @@
 # VaxGuard AI · Healthcare logistics
 
-Phase 1 extension for approval. The existing operations application remains the implementation baseline. The proposed site runs locally in each environment. “Public” describes access without a session and does not authorize internet deployment.
+Approved extension (D17). The site runs locally in each environment. “Public” describes access without a session and does not authorize internet deployment.
 
 ## The home page
 
@@ -54,10 +54,10 @@ A customer selects an owned booking or shipment, chooses a topic and adds a boun
 
 Use plain language for customer exceptions. Display staff identities and internal countdowns only to authorized personnel. Disable no-action links entirely. Empty lists should explain how to create the first request. Never fill them with invented operational records.
 
-## Decisions requested
+## Approved decisions
 
-Approve the core scope in IMPLEMENTATION_PLAN.md together with manager-reviewed quotes, staff-provisioned organization membership, guest claim verification, public share codes and local inbox notification delivery. Live carrier booking, paid routing, real email, payments and internet publication remain outside this proposal.
+D17 approves the core scope in IMPLEMENTATION_PLAN.md together with manager-reviewed quotes, staff-provisioned organization membership, guest claim verification, public share codes and local inbox notification delivery. Live carrier booking, paid routing, real email, payments and internet publication remain outside this proposal.
 
 ## Visual prototype
 
-The subsequent user-supplied video sets the visual direction for a standalone preview. See DESIGN_PREVIEW.md. This UI checkpoint does not satisfy the full end-to-end requirements of §12.
+The preview based on the supplied video now serves as the main website. See DESIGN_PREVIEW.md and DEMO.md.

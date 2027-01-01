@@ -53,7 +53,7 @@ export default function Workspace({
                   )) &&
                 !confirm(
                   obj.action === "Reset"
-                    ? "Clear demo readings, inventory, shipments and incidents?"
+                    ? "Clear demo requests, quotes, cases, tracking links, readings, inventory, shipments and incidents?"
                     : "Confirm " +
                         form.path +
                         " · " +

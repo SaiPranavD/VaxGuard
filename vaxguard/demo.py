@@ -22,6 +22,13 @@ def seed():
 
 seed()
 with app.state.engine.begin() as c:
-    if not sql(c,"SELECT 1 FROM customers").scalar():
-        from .customers import Membership,provision
-        provision(c,Membership(login="clinic",org="Training Clinic",password="Training-only-01"),"demo")
+    if not sql(c, "SELECT 1 FROM customers").scalar():
+        from .customers import Membership, provision
+
+        provision(
+            c,
+            Membership(
+                login="clinic", org="Training Clinic", password="Training-only-01"
+            ),
+            "demo",
+        )

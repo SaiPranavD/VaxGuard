@@ -34,16 +34,14 @@ Choose fresh names for each run. Keep the SHA-256 sidecar with the snapshot. Res
 
 ## Access
 
-Install Node with npm (tested with Node 26) before setup. After setup run .\.venv\Scripts\python -m vaxguard.admin once to choose the initial admin password. Start the service and visit http://127.0.0.1:8000/ with login admin. Sessions expire after an hour or on restart. Rebuild UI edits with npm run build before restarting. Browser tests use locally installed Edge.
+Install Node with npm (tested with Node 26) before setup. After setup run .\.venv\Scripts\python -m vaxguard.admin once to choose the initial admin password. Start the service and visit http://127.0.0.1:8000/employee with login admin. Sessions expire after an hour or on restart. Rebuild UI edits with npm run build before restarting. Browser tests use locally installed Edge.
 
 ## Training
 
-Run .\demo.ps1 on port 8010 for a separate demo database. Sign in as admin or a role followed by East or West (for example COEast). Training password is Training-only-01. Never use this password for normal accounts. In System select a drill and speed. Reset requires RESET-DEMO and clears simulated history. Normal service on port 8000 only accepts device credentials. Use Unix seconds for observed_at and include X-VaxGuard: 1 and X-Device-Key on POST /api/v1/readings.
+Run .\demo.ps1 on port 8010 for a separate demo database. Sign in as admin or a role followed by East or West (for example COEast). Training password is Training-only-01. Never use this password for normal accounts. In System select a drill and speed. Reset requires RESET-DEMO and clears simulated history. Reading ingestion on port 8000 requires device credentials. Use Unix seconds for observed_at and include X-VaxGuard: 1 and X-Device-Key on POST /api/v1/readings.
 
-## Proposed next phase
+## Healthcare logistics website
 
-[Public website and customer experience](CUSTOMER_EXPERIENCE.md) describes the proposed visitor, customer and employee journeys. The current M11 build still opens to staff sign-in. The expansion is pending approval.
+The main page now serves the full logistics design at /. Sign in through the [customer portal](http://127.0.0.1:8010/customer) or [employee portal](http://127.0.0.1:8010/employee). Use the [demo](http://127.0.0.1:8010/) after starting demo.ps1. Training customers use clinic and employees use admin or an assigned role. Training-only-01 is the demo password for both. The ordinary service uses port 8000 with separate credentials.
 
-## Public design preview
-
-Open [the full-page preview](http://127.0.0.1:8010/preview/) while the demo runs. This design study uses fictional tracker VG-001, tab-local quote and booking drafts and a link back to the existing staff portal. It does not submit commercial requests. See [the design notes](DESIGN_PREVIEW.md).
+The public quote and support forms issue real local request references. Bookings require customer access. Anonymous tracking requires an unexpired code from the customer who owns the shipment. Pricing, transport and notifications are local simulations. See [the walkthrough](DEMO.md#customer-and-employee-journey) and [asset credits](DESIGN_PREVIEW.md).

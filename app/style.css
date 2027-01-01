@@ -239,4 +239,146 @@ th {
     width: 100%;
   }
 }
-.intake{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:20px}textarea{display:block;width:100%;border:1px solid #abc;padding:8px}section p{margin:10px 0;overflow-wrap:anywhere}section a{color:#124eac;text-decoration:underline}summary{cursor:pointer;margin-top:16px}code{overflow-wrap:anywhere}
+.intake {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: 20px;
+}
+textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #abc;
+  padding: 8px;
+}
+section p {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+section a {
+  color: #124eac;
+  text-decoration: underline;
+}
+summary {
+  cursor: pointer;
+  margin-top: 16px;
+}
+code {
+  overflow-wrap: anywhere;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(/preview/manrope.woff2);
+}
+body {
+  font-family: Manrope, system-ui, sans-serif;
+  background: #f5f5f2;
+  color: #0a1625;
+}
+header {
+  background: #07152b;
+}
+button,
+.active {
+  background: #174cd9;
+}
+button:hover {
+  background: #123fad;
+}
+.customerMain {
+  max-width: 1080px;
+}
+.customerMain section {
+  box-shadow: 0 5px 15px #182e5106;
+}
+.customerMain a {
+  padding-block: 10px;
+}
+.customerMain p,
+.customerMain code {
+  overflow-wrap: anywhere;
+}
+.customerMain summary {
+  color: #194bb8;
+}
+.customerMain h1 {
+  letter-spacing: -0.04em;
+}
+.customerMain label {
+  min-width: 0;
+}
+section button {
+  margin-block: 4px;
+}
+section {
+  overflow-wrap: anywhere;
+}
+.portal-label {
+  display: block;
+  letter-spacing: 0.12em;
+  color: #3458b0;
+  margin: 0 0 24px;
+}
+.customerMain section {
+  border-radius: 12px;
+  border-color: #dddfe5;
+}
+.customerMain h1 {
+  font-size: clamp(28px, 3.1vw, 48px);
+}
+.customerMain h2 {
+  letter-spacing: -0.03em;
+  font-size: 21px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.metrics button {
+  background: #e5ebf9;
+  color: #122349;
+  font-weight: 500;
+  padding: 17px;
+  text-align: left;
+}
+.metrics button:hover {
+  background: #cfddff;
+}
+.metrics b {
+  display: block;
+  font-size: 26px;
+}
+.phase {
+  display: inline-block;
+  background: #e2ecfe;
+  color: #153f99;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+section details {
+  padding: 12px 0;
+  border-top: 1px solid #dae2ed;
+}
+details summary {
+  margin: 0 0 10px;
+}
+@media (max-width: 680px) {
+  .customerMain section {
+    padding: 16px;
+  }
+  .customerMain label {
+    max-width: 100%;
+  }
+  header strong {
+    font-size: 17px;
+  }
+  .intake {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .customerMain button {
+    max-width: 100%;
+  }
+}

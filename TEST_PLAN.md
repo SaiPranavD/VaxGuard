@@ -86,3 +86,7 @@ FR-30 FR-32 BR-11. Tested accepted quote conversion, direct requests, withdrawal
 ## M15 - Private shipment evidence and revocable public tracking
 
 FR-28 FR-33 FR-34. Verified custody-bound samples, handling review, receipt, durable milestones, expired and revoked share codes and foreign-account denial. Build and suite passed.
+
+## M16 - Activate public logistics homepage and verify connected workflows
+
+FR-26 FR-27 NFR-10 to NFR-12 BR-13. Offline build and 30 tests passed, including responsive Edge public journey and simulated transit review. See VERIFICATION.md for limits.
