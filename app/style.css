@@ -403,3 +403,5 @@ details summary {
 .employee .safe,.employee .held{padding:4px 8px;border-radius:4px;background:#e2f8eb;color:#087f4b}
 .employee .held{background:#ffede8;color:#b72a19}
 .employee .tools{display:flex;gap:6px;flex-wrap:wrap}
+
+.employee .tripPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px}.employee .tripPair svg{width:100%}

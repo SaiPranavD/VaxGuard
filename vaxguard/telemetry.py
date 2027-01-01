@@ -104,6 +104,8 @@ def ingest(c, r, source):
     from .tracking import capture
 
     capture(c, r, result.lastrowid)
+    if sql(c,"""INSERT OR IGNORE INTO journey_samples SELECT s.id,? FROM shipments s JOIN units ON s.vehicle=unit JOIN custody d ON d.shipment=s.id WHERE state='Dispatched' AND sensor=? AND d.event='Dispatch' AND d.at<=?""",result.lastrowid,r.sensor_id,r.observed_at).rowcount:
+        sql(c,"UPDATE readings SET pinned=1 WHERE id=?",result.lastrowid)
     return {"reading_id": result.lastrowid, "duplicate": False}
 
 
@@ -179,6 +181,7 @@ def control(body: Scenario, request: Request, c=DB, u=U):
             "Type RESET-DEMO to clear demo readings, incidents and inventory",
         )
         for table in (
+            "journey_samples",
             "evidence",
             "shares",
             "milestones",

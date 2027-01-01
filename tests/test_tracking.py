@@ -38,6 +38,8 @@ def test_sharing(client):
             ),
             "simulated",
         )
+    journey=client.get(base+"journey/"+code).json()
+    assert journey["supervisor"]=="FM" and journey["caretaker"]=="officer" and journey["samples"][0]["temp"]==10
     assert track()["phase"] == "Handling review in progress"
     login(client, "receiver")
     event("Receive")
