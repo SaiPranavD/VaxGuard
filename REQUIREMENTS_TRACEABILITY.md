@@ -143,3 +143,5 @@ FR-28 BR-12 FR-36. Production build and 31 tests passed. Verified the migration 
 - D20 · M18 - Assign transport teams and show scoped shipment telemetry and forecasts
 
 - D20 · M19 - Persist five-minute shipment watches and add opt-in Telegram delivery
+
+- D20 · M20 - Connect response history, quarantine controls and relocation with recovery checks
