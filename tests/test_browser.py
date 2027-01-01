@@ -30,6 +30,7 @@ def test_browser(client):
             expect(page.get_by_text("● Live connection")).to_be_visible()
             expect(page.get_by_text("Stale", exact=True).last).to_be_visible()
             for name in [
+                "Requests",
                 "Inventory",
                 "Transport",
                 "Incidents",

@@ -239,3 +239,4 @@ th {
     width: 100%;
   }
 }
+.intake{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:20px}textarea{display:block;width:100%;border:1px solid #abc;padding:8px}section p{margin:10px 0;overflow-wrap:anywhere}section a{color:#124eac;text-decoration:underline}summary{cursor:pointer;margin-top:16px}code{overflow-wrap:anywhere}
