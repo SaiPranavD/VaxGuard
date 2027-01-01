@@ -90,3 +90,7 @@ FR-28 FR-33 FR-34. Verified custody-bound samples, handling review, receipt, dur
 ## M16 - Activate public logistics homepage and verify connected workflows
 
 FR-26 FR-27 NFR-10 to NFR-12 BR-13. Offline build and 30 tests passed, including responsive Edge public journey and simulated transit review. See VERIFICATION.md for limits.
+
+## M16 - Align homepage layout and motion with Polarline recording
+
+FR-26 and NFR-10 to NFR-12. Compared the local page with the supplied desktop clip. Adjusted hero, map, imagery, support, section proportions and staggered motion. Build and 30 tests passed including Edge scroll reveals, reduced motion and responsive widths. See DESIGN_PREVIEW.md for intentional differences.

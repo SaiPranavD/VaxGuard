@@ -46,6 +46,30 @@ def test_public_website(client):
 
             goto("/")
             expect(page.locator("h1")).to_contain_text("Cold chain")
+            assert page.evaluate("document.getAnimations().length") == 0
+            page.emulate_media(reduced_motion="no-preference")
+            page.set_viewport_size({"width": 1440, "height": 1080})
+            page.goto(root + "/")
+            assert page.locator("h1 span").evaluate_all(
+                "els => els.map(el => getComputedStyle(el).animationDelay)"
+            ) == ["0.23s", "0.34s", "0.45s"]
+            for selector in [
+                ".map",
+                ".cards",
+                ".steps",
+                ".feature .pic",
+                ".dots",
+                ".word",
+            ]:
+                page.locator(selector).first.evaluate(
+                    "el => el.scrollIntoView({behavior:'instant', block:'center'})"
+                )
+                page.wait_for_selector(selector + ".entered")
+            assert page.locator(".map .pic").evaluate_all(
+                "els => els.map(el => getComputedStyle(el).animationDelay)"
+            ) == ["0s", "0.12s", "0.24s"]
+            page.emulate_media(reduced_motion="reduce")
+            page.evaluate("scrollTo(0,0)")
             for width in (1440, 1024, 860, 768, 390, 360, 320):
                 page.set_viewport_size({"width": width, "height": 850})
                 assert page.evaluate("document.documentElement.scrollWidth") <= width, (

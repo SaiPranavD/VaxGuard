@@ -216,7 +216,7 @@ header em {
 }
 .summary:before {
   position: absolute;
-  inset: -5vw -3vw -5vw -5vw;
+  inset: -5vw calc(-1 * var(--pad)) -5vw -5vw;
   content: "";
   background: radial-gradient(ellipse, #020912bc, transparent 72%);
   z-index: -1;
@@ -273,9 +273,15 @@ h2 {
 .map {
   position: relative;
   aspect-ratio: 2.5;
-  background: url(world.svg) center/100% auto no-repeat;
   margin: 0 calc(-1 * var(--pad));
   overflow: hidden;
+}
+.map:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#9caac2 0.8px, transparent 1px) 0 0/4px 4px;
+  mask: url(world.svg) center/100% auto no-repeat;
 }
 .map svg {
   position: absolute;
@@ -760,5 +766,284 @@ output {
   #links {
     max-height: 72vh;
     overflow: auto;
+  }
+}
+
+h1 span {
+  display: block;
+}
+#technology,
+#support {
+  background: white;
+}
+.map .pic:before,
+.dots span:before,
+#story .cargo:before,
+article .sensor:before,
+#technology .sensor:before {
+  background-image: url(network.png);
+  background-size: 306% auto;
+}
+.map .warehouse {
+  left: 2.8%;
+  top: 31%;
+  aspect-ratio: 0.93;
+  --pos: 0 50%;
+}
+.map .warehouse:before {
+  background-size: auto 306%;
+}
+.map .cargo {
+  left: 23%;
+  top: 3%;
+  width: 21%;
+  --pos: 50% 50%;
+}
+.map .depot {
+  left: 62%;
+  top: 65%;
+  width: 18%;
+  --pos: 100% 50%;
+}
+#story .cargo {
+  --pos: 0 100%;
+}
+article .sensor {
+  --pos: 50% 100%;
+}
+#technology .sensor {
+  --pos: 100% 100%;
+}
+.dots span {
+  font-size: clamp(10px, 0.92vw, 16px);
+  padding: 0.45em 0.8em;
+  white-space: nowrap;
+  top: 27%;
+  left: 8%;
+  min-width: 32%;
+}
+.dots span:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 60%;
+  aspect-ratio: 1.12;
+  background-position: 0 0;
+}
+.dots span:nth-child(2) {
+  top: 52%;
+  left: 62%;
+}
+.dots span:nth-child(2):before {
+  background-position: 50% 0;
+}
+.dots span:last-child {
+  top: 92%;
+  left: 48%;
+}
+.dots span:last-child:before {
+  background-position: 100% 0;
+}
+@media (min-width: 851px) {
+  html {
+    --pad: 2.8vw;
+  }
+  header {
+    height: max(640px, 55.6vw);
+    padding-top: 1.6vw;
+  }
+  .headline {
+    margin-top: 3.2vw;
+  }
+  h1 {
+    font-size: 3.8vw;
+    margin-top: 2vw;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.042em;
+    font-weight: 500;
+  }
+  .summary {
+    bottom: 4.2vw;
+    width: max(380px, 29vw);
+  }
+  .cta,
+  #links {
+    border-radius: 6px;
+  }
+  .strip {
+    padding-block: 3vw;
+  }
+  #network h2 {
+    font-size: 3.25vw;
+    max-width: 18em;
+    margin: 7vw 0 5vw;
+  }
+  .map {
+    aspect-ratio: 2.15;
+  }
+  #network .stats div {
+    font-size: 3.25vw;
+  }
+  #network .stats {
+    margin-top: 2vw;
+  }
+  #solutions {
+    padding-top: 4vw;
+  }
+  .cards {
+    gap: 2.8vw;
+  }
+  article .pic {
+    aspect-ratio: 1.72;
+  }
+  .road {
+    min-height: 66vw;
+    padding-bottom: 4vw;
+  }
+  .road h2 {
+    font-size: 3vw;
+    max-width: 15em;
+  }
+  #technology .feature {
+    grid-template-columns: 31% 1fr;
+    gap: 18%;
+    margin-top: 2vw;
+  }
+  #technology .pic {
+    aspect-ratio: 1.25;
+  }
+  #technology h2 {
+    font-size: 2.45vw;
+    margin-bottom: 8vw;
+  }
+  #technology .stats div {
+    font-size: 7vw;
+  }
+  #story .heading {
+    display: block;
+  }
+  #story h2 {
+    margin-top: 2.5vw;
+  }
+  #story .feature:not(.reverse) {
+    align-items: start;
+    gap: 14vw;
+  }
+  #story .feature:not(.reverse) > div:last-child {
+    margin-top: 8vw;
+  }
+  #story .pic {
+    aspect-ratio: 2.1;
+  }
+  #story .reverse {
+    margin-right: calc(-1 * var(--pad));
+  }
+  #story .depot {
+    aspect-ratio: 2.35;
+  }
+  #support h2 {
+    margin: 3vw 0 2vw;
+  }
+  .dots {
+    height: 39vw;
+  }
+  .word {
+    font-size: 17vw;
+    letter-spacing: -0.085em;
+  }
+}
+@keyframes rise {
+  from {
+    clip-path: inset(0 0 100%);
+    translate: 0 0.9em;
+  }
+  to {
+    clip-path: inset(0 0 -10%);
+    translate: 0 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes uncover {
+  from {
+    opacity: 0;
+    scale: 1.035;
+    clip-path: inset(0 0 14%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes route {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav,
+  .headline .tag,
+  header .summary,
+  header .pixels,
+  .entered:not(.map, .stats, .cards, .dots, .pic),
+  .entered:is(.stats, .cards, .dots) > * {
+    animation: appear 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  nav {
+    animation-delay: 0.08s;
+  }
+  .headline .tag {
+    animation-delay: 0.18s;
+  }
+  h1 span {
+    animation: rise 0.48s cubic-bezier(0.22, 0.82, 0.32, 1) 0.23s backwards;
+  }
+  h1 span:nth-child(2) {
+    animation-delay: 0.34s;
+  }
+  h1 span:last-child {
+    animation-delay: 0.45s;
+  }
+  header .summary {
+    animation-delay: 0.66s;
+  }
+  header .pixels {
+    animation-delay: 0.84s;
+  }
+  .strip.entered {
+    animation-delay: 0.95s;
+  }
+  .pic.entered,
+  .map.entered .pic {
+    animation: uncover 0.85s ease-out backwards;
+  }
+  .entered:is(.stats, .cards, .dots) > :nth-child(2),
+  .map.entered .cargo {
+    animation-delay: 0.12s;
+  }
+  .entered:is(.stats, .cards, .dots) > :nth-child(3),
+  .map.entered .depot {
+    animation-delay: 0.24s;
+  }
+  .map.entered path {
+    animation: route 3s linear 1;
+  }
+  dialog[open] {
+    animation: appear 0.26s ease-out;
+  }
+  .cta b {
+    transition: translate 0.25s;
+  }
+  .cta:hover b {
+    translate: 4px;
+  }
+  :focus-within:is(nav, header .summary, .entered, .entered > *) {
+    animation: none;
   }
 }
