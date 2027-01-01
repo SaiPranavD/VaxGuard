@@ -156,6 +156,10 @@ def transport(c=DB, u=U):
 
 @router.post("/shipments")
 def plan(body: Plan, c=DB, u=U):
+    return reserve(body,c,u)
+
+
+def reserve(body:Plan,c,u):
     permit(u, "CO FM")
     x = find(c, u, body.slice)
     require(
@@ -239,7 +243,7 @@ def plan(body: Plan, c=DB, u=U):
         now(c),
     ).lastrowid
     audit(c, u["login"], "plan", str(trip))
-    return {"message": "Reserved shipment " + str(trip)}
+    return {"message": "Reserved shipment " + str(trip), "shipment":trip}
 
 
 @router.post("/custody")

@@ -10,7 +10,7 @@ export function Intake({kind,org="",done=()=>{}}:{kind:string,org?:string,done?:
  const [sites,set]=useState<string[]>([]),[result,show]=useState<any>(),[error,fail]=useState(""),[service,select]=useState(0),[busy,wait]=useState(false)
  const [key,change]=useState("")
  useEffect(()=>{change(crypto.randomUUID());select(Number(new URLSearchParams(location.search).get("service"))||0);api("public/sites").then(set).catch(e=>fail(e.message))},[])
- const support=kind==="cases"
+ const support=kind==="cases",booking=kind==="bookings"
  async function submit(el:HTMLFormElement){
   fail("");wait(true)
   try{
@@ -18,11 +18,12 @@ export function Intake({kind,org="",done=()=>{}}:{kind:string,org?:string,done?:
    if(!support){for(const k of ["pickup","until"])data[k]=new Date(data[k]).toISOString()}
    if(!data.related)delete data.related
    const body={key,site,company,contact,...(support?data:{journey:data})}
-   const r=await api("public/"+kind,body)
+   if(booking&&!confirm("Submit a simulated booking for "+data.units+" doses from "+site+" to "+data.destination+"? Inventory will require staff review."))return
+   const r=await api((booking?"customer/":"public/")+kind,body)
    show(r);done()
   }catch(e){fail((e as Error).message)}finally{wait(false)}
  }
- return <section><h2>{support?"Customer support":"Request a quote"}</h2>
+ return <section><h2>{support?"Customer support":booking?"Book a shipment":"Request a quote"}</h2>
  {result?<><p role="status">{result.message} · <b>{result.ref}</b></p>{result.claim&&<p>Save your private claim code now. After staff verify your organization, link this reference in the Customer portal within seven days. <code>{result.claim}</code></p>}<a href="/customer">Customer portal →</a> <button onClick={()=>{show(null);change(crypto.randomUUID())}}>New request</button></>:<>
  <p>Simulated service. Use fictional business details only. Never enter patient information.</p>
  {error&&<div role="alert">{error}</div>}
@@ -37,7 +38,7 @@ export function Intake({kind,org="",done=()=>{}}:{kind:string,org?:string,done?:
  <label>Packages<input type="number" name="packages" min="1" required/></label><label>Total doses<input type="number" min="1" required name="units"/></label>
  <label>Minimum °C<input type="number" step="any" required name="low"/></label><label>Maximum °C<input type="number" step="any" required name="high"/></label>
  <label>Earliest pickup (local)<input type="datetime-local" required name="pickup"/></label><label>Latest pickup (local)<input type="datetime-local" required name="until"/></label></>}
- <button disabled={busy}>Submit {support?"case":"quote request"}</button></form>}</>}</section>
+ <button disabled={busy}>Submit {support?"case":booking?"booking":"quote request"}</button></form>}</>}</section>
 }
 
 export function Requests({role,org,run}:{role:string,org?:string,run:any}){
@@ -51,20 +52,24 @@ export function Requests({role,org,run}:{role:string,org?:string,run:any}){
  function send(path:string,data:any){run(async()=>{const result=await api(path,data);say(result.message);await load()})}
  return <>{msg&&<p role="status">{msg}</p>}
  {!staff&&<>
- <section><h2>Customer services</h2><div className="row"><a href="/quote">Request a quote ↗</a><a href="/support">Customer support ↗</a></div>
+ <section><h2>Customer services</h2><div className="row"><a href="/book">Book a shipment ↗</a><a href="/quote">Request a quote ↗</a><a href="/support">Customer support ↗</a></div>
  <details><summary>Link a verified guest request</summary><form onSubmit={e=>{e.preventDefault();send("customer/claims",inputs(e.currentTarget));e.currentTarget.reset()}}>
  <label>Reference<input name="ref" required/></label><label>Claim code<input name="secret" type="password" required/></label><button>Link request</button></form></details></section>
  <section><h2>Inbox</h2>{inbox.filter(n=>!n.seen).map(n=><p key={n.id} className="row">{n.ref} · {n.body} · {when(n.at)}<button onClick={()=>send("customer/inbox/"+n.id+"/read",{})}>Mark read</button></p>)}{!inbox.some(n=>!n.seen)&&"No unread notifications."}</section></>}
  <section><h2>Requests</h2><input aria-label="Filter requests" placeholder="Search ref, service or status" onChange={e=>search(e.target.value)}/></section>
  {!items.length&&<p>No requests yet.</p>}
  {items.filter(r=>JSON.stringify(r).toLowerCase().includes(filter.toLowerCase())).map(r=>{
- const j=r.details.journey,closed=["Accepted","Declined","Allocated","Withdrawn"].includes(r.state)
+ const j=r.details.journey,closed=["Converted","Accepted","Declined","Allocated","Withdrawn"].includes(r.state)
  const actions=staff?[...(!r.org?["Verify"]:[]),"Internal",...(role==="FM"&&!closed&&r.state!=="Closed"?["Reply","Clarification",...(r.kind==="Quote"?["Offer"]:[]),r.kind==="Support"?"Closed":"Declined"]:[])]:closed?[]:["Reply",...(r.state==="Offer"?["Accept"]:[])]
  return <section key={r.ref}><small>{r.ref} · {when(r.created)} · {r.site}</small><h2>{r.kind} · {r.state}</h2>
  {staff&&<p>{r.org||"Unclaimed"} · {r.company} · {r.contact} {r.verified&&" · verified for "+r.verified}</p>}
  {j?<p>{j.service} → {j.destination} · {j.product} · {j.packages} packages · {j.units} doses · {j.low} to {j.high} °C · {new Date(j.pickup).toLocaleString()} – {new Date(j.until).toLocaleString()}</p>:<p>{r.details.topic} · {r.details.description} {r.details.related}</p>}
  {r.offers.map((o:any)=><p key={o.revision}>Simulated offer v{o.revision} · {o.currency} {(o.amount/100).toFixed(2)} · valid until {when(o.expires)} · {o.terms}</p>)}
  {r.messages.map((m:any,i:number)=><p key={i}>{m.private?"Staff only · ":""}{when(m.at)} · {m.body}</p>)}
+ {r.booking&&<p>{r.booking.quote&&"From quote "+r.booking.quote} {r.booking.shipment&&"Shipment #"+r.booking.shipment}</p>}
+ {!staff&&r.state==="Accepted"&&<button onClick={()=>confirm("Book with these exact terms?")&&send("customer/quotes/"+r.ref+"/book",{version:r.version})}>Convert to booking</button>}
+ {r.kind==="Booking"&&!closed&&(!staff?<button onClick={()=>confirm("Withdraw booking?")&&send("customer/bookings/"+r.ref+"/withdraw",{version:r.version})}>Withdraw</button>:role==="FM"&&<details><summary>Allocate shipment</summary><form onSubmit={e=>{e.preventDefault();if(confirm("Reserve stock, vehicle and destination capacity?"))send("employee/bookings/"+r.ref+"/allocate",{...inputs(e.currentTarget),version:r.version})}}>
+ <label>Inventory slice<input required type="number" name="slice"/></label><label>Destination unit<input required name="destination"/></label><label>Vehicle<input required name="vehicle"/></label><label>Transport username<input required name="carrier"/></label><button>Reserve</button></form></details>)}
  {actions.length>0&&<ActionForm key={r.version} actions={actions} submit={(body:any)=>send((staff?"employee":"customer")+"/requests/"+r.ref,{...body,version:r.version})}/>}
  </section>})}</>
 }

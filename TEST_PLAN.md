@@ -78,3 +78,7 @@ FR-31 and FR-36. Admin provisioning, session isolation and immediate revocation 
 ## M13 - Review customer quotes and support cases
 
 FR-29 FR-35 BR-12. Build and regression suite passed including duplicate intake, verified one-time claims, superseded quotes, private messages and cross-organization denial.
+
+## M14 - Link customer bookings with staff allocation and inventory
+
+FR-30 FR-32 BR-11. Tested accepted quote conversion, direct requests, withdrawal, invalid destination and concurrent reservation. Build and full suite passed.

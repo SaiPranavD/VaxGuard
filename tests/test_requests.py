@@ -37,6 +37,8 @@ def test_guest_quote(client):
     assert accept(4).status_code==409
     assert accept(5).is_success
     assert accept(6).status_code==409
+    convert=lambda:post("customer/quotes/"+ref+"/book",version=6)
+    assert convert().is_success and convert().status_code==409
 
 
 def test_case(client):
