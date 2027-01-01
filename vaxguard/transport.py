@@ -203,6 +203,9 @@ def reserve(body: Plan, c, u):
         409,
         "Check vehicle and officer",
     )
+    supervisor=sql(c,"SELECT login FROM users WHERE role='FM' AND site=? AND active=1 ORDER BY login LIMIT 1",x["site"]).scalar()
+    caretaker=vehicle[0]["officer"]
+    require(supervisor and sql(c,"SELECT 1 FROM users WHERE login=? AND active=1 AND role='CO' AND site=?",caretaker,x["site"]).scalar(),409,"Assign a caretaker and supervisor")
     i = body.slice
     if x["qty"] > body.quantity:
         sql(c, "UPDATE stock SET qty=qty-? WHERE id=?", body.quantity, i)
@@ -244,6 +247,7 @@ def reserve(body: Plan, c, u):
     ).lastrowid
     from .tracking import assign_code
 
+    sql(c,"UPDATE shipments SET caretaker=?,supervisor=? WHERE id=?",caretaker,supervisor,trip)
     assign_code(c, trip)
     audit(c, u["login"], "plan", str(trip))
     return {"message": "Reserved shipment " + str(trip), "shipment": trip}
@@ -305,3 +309,16 @@ def transition(body: Event, c=DB, u=U):
         milestone(c, i, state, a)
     audit(c, u["login"], a, str(i))
     return {"message": a + " recorded"}
+
+@router.get("/journey/{code}")
+def journey(code:str,c=DB,u=U):
+    permit(u,"SA FM CO TO QC")
+    r=next((v for v in visible(c,u) if v["tracking_code"]==code),None)
+    require(r,404)
+    r.update(rows(c,"SELECT product,manufacturer,expiry,l.low,l.high,sensor FROM lots l JOIN units ON unit=? WHERE lot=?",r["vehicle"],r["lot"])[0])
+    r["samples"]=rows(c,"SELECT at,temp,power,source FROM journey_samples JOIN readings ON readings.id=reading WHERE shipment=? ORDER BY at,id",r["id"])
+    r["forecast"]=rows(c,"SELECT * FROM predictions WHERE sensor=?",r["sensor"]) if r["state"]=="Dispatched" else []
+    r["events"]=rows(c,"SELECT * FROM custody WHERE shipment=? ORDER BY rowid",r["id"])
+    r["clock"]=now(c)
+    r["stale"]=r["state"]=="Dispatched" and (not r["samples"] or now(c)-r["samples"][-1]["at"]>=policy(c).heartbeat_s)
+    return r

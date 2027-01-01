@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import {displayName} from "./demoNames";
 import { api } from "./Console";
 export default function Fleet({ go }: { go: (s: string) => void }) {
+  const [selected,pick]=useState(""),[trip,show]=useState<any>();
   const [rows, set] = useState<any[]>([]),
     [q, search] = useState(""),
     [err, fail] = useState(false);
@@ -8,9 +10,9 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
     let active = true;
     async function load() {
       try {
-        const data = await api("transport");
+        const data = await api("transport"); const detail=selected?await api("journey/"+selected):null;
         if (active) {
-          set(data.Manifests);
+          set(data.Manifests); show(detail);
           fail(false);
         }
       } catch {
@@ -23,7 +25,7 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
       active = false;
       clearInterval(timer);
     };
-  }, []);
+  }, [selected]);
   const list = rows
     .filter((x) => x.tracking_code.includes(q.trim()))
     .sort(
@@ -33,6 +35,7 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
   return (
     <>
       {err && <p role="alert">Refresh failed · data may be stale</p>}
+      {selected&&<section><button onClick={()=>pick("")}>← All shipments</button>{trip?.tracking_code===selected&&!err&&<Details r={trip}/>}</section>}
       <section className="metrics">
         {["Planned", "Dispatched", "Received"].map((s) => (
           <div key={s}>
@@ -73,7 +76,7 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
             {list.map((r) => (
               <tr key={r.id}>
                 <td>
-                  <button onClick={() => go("Transport")}>
+                  <button onClick={() => pick(r.tracking_code)}>
                     {r.tracking_code}
                   </button>
                 </td>
@@ -97,4 +100,18 @@ export default function Fleet({ go }: { go: (s: string) => void }) {
       </section>
     </>
   );
+}
+
+function Details({r}:{r:any}){
+const samples=r.samples,last=samples.at(-1),min=Math.min(r.low,...samples.map((x:any)=>x.temp))-1,max=Math.max(r.high,...samples.map((x:any)=>x.temp))+1
+const y=(n:number)=>160-140*(n-min)/(max-min)
+const time=(t:number)=>new Date(t*1000).toLocaleString()
+return <><h2>Shipment #{r.tracking_code} · {r.sender} → {r.receiver} · {r.state}</h2>
+<div className="tripPair"><section><h2>{r.stale?"Monitoring gap":last?last.temp.toFixed(2)+" °C":"Awaiting readings"} · Range {r.low}–{r.high} °C</h2>
+<svg viewBox="0 0 600 180" aria-label="Vehicle temperature history"><rect x="0" y={y(r.high)} width="600" height={y(r.low)-y(r.high)} fill="#e1f6e8"/>{samples.map((v:any,i:number)=>{const x=i*595/Math.max(1,samples.length-1);return <g key={i}>{i>0&&<line stroke="#2449ed" strokeWidth="2" x1={(i-1)*595/(samples.length-1)} y1={y(samples[i-1].temp)} x2={x} y2={y(v.temp)}/>}<circle cx={x+1} cy={y(v.temp)} r="3" fill={v.temp>r.high||v.temp<r.low?"#c12a18":"#2449ed"}><title>{time(v.at)} · {v.temp} °C</title></circle></g>})}</svg>
+<p>{last&&time(last.at)} · {r.sensor} · {last?.source}</p>
+AI forecast · {r.forecast[0]?.seconds!=null&&!r.stale?r.forecast[0].seconds+" s to limit":"Unavailable"}</section>
+<section><h2>{r.vehicle} · {r.qty} doses</h2>{["carrier","caretaker","supervisor"].map(k=><p key={k}>{k==="carrier"?"Driver":k} · {displayName(r[k])}</p>)}<hr/>{r.lot} · {r.product} · {r.manufacturer}<p>Expiry {r.expiry} · {r.status}</p></section></div>
+{r.events.map((e:any)=><p key={e.event}>{time(e.at)} · {e.event} · {displayName(e.actor)}</p>)}
+<details><summary>All temperature samples ({samples.length})</summary>{samples.map((x:any,i:number)=><p key={i}>{time(x.at)} · {x.temp.toFixed(2)} °C · {x.source}</p>)}</details></>
 }
