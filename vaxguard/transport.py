@@ -296,5 +296,8 @@ def transition(body: Event, c=DB, u=U):
         sql(c, "UPDATE stock SET unit=?,since=? WHERE id=?", unit, now(c), x["slice"])
         sql(c, "UPDATE shipments SET state=? WHERE id=?", state, i)
     sql(c, "INSERT INTO custody VALUES(?,?,?,?)", i, now(c), u["login"], a)
+    if a in ("Dispatch","Receive"):
+        from .tracking import milestone
+        milestone(c,i,state,a)
     audit(c, u["login"], a, str(i))
     return {"message": a + " recorded"}

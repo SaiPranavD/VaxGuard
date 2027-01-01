@@ -76,6 +76,8 @@ def alert(c, x, reason, t, p, critical=False):
             t,
             t + p.escalation_s,
         ).lastrowid
+    from .tracking import review
+    review(c,x["unit"],i)
     notify(c, i, to, t, reason, p)
     return i
 
