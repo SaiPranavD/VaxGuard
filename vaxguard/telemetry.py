@@ -103,6 +103,8 @@ def ingest(c, r, source):
     evaluate(c, r, result.lastrowid)
     from .tracking import capture
 
+    from .watch import sample
+    sample(c,r)
     capture(c, r, result.lastrowid)
     if sql(c,"""INSERT OR IGNORE INTO journey_samples SELECT s.id,? FROM shipments s JOIN units ON s.vehicle=unit JOIN custody d ON d.shipment=s.id WHERE state='Dispatched' AND sensor=? AND d.event='Dispatch' AND d.at<=?""",result.lastrowid,r.sensor_id,r.observed_at).rowcount:
         sql(c,"UPDATE readings SET pinned=1 WHERE id=?",result.lastrowid)
@@ -343,6 +345,8 @@ def tick(engine, demo=False):
 
         if not demo or clock(c):
             deadlines(c, now(c), p)
+            from . import watch
+            watch.deadlines(c,now(c),p)
         if sql(c, "SELECT compacted FROM health").scalar() < time.time() - 60:
             for _ in range(10):
                 if not compact(c, now(c) - p.retention_days * 86400):
