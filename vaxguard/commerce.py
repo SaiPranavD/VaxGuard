@@ -71,7 +71,7 @@ def event(c,ref,body,actor):
 def create(c,b,member,kind):
     validate(c,b)
     actor="customer:"+member["login"] if member else "guest"
-    check=digest(b.model_dump_json())
+    check=digest(kind+b.model_dump_json())
     old=rows(c,"SELECT * FROM commands WHERE actor=? AND key=?",actor,b.key)
     if old:
         require(check==old[0]["digest"],409,"Key already used")
@@ -115,6 +115,8 @@ def claim(body:Claim,c=DB,u=C):
 
 def expand(c,items,staff=False):
     for x in items:
+        if x["kind"]=="Booking":
+            x["booking"]=rows(c,"SELECT quote,shipment FROM booking_links WHERE ref=?",x["ref"])[0]
         x["details"]=json.loads(x["details"])
         x.pop("secret",None)
         if not staff:
@@ -169,7 +171,7 @@ def handle(ref:str,body:Action,c=DB,u=U):
         return {"message":"Private note saved"}
     else:
         permit(u,"FM")
-        require(r["state"] not in ("Accepted","Declined","Closed","Allocated","Withdrawn"),409)
+        require(r["state"] not in ("Converted","Accepted","Declined","Closed","Allocated","Withdrawn"),409)
         if a=="Offer":
             require(r["kind"]=="Quote" and body.amount and body.expires and body.expires.tzinfo and body.expires.timestamp()>stamp(),422,"Check price and validity")
             sql(c,"INSERT INTO offers VALUES(?,?,?,?,?,?)",ref,r["version"]+1,body.amount,body.currency,int(body.expires.timestamp()),body.note)
@@ -190,7 +192,7 @@ def respond(ref:str,body:Action,c=DB,u=C):
         require(r["state"]=="Offer" and sql(c,"SELECT expires FROM offers WHERE ref=? ORDER BY revision DESC LIMIT 1",ref).scalar()>stamp(),409,"Offer expired or superseded")
         state="Accepted"
     else:
-        require(body.action=="Reply" and r["state"] not in ("Accepted","Declined","Withdrawn","Allocated"),409)
+        require(body.action=="Reply" and r["state"] not in ("Converted","Accepted","Declined","Withdrawn","Allocated"),409)
         state="Reopened" if r["state"]=="Closed" else "Pending"
     sql(c,"INSERT INTO messages(ref,at,author,body,private) VALUES(?,?,?,?,0)",ref,stamp(),"customer:"+u["login"],body.note)
     sql(c,"UPDATE requests SET state=? WHERE ref=?",state,ref)

@@ -176,7 +176,7 @@ def control(body: Scenario, request: Request, c=DB, u=U):
             "Type RESET-DEMO to clear demo readings, incidents and inventory",
         )
         for table in (
-            "inbox","messages","offers","commands","requests",
+            "booking_links","inbox","messages","offers","commands","requests",
             "forecast_log",
             "history_windows",
             "staged",
