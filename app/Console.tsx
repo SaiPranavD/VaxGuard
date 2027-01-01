@@ -4,6 +4,7 @@ import { Organizations } from "./Portal";
 import { Requests } from "./Requests";
 import Study from "./Study";
 import Reports from "./Reports";
+import Fleet from "./Fleet";
 import Monitor from "./Monitor";
 import Workspace from "./Workspace";
 import { useState, useEffect } from "react";
@@ -241,7 +242,9 @@ export default function Page() {
       go(
         location.search.includes("lot=") && pages[me.role].includes("Passport")
           ? "Passport"
-          : pages[me.role][0],
+          : pages[me.role].includes("Transport")
+            ? "Dashboard"
+            : pages[me.role][0],
       );
     }
   }, [me]);
@@ -262,8 +265,22 @@ export default function Page() {
     api("sessions/current").then(set).catch(clear);
     return () => window.removeEventListener("signedout", clear);
   }, []);
+  const groups: Record<string, string[]> = {
+    Dashboard: ["Dashboard", "Monitor"],
+    Shipments: ["Shipments", "Requests", "Transport", "Inventory", "Passport"],
+    "Alerts & Incidents": ["Incidents"],
+    Reports: ["Reports", "Comparison"],
+    Settings: ["Registry", "Access", "System"],
+  };
+  const allowed = [
+    ...(pages[me?.role || ""] || []),
+    ...(demo && me?.role === "SA" ? ["Comparison"] : []),
+  ];
+  if (allowed.includes("Transport")) allowed.push("Dashboard", "Shipments");
+  const group =
+    Object.keys(groups).find((k) => groups[k].includes(page)) || "Dashboard";
   return (
-    <>
+    <div className="employee">
       <header>
         {me && (
           <button
@@ -281,6 +298,9 @@ export default function Page() {
         </strong>
         {me && (
           <>
+            {allowed.includes("Registry") && (
+              <button onClick={() => go("Registry")}>Settings</button>
+            )}
             {demo
               ? roles[me.role as keyof typeof roles]
               : me.login + " · " + me.role}{" "}
@@ -405,25 +425,34 @@ export default function Page() {
                 {notice}
               </button>
             )}
-            <h1>
-              {page} <small> / {roles[me.role as keyof typeof roles]}</small>
-            </h1>
+            <h1>{group}</h1>
             <nav hidden={collapsed} aria-label="Operations">
               <small>WORKSPACE</small>
-              {[
-                ...pages[me.role],
-                ...(demo && me.role === "SA" ? ["Comparison"] : []),
-              ].map((p) => (
-                <button
-                  className={page === p ? "active" : ""}
-                  aria-current={page === p ? "page" : undefined}
-                  key={p}
-                  onClick={() => go(p)}
-                >
-                  {p}
-                </button>
-              ))}
+              {Object.entries(groups)
+                .slice(0, 4)
+                .map(([key, choices]) => {
+                  const first = choices.find((v) => allowed.includes(v));
+                  return first ? (
+                    <button
+                      key={key}
+                      className={key === group ? "active" : ""}
+                      onClick={() => go(first)}
+                    >
+                      {key}
+                    </button>
+                  ) : null;
+                })}
             </nav>
+            <div className="tools">
+              {groups[group]
+                .filter((v) => allowed.includes(v) && v !== group)
+                .map((v) => (
+                  <button key={v} onClick={() => go(v)}>
+                    {v}
+                  </button>
+                ))}
+            </div>
+            {["Dashboard", "Shipments"].includes(page) && <Fleet go={go} />}
             {demo && page === "Monitor" && me.role === "SA" && (
               <p className="guide">
                 Start a scenario in{" "}
@@ -442,7 +471,9 @@ export default function Page() {
               <Study key={page} page={page} run={run} />
             )}
             {page === "Requests" && <Requests role={me.role} run={run} />}
-            {page !== "Requests" &&
+            {page !== "Dashboard" &&
+              page !== "Shipments" &&
+              page !== "Requests" &&
               page !== "Passport" &&
               page !== "Comparison" &&
               page !== "Reports" &&
@@ -460,6 +491,6 @@ export default function Page() {
         )}
       </main>
       <footer>Academic demonstration · For training only</footer>
-    </>
+    </div>
   );
 }

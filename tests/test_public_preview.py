@@ -104,6 +104,7 @@ def test_public_website(client):
             secret = page.locator("code").inner_text()
             goto("/employee")
             login("fm", "testing-only-123")
+            button("Shipments")
             button("Requests")
             page.get_by_label("Verified organization name").fill("Acme")
             button("Verify")
@@ -116,6 +117,7 @@ def test_public_website(client):
             button("Link request")
             expect(page.locator("h2").last).to_contain_text("Quote")
             goto("/employee")
+            button("Shipments")
             button("Requests")
             page.locator("select[name=action]").select_option("Offer")
             page.get_by_label("Terms and assumptions").fill("Cold storage included")
@@ -175,6 +177,7 @@ def test_public_website(client):
                 ),
             ).is_success
             goto("/employee")
+            button("Shipments")
             button("Requests")
             page.get_by_text("Allocate shipment", exact=True).click()
             for name, value in dict(

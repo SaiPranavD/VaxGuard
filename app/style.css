@@ -385,3 +385,21 @@ details summary {
 
 .otpNotice { background:#edf5ff; border-left:4px solid #2254da; padding:1rem; margin:1rem 0; color:#10284a; }
 .otpNotice code {font-size:1.45rem; font-weight:700; letter-spacing:.14em}
+
+@font-face{font-family:Control;src:url(/preview/manrope.woff2)}
+.employee{font:550 14px/1.55 Control,Arial,sans-serif;background:#f6f7f5;color:#101414;min-height:100vh}
+.employee header,.employee nav{background:#fff;color:#121815;border:1px solid #dfe3df}
+.employee header button,.employee nav button,.employee .tools button{background:white;color:#344042;border:0;text-align:left}
+.employee nav button.active,.employee .tools button:hover,.employee nav button:hover{background:#edf1ff;color:#2449ed}
+.employee nav button:before{display:none}
+.employee h1{font-size:27px;letter-spacing:-1px}
+.employee h2{font-size:17px}
+.employee section{background:white;border:1px solid #dfe3df;border-radius:7px;box-shadow:none;margin:16px 0;padding:18px;overflow:auto}
+.employee th{font:12px Consolas;text-transform:uppercase;background:#f7f8f6;color:#52605e}
+.employee td,.employee th{padding:12px;text-align:left;border:0;border-bottom:1px solid #e9ece9}
+.employee button{background:#2449ed;color:white;border-radius:5px}
+.employee .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.metrics strong{display:block;font-size:25px}
+.employee .safe,.employee .held{padding:4px 8px;border-radius:4px;background:#e2f8eb;color:#087f4b}
+.employee .held{background:#ffede8;color:#b72a19}
+.employee .tools{display:flex;gap:6px;flex-wrap:wrap}
